@@ -1,0 +1,3245 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayvacık Catering — Ev Yapımı İkram ve Davet Sofraları</title>
+    <meta
+      name="description"
+      content="Çanakkale Ayvacık'ta anne ve kızları tarafından kurulan ev yapımı catering. Her siparişi davetinize özel, taze ve özenli bir şekilde hazırlıyoruz."
+    />
+    <meta property="og:title" content="Ayvacık Catering — Günleriniz ve Kutlamalarınız Bize Emanet" />
+    <meta
+      property="og:description"
+      content="Ayvacık ve çevresinde her siparişi davetinize özel, taze ve özenli bir şekilde hazırlayan ev yapımı catering."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Ayvacık Catering" />
+    <meta property="og:url" content="https://ayvacikcatering.com.tr/" />
+    <meta property="og:image" content="https://ayvacikcatering.com.tr/img/paylasim.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #FCF9F2;
+        --bg-olive: #EEF4EB;
+        --bg-apricot: #FFF1E3;
+        --bg-lemon: #FDF5DF;
+        --bg-white: #FFFFFF;
+        --ink: #2C221E;
+        --muted: #6E5D55;
+        --olive: #3F5E36;
+        --olive-hover: #314B2A;
+        --accent: #BA5214;
+        --accent-hover: #9A4210;
+        --accent-border: #F2D5B9;
+        --hairline: #EFE4CE;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+        font-family: var(--font-sans);
+        background-color: var(--bg-canvas);
+        color: var(--ink);
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--ink);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        margin: 0;
+      }
+
+      p { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      @media (min-width: 640px) {
+        .container { padding: 0 28px; }
+      }
+
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      /* BUTTONS */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 180ms ease,
+          color 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .btn-primary {
+        background: var(--olive);
+        color: #FFFFFF;
+        box-shadow: 0 8px 22px -6px rgba(63, 94, 54, 0.36);
+      }
+
+      .btn-primary:hover:not(:disabled):not(.is-disabled) {
+        background: var(--olive-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px -6px rgba(63, 94, 54, 0.44);
+      }
+
+      .btn-primary:disabled,
+      .btn-primary.is-disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .btn-secondary {
+        background: var(--bg-apricot);
+        color: var(--accent);
+        border-color: var(--accent-border);
+      }
+
+      .btn-secondary:hover {
+        background: #FFE5CA;
+        color: var(--accent-hover);
+      }
+
+      .card-silk {
+        background: var(--bg-white);
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px -14px rgba(92, 68, 46, 0.10);
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .card-silk:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px -14px rgba(92, 68, 46, 0.14);
+      }
+
+      /* HEADER */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(252, 249, 242, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .header-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 24px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .desktop-nav a {
+        position: relative;
+        padding: 4px 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.15s ease;
+      }
+
+      .desktop-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--accent);
+        transition: width 0.2s ease;
+      }
+
+      .desktop-nav a:hover { color: var(--ink); }
+      .desktop-nav a:hover::after { width: 100%; }
+
+      @media (min-width: 960px) {
+        .desktop-nav { display: flex; }
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: var(--bg-white);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      @media (min-width: 960px) {
+        .mobile-toggle { display: none; }
+      }
+
+      .mobile-drawer {
+        display: none;
+        border-top: 1px solid var(--hairline);
+        background: var(--bg-canvas);
+        padding: 14px 18px 18px;
+      }
+
+      .mobile-drawer.open { display: block; }
+
+      .mobile-drawer a.drawer-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .mobile-drawer a.drawer-link:hover { background: var(--bg-apricot); }
+
+      /* PHOTO PLACEHOLDERS (Sade ikon + kısa açıklama) */
+      .photo-placeholder {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        box-shadow: 0 14px 36px -16px rgba(92, 68, 46, 0.12);
+      }
+
+      .hero-img-wrap { overflow: hidden; background: #3F5E36; box-shadow: 0 18px 40px -18px rgba(63, 94, 54, 0.45); }
+      .hero-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .sample-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 20px; border: 1px solid var(--hairline); box-shadow: 0 14px 36px -16px rgba(92, 68, 46, 0.18); }
+      .dish-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 11px; margin: 0 0 10px; }
+      .story-grid.no-photo { grid-template-columns: 1fr !important; max-width: 760px; }
+      .opening-note { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; border-radius: 16px; background: #EAF2E6; border: 1px solid #BACDB2; font-size: 14px; line-height: 1.5; color: var(--ink); animation: openGlow 2.8s ease-in-out infinite; }
+      @keyframes openGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(63,94,54,0); } 50% { box-shadow: 0 0 0 6px rgba(63,94,54,.14); } }
+      @keyframes openDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+      .opening-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #CFE6BF; margin-right: 8px; vertical-align: middle; animation: openDot 1.6s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .opening-note, .opening-dot { animation: none; } }
+      .opening-badge { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--olive); padding: 5px 12px; border-radius: 999px; }
+      .photo-arched {
+        border-radius: 200px 200px 28px 28px;
+      }
+
+      .photo-placeholder-inner {
+        width: 100%;
+        height: 100%;
+        border: 1px dashed #DFCBB0;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 22px 16px;
+      }
+
+      .photo-arched .photo-placeholder-inner {
+        border-radius: 188px 188px 20px 20px;
+      }
+
+      .tone-olive { background: linear-gradient(135deg, #EEF4EB, #FAF8F2, #E4EDDF); border-color: #D7E4D1; }
+      .tone-olive .photo-placeholder-inner { border-color: #BACDB2; }
+      .tone-apricot { background: linear-gradient(135deg, #FFF1E3, #FCF9F2, #FDE4CC); border-color: #F2D5B9; }
+      .tone-apricot .photo-placeholder-inner { border-color: #E2BE9A; }
+      .tone-lemon { background: linear-gradient(135deg, #FDF5DF, #FCF9F2, #F8EAC4); border-color: #ECDBAF; }
+      .tone-lemon .photo-placeholder-inner { border-color: #D8BE7F; }
+
+      .photo-icon-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .photo-desc {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 27ch;
+      }
+
+      /* KICKERS & HEADINGS (Tek vurgu rengi: turuncu-kiremit #BA5214) */
+      .kicker {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .kicker-sep {
+        margin: 0 8px;
+        color: var(--accent);
+        opacity: 0.7;
+      }
+
+      .section-title {
+        margin-top: 8px;
+        font-size: clamp(32px, 3.8vw, 42px);
+        font-weight: 600;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+
+      .section-title em, .hero-title em {
+        font-style: italic;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .section-desc {
+        margin-top: 12px;
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      /* SAYFA GENELİ SABİT BOTANİK SÜSLEME (%12-15 opaklık, organik kenar dağılımı) */
+      .page-botanicals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+        color: var(--accent);
+      }
+
+      .botanical-deco {
+        position: absolute;
+        display: block;
+        will-change: transform;
+      }
+
+      .botanical-deco--desktop {
+        display: none;
+      }
+
+      @keyframes botanicalFloatA {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+        35% { transform: translate3d(10px, -14px, 0) rotate(calc(var(--rot, 0deg) + 5.5deg)); }
+        70% { transform: translate3d(-7px, -5px, 0) rotate(calc(var(--rot, 0deg) - 3deg)); }
+      }
+
+      @keyframes botanicalFloatB {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+        35% { transform: translate3d(-11px, 13px, 0) rotate(calc(var(--rot, 0deg) - 5.5deg)); }
+        70% { transform: translate3d(8px, 5px, 0) rotate(calc(var(--rot, 0deg) + 3.5deg)); }
+      }
+
+      /* Mobil: sadece 4 köşe-kenar öğesi (1: Papatya, 5: Zeytin, 4: Zeytin, 8: Papatya) */
+      .botanical-deco--1 { --rot: -24deg; top: 68px; left: -6px; width: 36px; opacity: 0.13; animation: botanicalFloatA 11.2s ease-in-out infinite; }
+      .botanical-deco--5 { --rot: -16deg; top: 76px; right: -8px; width: 44px; opacity: 0.13; animation: botanicalFloatB 14.5s ease-in-out -2s infinite; }
+      .botanical-deco--4 { --rot: -32deg; bottom: 72px; left: -8px; width: 42px; opacity: 0.14; animation: botanicalFloatA 10.4s ease-in-out -5s infinite; }
+      .botanical-deco--8 { --rot: -31deg; bottom: 84px; right: -6px; width: 40px; opacity: 0.15; animation: botanicalFloatB 13.4s ease-in-out -8s infinite; }
+
+      /* Masaüstü: 9 adet, düzensiz aralıklarla sağ ve sol dış boşluklarda (içerik sütunu dışında) */
+      @media (min-width: 768px) {
+        .botanical-deco--desktop { display: block; }
+
+        /* Sol kenar: Papatya (#1) + Zeytin (#2) yakın küme, ortada geniş boşluk, sonra Papatya (#3), Zeytin (#4) */
+        .botanical-deco--1 {
+          top: 10%;
+          bottom: auto;
+          left: max(4px, min(1.8%, calc(50% - 625px)));
+          width: 38px;
+          opacity: 0.13;
+        }
+        .botanical-deco--2 {
+          --rot: 17deg;
+          top: 19%;
+          left: max(8px, min(4.8%, calc(50% - 645px)));
+          width: 72px;
+          opacity: 0.14;
+          animation: botanicalFloatB 13.8s ease-in-out -4s infinite;
+        }
+        .botanical-deco--3 {
+          --rot: 39deg;
+          top: 58%;
+          left: max(4px, min(2.4%, calc(50% - 635px)));
+          width: 54px;
+          opacity: 0.12;
+          animation: botanicalFloatA 12.6s ease-in-out -7s infinite;
+        }
+        .botanical-deco--4 {
+          top: 83%;
+          bottom: auto;
+          left: max(10px, min(5.4%, calc(50% - 625px)));
+          width: 46px;
+          opacity: 0.15;
+        }
+
+        /* Sağ kenar: Zeytin (#5), boşluk, Papatya (#6) + Zeytin (#7) kümesi, boşluk, Papatya (#8) + Zeytin (#9) köşe kümesi */
+        .botanical-deco--5 {
+          top: 13%;
+          bottom: auto;
+          right: max(6px, min(4.4%, calc(50% - 640px)));
+          width: 66px;
+          opacity: 0.13;
+        }
+        .botanical-deco--6 {
+          --rot: 26deg;
+          top: 39%;
+          right: max(4px, min(1.5%, calc(50% - 620px)));
+          width: 36px;
+          opacity: 0.14;
+          animation: botanicalFloatA 10.9s ease-in-out -3s infinite;
+        }
+        .botanical-deco--7 {
+          --rot: 47deg;
+          top: 47%;
+          right: max(10px, min(5.6%, calc(50% - 625px)));
+          width: 44px;
+          opacity: 0.12;
+          animation: botanicalFloatB 12.1s ease-in-out -6s infinite;
+        }
+        .botanical-deco--8 {
+          top: 72%;
+          bottom: auto;
+          right: max(6px, min(2.0%, calc(50% - 638px)));
+          width: 62px;
+          opacity: 0.15;
+        }
+        .botanical-deco--9 {
+          --rot: 24deg;
+          top: 86%;
+          right: max(12px, min(6.2%, calc(50% - 625px)));
+          width: 42px;
+          opacity: 0.12;
+          animation: botanicalFloatA 11.6s ease-in-out -9s infinite;
+        }
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        padding: 44px 0 58px;
+        background: linear-gradient(180deg, rgba(255, 241, 227, 0.65) 0%, #FCF9F2 100%);
+      }
+
+      @media (min-width: 1024px) { .hero { padding: 72px 0 84px; } }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+      }
+
+      .hero-copy { display: flex; flex-direction: column; justify-content: center; }
+
+      .hero-title {
+        margin-top: 14px;
+        font-size: clamp(40px, 4.8vw, 60px);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      .hero-desc {
+        margin-top: 20px;
+        font-size: 17px;
+        line-height: 1.72;
+        color: var(--muted);
+        max-width: 54ch;
+      }
+
+      .hero-buttons {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .hero-buttons { flex-direction: row; align-items: center; }
+      }
+
+      .hero-photo { width: 100%; aspect-ratio: 4 / 3; max-height: 460px; }
+
+      /* GÜVEN ŞERİDİ */
+      .trust-strip {
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+        background: rgba(253, 245, 223, 0.78);
+      }
+
+      .trust-grid { display: grid; grid-template-columns: 1fr; }
+      @media (min-width: 768px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
+
+      .trust-item {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .trust-item:last-child { border-bottom: none; }
+
+      @media (min-width: 768px) {
+        .trust-item {
+          padding: 30px 28px;
+          border-bottom: none;
+          border-right: 1px solid var(--hairline);
+        }
+        .trust-item:first-child { padding-left: 0; }
+        .trust-item:last-child { padding-right: 0; border-right: none; }
+      }
+
+      .trust-num {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+
+      .trust-item h2 { font-size: 24px; font-weight: 600; }
+      .trust-item p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+      /* SECTIONS */
+      .section-pad { padding: 60px 0; }
+      @media (min-width: 1024px) { .section-pad { padding: 88px 0; } }
+
+      .section-olive-tint {
+        background: rgba(238, 244, 235, 0.68);
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .section-apricot-tint {
+        background: rgba(255, 241, 227, 0.7);
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      /* PAKETLER */
+      .packages-grid {
+        margin-top: 38px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .packages-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      }
+
+      .package-card { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+      .package-head { padding: 26px 26px 22px; }
+      .package-body { padding: 24px 26px 0; }
+      .package-foot { padding: 26px; }
+      .package-price { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--olive); }
+
+      .dot-list {
+        list-style: none;
+        padding: 18px 0 0;
+        margin: 18px 0 0;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .dot-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .dot-list li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--accent);
+        margin-top: 8px;
+        flex-shrink: 0;
+      }
+
+      /* ÖRNEK MENÜLER */
+      .menus-header { display: flex; flex-direction: column; gap: 20px; }
+      @media (min-width: 1024px) {
+        .menus-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      }
+
+      .filter-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 6px;
+        background: var(--bg-white);
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        align-self: flex-start;
+      }
+
+      .filter-btn {
+        min-height: 38px;
+        padding: 6px 15px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .filter-btn:hover { color: var(--ink); background: var(--bg-apricot); }
+      .filter-btn.active { background: var(--olive); color: #FFFFFF; }
+
+      .menus-grid {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .menus-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+      }
+
+      .sample-menu-card {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .sample-menu-card[hidden] { display: none; }
+      .sample-photo { aspect-ratio: 16 / 10; }
+
+      /* KENDİ MENÜNÜ OLUŞTUR */
+      .gift-callout {
+        margin-top: 14px;
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 12px;
+        background: var(--bg-apricot);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .builder-layout {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .builder-layout { grid-template-columns: 7fr 5fr; gap: 36px; }
+      }
+
+      .builder-left-surface {
+        background: var(--bg-canvas);
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 10px 30px -16px rgba(92, 68, 46, 0.08);
+      }
+
+      @media (min-width: 640px) {
+        .builder-left-surface { padding: 24px; }
+      }
+
+      .guest-bar {
+        background: var(--bg-white);
+        border: 1px solid var(--hairline);
+        border-radius: 20px;
+        padding: 18px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .stepper-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid var(--accent-border);
+        background: var(--bg-apricot);
+        color: var(--accent);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stepper-btn:hover { background: #FFE4C8; }
+
+      .stepper-input {
+        width: 74px;
+        height: 42px;
+        text-align: center;
+        border-radius: 12px;
+        border: 1px solid #E3D4BC;
+        background: var(--bg-canvas);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .cat-tab {
+        min-height: 38px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline);
+        background: var(--bg-white);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 160ms ease;
+      }
+
+      .cat-tab:hover { border-color: var(--accent-border); color: var(--ink); background: var(--bg-apricot); }
+      .cat-tab.active { background: var(--olive); border-color: var(--olive); color: #FFFFFF; }
+
+      .cat-group-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 24px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .cat-group-title:first-child { margin-top: 0; }
+
+      .cat-group-note {
+        font-size: 13px;
+        color: var(--muted);
+        margin: -4px 0 12px;
+        line-height: 1.5;
+      }
+
+      .dishes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      @media (min-width: 640px) {
+        .dishes-grid { gap: 14px; }
+      }
+
+      .dish-card {
+        position: relative;
+        text-align: left;
+        background: var(--bg-white);
+        border: 1.5px solid var(--hairline);
+        border-radius: 16px;
+        padding: 13px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .dish-card { padding: 15px 16px; }
+      }
+
+      .dish-card:hover {
+        border-color: #D7C6AC;
+        transform: translateY(-1px);
+      }
+
+      .dish-card.selected {
+        background: var(--bg-olive);
+        border-color: var(--olive);
+        box-shadow: 0 6px 18px -8px rgba(63, 94, 54, 0.28);
+      }
+
+      .dish-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+
+      .dish-portion {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.45;
+      }
+
+      .dish-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 7px;
+        border-top: 1px solid rgba(239, 228, 206, 0.7);
+      }
+
+      .dish-price {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--olive);
+      }
+
+      .dish-toggle-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--bg-apricot);
+        color: var(--accent);
+      }
+
+      .dish-card.selected .dish-toggle-pill {
+        background: var(--olive);
+        color: #FFFFFF;
+      }
+
+      .choc-qty-box,
+      .dish-qty-box,
+      .flavor-picker {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed #BACDB2;
+      }
+
+      .choc-qty-box,
+      .dish-qty-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .flavor-picker-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      .flavor-picker-hint {
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .flavor-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .flavor-chip {
+        min-height: 26px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid #BACDB2;
+        background: #FFFFFF;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+      }
+
+      .flavor-chip:hover:not(:disabled) {
+        border-color: var(--olive);
+        background: #F6FAF4;
+      }
+
+      .flavor-chip.active {
+        background: var(--olive);
+        border-color: var(--olive);
+        color: #FFFFFF;
+        font-weight: 600;
+      }
+
+      .flavor-chip:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .flavor-chip-group {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .flavor-note {
+        font-size: 10.5px;
+        font-weight: 400;
+        color: var(--muted);
+        line-height: 1.25;
+      }
+
+      .flavor-warning {
+        margin: 6px 0 0;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .choc-mini-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 1px solid var(--olive);
+        background: #FFFFFF;
+        color: var(--olive);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .choc-mini-btn:hover {
+        background: #EEF4EB;
+      }
+
+      .choc-mini-input {
+        width: 48px;
+        height: 28px;
+        text-align: center;
+        border-radius: 8px;
+        border: 1px solid #BACDB2;
+        background: #FFFFFF;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* TESLİM ŞEKLİ SEÇİMİ */
+      .delivery-options {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .delivery-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1.5px solid var(--hairline);
+        background: var(--bg-white);
+        cursor: pointer;
+        transition: border-color 160ms ease, background-color 160ms ease;
+      }
+
+      .delivery-option.active {
+        border-color: var(--olive);
+        background: var(--bg-olive);
+      }
+
+      .delivery-option input[type="radio"] {
+        margin-top: 4px;
+        accent-color: var(--olive);
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+      }
+
+      /* SAĞ ÖZET PANELİ (Masaüstü Yapışkan) */
+      .summary-panel {
+        background: var(--bg-white);
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 34px -14px rgba(92, 68, 46, 0.14);
+      }
+
+      @media (min-width: 1024px) {
+        .summary-panel {
+          position: sticky;
+          top: 84px;
+        }
+      }
+
+      .summary-head {
+        background: linear-gradient(135deg, #EEF4EB, #E4EEDF);
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .summary-body {
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .selected-chips-list {
+        max-height: 220px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-right: 4px;
+      }
+
+      .selected-item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        padding: 6px 10px;
+        background: var(--bg-canvas);
+        border: 1px solid var(--hairline);
+        border-radius: 10px;
+      }
+
+      .gift-hint {
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px dashed var(--accent);
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.45;
+      }
+      .gift-hint strong { color: var(--accent); }
+      .gift-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 12px;
+        background: var(--bg-apricot);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        border-radius: 12px;
+      }
+
+      .remove-item-btn {
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .remove-item-btn:hover { background: var(--bg-apricot); }
+
+      .calc-breakdown {
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+        padding: 12px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .calc-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .calc-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding-top: 6px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+
+      .field-control {
+        width: 100%;
+        min-height: 42px;
+        border-radius: 12px;
+        border: 1px solid #E3D4BC;
+        background: var(--bg-canvas);
+        padding: 8px 12px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      .field-control:focus { outline: 2px solid var(--olive); outline-offset: 1px; }
+
+      .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      @media (min-width: 540px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+
+      /* BUGÜNÜN SUNUMU */
+      .gallery-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+      .gallery-photo { aspect-ratio: 1 / 1; }
+
+      /* BİZ KİMİZ (Taşma ve üst üste binme sorunu tamamen giderildi) */
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .story-grid { grid-template-columns: 5fr 7fr; gap: 56px; }
+      }
+
+      .story-photo {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 440px;
+      }
+
+      .drop-cap::first-letter {
+        font-family: var(--font-display);
+        float: left;
+        font-size: 3.3rem;
+        line-height: 0.84;
+        padding-right: 0.6rem;
+        padding-top: 0.25rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      /* NASIL SİPARİŞ VERİLİR */
+      .steps-grid {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      }
+
+      @media (min-width: 1024px) {
+        .steps-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+
+      .step-card {
+        background: var(--bg-white);
+        border: 1px solid var(--hairline);
+        border-radius: 20px;
+        padding: 22px;
+      }
+
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: var(--bg-apricot);
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .dish-alg { margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+      .alg-box { border-radius: 14px; border: 1px solid #ECDBAF; background: var(--bg-lemon); padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+      .alg-box p { margin: 0 0 8px; color: var(--ink); }
+      .alg-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 500; }
+      .alg-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--olive); cursor: pointer; }
+      .info-grid { margin-top: 20px; display: grid; gap: 20px; grid-template-columns: 1fr; }
+      @media (min-width: 860px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+      .info-grid .notice-box { margin-top: 0; background: #fff; border-color: var(--hairline); }
+      .notice-box {
+        margin-top: 28px;
+        border-radius: 20px;
+        border: 1px solid #ECDBAF;
+        background: var(--bg-lemon);
+        padding: 22px 24px;
+      }
+
+      /* FOOTER */
+      .site-footer {
+        border-top: 1px solid var(--hairline);
+        background: var(--bg-olive);
+        padding: 52px 0 116px;
+      }
+
+      @media (min-width: 1024px) {
+        .site-footer { padding: 52px 0 40px; }
+      }
+
+      .footer-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+      @media (min-width: 768px) { .footer-grid { grid-template-columns: 5fr 3fr 4fr; gap: 40px; } }
+      .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
+      .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid #D7E4D1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--muted); }
+
+      /* MOBİL YAPIŞKAN ÖZET ÇUBUĞU */
+      .mobile-sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 35;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--hairline);
+        box-shadow: 0 -8px 24px -10px rgba(44, 34, 30, 0.14);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      @media (min-width: 1024px) {
+        .mobile-sticky-bar { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition-duration: 0.01ms !important; }
+        .botanical-deco {
+          animation: none !important;
+          transform: rotate(var(--rot, 0deg)) !important;
+        }
+      }
+    
+      /* Telefon düzeltmesi: başlık taşmasın, süslemeler yatay kaydırma yaratmasın */
+      html { overflow-x: hidden; }
+      @supports (overflow: clip) { html, body { overflow-x: clip; } }
+      @media (max-width: 480px) {
+        .header-inner { gap: 10px; }
+        .brand-wordmark { font-size: 19px; }
+        .header-actions { gap: 6px; }
+        .header-actions .btn-primary { padding: 8px 12px !important; font-size: 13px; min-height: 40px; }
+        .mobile-toggle { width: 40px; height: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SAYFA GENELİ SABİT ÇİÇEK & ZEYTİN DALI KATMANI (Papatya ve zeytin dalı ardışık dizilmez) -->
+    <div class="page-botanicals" aria-hidden="true">
+      <!-- 1. Papatya (sol üst — mobil & masaüstü) -->
+      <svg class="botanical-deco botanical-deco--1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="5" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(45 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(90 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(135 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(180 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(225 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(270 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(315 32 32)" />
+      </svg>
+
+      <!-- 2. Zeytin dalı (sol üst-orta — sadece masaüstü) -->
+      <svg class="botanical-deco botanical-deco--desktop botanical-deco--2" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 66 Q38 42 64 16" />
+        <path d="M26 55 Q17 44 24 35 Q33 43 26 55 Z" />
+        <path d="M35 46 Q46 53 54 44 Q43 37 35 46 Z" />
+        <path d="M44 37 Q34 25 42 17 Q51 26 44 37 Z" />
+        <path d="M53 28 Q64 34 71 25 Q61 19 53 28 Z" />
+        <path d="M62 18 Q64 9 72 8 Q71 16 62 18 Z" />
+        <ellipse cx="32" cy="57" rx="3.2" ry="4.4" transform="rotate(-24 32 57)" />
+        <ellipse cx="52" cy="37" rx="3" ry="4.2" transform="rotate(20 52 37)" />
+      </svg>
+
+      <!-- 3. Papatya (sol alt-orta — sadece masaüstü) -->
+      <svg class="botanical-deco botanical-deco--desktop botanical-deco--3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="30" r="4.8" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(45 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(90 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(135 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(180 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(225 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(270 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(315 32 30)" />
+        <path d="M32 51 Q31 56 33.5 61" />
+      </svg>
+
+      <!-- 4. Zeytin dalı (sol alt — mobil & masaüstü) -->
+      <svg class="botanical-deco botanical-deco--4" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M64 62 Q40 44 16 18" />
+        <path d="M52 53 Q61 42 54 33 Q45 42 52 53 Z" />
+        <path d="M42 45 Q31 51 24 42 Q35 36 42 45 Z" />
+        <path d="M34 36 Q44 24 36 16 Q27 25 34 36 Z" />
+        <path d="M24 27 Q13 33 7 24 Q17 18 24 27 Z" />
+        <ellipse cx="46" cy="54" rx="3.1" ry="4.3" transform="rotate(24 46 54)" />
+        <ellipse cx="26" cy="36" rx="2.9" ry="4" transform="rotate(-18 26 36)" />
+      </svg>
+
+      <!-- 5. Zeytin dalı (sağ üst — mobil & masaüstü) -->
+      <svg class="botanical-deco botanical-deco--5" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 64 Q42 42 62 14" />
+        <path d="M28 53 Q19 42 26 33 Q35 41 28 53 Z" />
+        <path d="M37 44 Q48 51 55 41 Q44 35 37 44 Z" />
+        <path d="M45 34 Q35 23 43 15 Q52 24 45 34 Z" />
+        <path d="M54 24 Q64 30 70 21 Q60 15 54 24 Z" />
+        <ellipse cx="48" cy="48" rx="3" ry="4.2" transform="rotate(18 48 48)" />
+      </svg>
+
+      <!-- 6. Papatya (sağ orta-üst — sadece masaüstü) -->
+      <svg class="botanical-deco botanical-deco--desktop botanical-deco--6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="5" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(45 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(90 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(135 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(180 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(225 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(270 32 32)" />
+        <path d="M32 25 C29 17 29.5 10 32 10 C34.5 10 35 17 32 25 Z" transform="rotate(315 32 32)" />
+      </svg>
+
+      <!-- 7. Zeytin dalı (sağ orta — sadece masaüstü) -->
+      <svg class="botanical-deco botanical-deco--desktop botanical-deco--7" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M64 62 Q40 44 16 18" />
+        <path d="M52 53 Q61 42 54 33 Q45 42 52 53 Z" />
+        <path d="M42 45 Q31 51 24 42 Q35 36 42 45 Z" />
+        <path d="M34 36 Q44 24 36 16 Q27 25 34 36 Z" />
+        <ellipse cx="46" cy="54" rx="3.1" ry="4.3" transform="rotate(24 46 54)" />
+      </svg>
+
+      <!-- 8. Papatya (sağ alt-orta — mobil & masaüstü) -->
+      <svg class="botanical-deco botanical-deco--8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="30" r="4.8" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(45 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(90 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(135 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(180 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(225 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(270 32 30)" />
+        <path d="M32 23.5 C29.2 16 29.8 9 32 9 C34.2 9 34.8 16 32 23.5 Z" transform="rotate(315 32 30)" />
+        <path d="M32 51 Q31 56 33.5 61" />
+      </svg>
+
+      <!-- 9. Zeytin dalı (sağ alt köşe — sadece masaüstü) -->
+      <svg class="botanical-deco botanical-deco--desktop botanical-deco--9" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 66 Q38 42 64 16" />
+        <path d="M26 55 Q17 44 24 35 Q33 43 26 55 Z" />
+        <path d="M35 46 Q46 53 54 44 Q43 37 35 46 Z" />
+        <path d="M44 37 Q34 25 42 17 Q51 26 44 37 Z" />
+        <path d="M53 28 Q64 34 71 25 Q61 19 53 28 Z" />
+        <ellipse cx="32" cy="57" rx="3.2" ry="4.4" transform="rotate(-24 32 57)" />
+      </svg>
+    </div>
+
+    <!-- 1. ÜST MENÜ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#giris" class="brand-wordmark">Ayvacık Catering</a>
+
+        <nav class="desktop-nav" aria-label="Ana menü">
+          <a href="#menuler">Menüler</a>
+          <a href="#kendi-menun">Kendi menünü oluştur</a>
+          <a href="#bugunun-sunumu">Bugünün sunumu</a>
+          <a href="#biz-kimiz">Biz kimiz</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#kendi-menun" class="btn btn-primary" style="min-height: 40px; padding: 8px 18px;">
+            Rezervasyon yap
+          </a>
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-label="Menüyü aç"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <a href="#paketler" class="drawer-link">Paketler</a>
+        <a href="#menuler" class="drawer-link">Menüler</a>
+        <a href="#kendi-menun" class="drawer-link">Kendi menünü oluştur</a>
+        <a href="#bugunun-sunumu" class="drawer-link">Bugünün sunumu</a>
+        <a href="#biz-kimiz" class="drawer-link">Biz kimiz</a>
+        <a
+          id="mobile-drawer-wa"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+          style="width: 100%; margin-top: 10px;"
+        >
+          WhatsApp'tan yaz
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. GİRİŞ -->
+      <section id="giris" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">
+              <span>Çanakkale Ayvacık</span>
+              <span class="kicker-sep" aria-hidden="true">·</span>
+              <span>Anne ve Kızlarının Mutfağı</span>
+            </p>
+            <h1 class="hero-title">
+              Günleriniz ve <em>Kutlamalarınız</em> Bize Emanet.
+            </h1>
+            <p class="hero-desc">
+              Her lezzeti kendi el emeğimiz, özenle seçtiğimiz malzemeler ve yılların
+              tecrübesiyle yapıyoruz. Tüm ürünleri taze ve özenli bir şekilde hazırlıyoruz.
+              Yoğun iş temponuzda veya özel davetlerinizde ev sıcaklığı ve özeninizi sofranıza taşıyoruz.
+            </p>
+            <div class="hero-buttons">
+              <a href="#paketler" class="btn btn-primary" style="min-height: 48px; padding: 12px 28px;">
+                Menüleri gör →
+              </a>
+              <a
+                id="hero-wa-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                style="min-height: 48px; padding: 12px 28px;"
+              >
+                WhatsApp'tan yaz
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="photo-arched hero-photo hero-img-wrap">
+              <img src="img/logo-yesil.webp" alt="Ayvacık Catering logosu" class="hero-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GÜVEN ŞERİDİ -->
+      <section class="trust-strip" aria-label="Mutfağımızın temel ilkeleri">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <p class="trust-num tabular-nums">01.</p>
+            <h2>El emeği ve özenli malzemeler</h2>
+            <p>Doğal malzemeler, yılların tecrübesi ve kendi el emeğimizle her lezzeti özenle hazırlıyoruz.</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-num tabular-nums">02.</p>
+            <h2>Her sipariş davetinize özel, taze hazırlanır</h2>
+            <p>Beklemiş ürün değil; tüm ikramlar davetinize özel, taze ve özenli bir şekilde hazırlanır.</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-num tabular-nums">03.</p>
+            <h2>Ayvacık ve çevresine teslimat</h2>
+            <p>
+              Ayvacık merkez dışındaki adresler için mesafeye göre ek ücret uygulanır,
+              WhatsApp'tan bilgi alabilirsiniz. Ayvacık merkezden gel-al da mümkündür.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PAKETLER -->
+      <section id="paketler" class="section-pad">
+        <div class="container">
+          <p class="kicker">
+            <span>Kişi başı fiyatlandırma</span>
+            <span class="kicker-sep" aria-hidden="true">·</span>
+            <span>En az 10 kişilik siparişler</span>
+          </p>
+          <h2 class="section-title">
+            Davetinize göre <em>üç özenli</em> paket
+          </h2>
+          <p class="section-desc">
+            Kişi başı başlangıç fiyatlarımızdır (en az 10 kişi). İsterseniz aşağıdaki
+            menü oluşturucudan kendi sofranızı tek tek oluşturabilirsiniz.
+          </p>
+          <div class="opening-note">
+            <span class="opening-badge"><span class="opening-dot"></span>Açılış fiyatları</span>
+            <span>Yeni açıldığımız için fiyatlarımız <strong>31 Ocak 2027'ye kadar</strong> açılışa özeldir. Bu tarihten sonra güncellenecektir.</span>
+          </div>
+
+          <div class="packages-grid">
+            <article class="card-silk package-card">
+              <div>
+                <div class="package-head" style="background: linear-gradient(135deg, #EEF4EB, #E4EEDF);">
+                  <p style="font-size: 12px; font-weight: 500; color: #6E5D55;">Ev toplantıları · Gün buluşmaları</p>
+                  <h3 style="margin-top: 6px; font-size: 28px; font-weight: 600;">Gün tabağı</h3>
+                  <div style="margin-top: 12px; display: flex; align-items: baseline; gap: 6px;">
+                    <span class="package-price tabular-nums">300 TL'den</span>
+                    <span style="font-size: 12px; font-weight: 500; color: #6E5D55;">/ kişi başı</span>
+                  </div>
+                </div>
+                <div class="package-body">
+                  <p style="font-size: 14px; color: #6E5D55;">
+                    Her misafir için özenle kutulanmış, servis kolaylığı sağlayan porsiyonluk ev yapımı tabak.
+                  </p>
+                  <ul class="dot-list">
+                    <li>Zeytinyağlı yaprak sarma</li>
+                    <li>Gül böreği ya da rulo börek</li>
+                    <li>Günün zeytinyağlısı veya mezesi</li>
+                    <li>Kurabiye çeşitleri veya gün tatlısı</li>
+                    <li>En az 10 kişi · Kutulu sunum</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="package-foot">
+                <a href="#kendi-menun" class="btn btn-primary" style="width: 100%;">
+                  Menüden düzenle →
+                </a>
+              </div>
+            </article>
+
+            <article class="card-silk package-card">
+              <div>
+                <div class="package-head" style="background: linear-gradient(135deg, #FDF5DF, #F7E8C3);">
+                  <p style="font-size: 12px; font-weight: 500; color: #6E5D55;">Doğum günü · Baby shower</p>
+                  <h3 style="margin-top: 6px; font-size: 28px; font-weight: 600;">Kutlama masası</h3>
+                  <div style="margin-top: 12px; display: flex; align-items: baseline; gap: 6px;">
+                    <span class="package-price tabular-nums">385 TL'den</span>
+                    <span style="font-size: 12px; font-weight: 500; color: #6E5D55;">/ kişi başı</span>
+                  </div>
+                </div>
+                <div class="package-body">
+                  <p style="font-size: 14px; color: #6E5D55;">
+                    Canlı, ferah ve masa düzenine yakışan, hem göze hem damağa hitap eden ikram sofrası.
+                  </p>
+                  <ul class="dot-list">
+                    <li>İki çeşit ev yapımı tuzlu</li>
+                    <li>Üç çeşit mini tatlı</li>
+                    <li>Bir çeşit taze salata</li>
+                    <li>Her sipariş davetinize özel, taze hazırlanır</li>
+                    <li>En az 10 kişi · Masaya hazır</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="package-foot">
+                <a href="#kendi-menun" class="btn btn-primary" style="width: 100%;">
+                  Menüden düzenle →
+                </a>
+              </div>
+            </article>
+
+            <article class="card-silk package-card">
+              <div>
+                <div class="package-head" style="background: linear-gradient(135deg, #FFF1E3, #FDE5CD);">
+                  <p style="font-size: 12px; font-weight: 500; color: #6E5D55;">Kız isteme · Nişan davetleri</p>
+                  <h3 style="margin-top: 6px; font-size: 28px; font-weight: 600;">Aile sofrası</h3>
+                  <div style="margin-top: 12px; display: flex; align-items: baseline; gap: 6px;">
+                    <span class="package-price tabular-nums">475 TL'den</span>
+                    <span style="font-size: 12px; font-weight: 500; color: #6E5D55;">/ kişi başı</span>
+                  </div>
+                </div>
+                <div class="package-body">
+                  <p style="font-size: 14px; color: #6E5D55;">
+                    Aile büyüklerini mahcup etmeyecek, uzun sohbetli akşamlar için eksiksiz Ege sofrası.
+                  </p>
+                  <ul class="dot-list">
+                    <li>Zeytinyağlı sarma</li>
+                    <li>Bir çeşit çorba</li>
+                    <li>Bir çeşit ev yemeği</li>
+                    <li>Soğuk mezeler</li>
+                    <li>El yapımı börekler</li>
+                    <li>İki çeşit ev yapımı tatlı</li>
+                    <li>En az 10 kişi · Özenli sunum</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="package-foot">
+                <a href="#kendi-menun" class="btn btn-primary" style="width: 100%;">
+                  Menüden düzenle →
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ÖRNEK MENÜLER -->
+      <section id="menuler" class="section-pad section-olive-tint">
+        <div class="container">
+          <div class="menus-header">
+            <div>
+              <p class="kicker">
+                <span>İsteğe göre uyarlanabilir</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>En az 10 kişi</span>
+              </p>
+              <h2 class="section-title">
+                Sofralarımızdan <em>örnek menüler</em>
+              </h2>
+              <p class="section-desc">
+                Hazır menülerden ilham alabilir, dilediğinizin altındaki “Bu menüyü düzenle”
+                butonuna basarak yemekleri kendi listenizde düzenleyebilirsiniz.
+              </p>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Örnek menü kategorileri">
+              <button type="button" class="filter-btn active" data-sample-filter="tumu">Tümü</button>
+              <button type="button" class="filter-btn" data-sample-filter="gun">Gün &amp; Kahvaltı</button>
+              <button type="button" class="filter-btn" data-sample-filter="kutlama">Kutlama &amp; Çocuk</button>
+              <button type="button" class="filter-btn" data-sample-filter="isteme">İsteme &amp; Nişan</button>
+            </div>
+          </div>
+
+          <div class="menus-grid" id="sample-menus-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. YENİ BÖLÜM: KENDİ MENÜNÜ OLUŞTUR -->
+      <section id="kendi-menun" class="section-pad">
+        <div class="container">
+          <div>
+            <p class="kicker">
+              <span>Canlı fiyat hesaplama</span>
+              <span class="kicker-sep" aria-hidden="true">·</span>
+              <span>En az 10 kişi · En az 3 çeşit</span>
+            </p>
+            <h2 class="section-title">
+              Kendi <em>menünü</em> oluştur
+            </h2>
+            <p class="section-desc">
+              Toplam kişi sayınızı girin, dilediğiniz yemeklere tek dokunuşla ekleyin; isterseniz her
+              yemek için ayrı kişi sayısı (en az 10, en fazla toplamın 2 katı) belirleyin.
+            </p>
+            <p class="gift-callout">
+              🎁 6 çeşit ve üzeri menülerde bir kutu kurabiye bizden.
+            </p>
+          </div>
+
+          <div class="builder-layout">
+            <!-- Sol: Kişi sayısı + Kategoriler + Yemek Kartları + Teslim Şekli -->
+            <div class="builder-left-surface">
+              <div class="guest-bar">
+                <div>
+                  <label for="builder-guests" style="font-weight: 600; font-size: 15px; display: block;">
+                    Toplam kişi sayısı
+                  </label>
+                  <span style="font-size: 12px; color: var(--muted);">En az 10 kişi için hazırlanır</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="guest-minus" aria-label="Kişi sayısını azalt">−</button>
+                  <input
+                    id="builder-guests"
+                    type="number"
+                    min="10"
+                    value="10"
+                    class="stepper-input tabular-nums"
+                  />
+                  <button type="button" class="stepper-btn" id="guest-plus" aria-label="Kişi sayısını artır">+</button>
+                </div>
+              </div>
+
+              <!-- Kategori Sekmeleri -->
+              <div class="cat-tabs" id="builder-cat-tabs" role="tablist" aria-label="Yemek kategorileri"></div>
+
+              <!-- Yemek Listesi -->
+              <div id="builder-dishes-container"></div>
+
+              <!-- Teslim Şekli Seçimi -->
+              <div style="margin-top: 34px;">
+                <p class="kicker">Teslimat ve kurulum tercihiniz</p>
+                <h3 style="font-size: 26px; font-weight: 600; margin-top: 4px;">Teslim şekli seçin</h3>
+
+                <div class="delivery-options" id="delivery-options">
+                  <label class="delivery-option active" data-delivery="kutulu">
+                    <input type="radio" name="delivery_type" value="kutulu" checked />
+                    <div>
+                      <strong style="font-size: 14px; display: block;">1) Kutulu teslim</strong>
+                      <span style="font-size: 13px; color: var(--muted);">
+                        Şık kutularda adresinize teslim ediyoruz. Ayvacık merkez içinde ek ücret yok.
+                      </span>
+                    </div>
+                  </label>
+
+                  <label class="delivery-option" data-delivery="kurulum">
+                    <input type="radio" name="delivery_type" value="kurulum" />
+                    <div>
+                      <strong style="font-size: 14px; display: block;">2) Sunumlu kurulum ve toplama — 750 TL</strong>
+                      <span style="font-size: 13px; color: var(--muted);">
+                        Masanızı kendi sunum tabaklarımızla kuruyor, davet bitince gelip topluyoruz.
+                      </span>
+                    </div>
+                  </label>
+
+                  <label class="delivery-option" data-delivery="servisli">
+                    <input type="radio" name="delivery_type" value="servisli" />
+                    <div style="width: 100%;">
+                      <strong style="font-size: 14px; display: block;">3) Servisli — 2 saate kadar 2.000 TL, sonraki her saat +500 TL</strong>
+                      <span style="font-size: 13px; color: var(--muted); display: block;">
+                        Davet boyunca bir kişi servis yapar, tabakları tazeler, sonunda toplar.
+                      </span>
+                      <div id="servis-hours-wrap" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #BACDB2;">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                          <label for="servis-hours-input" style="font-size: 13px; font-weight: 600;">
+                            Tahmini süre (saat):
+                          </label>
+                          <input
+                            id="servis-hours-input"
+                            type="number"
+                            min="2"
+                            value="2"
+                            class="stepper-input tabular-nums"
+                            style="width: 68px; height: 36px; font-size: 14px;"
+                          />
+                        </div>
+                        <p style="margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5;">
+                          Seçtiğiniz süre tahminidir, ücret davetin gerçek süresine göre belirlenir.
+                          En az 2 saat (2.000 TL), sonraki her saat 500 TL. 30 dakikayı geçen süre bir saat sayılır.
+                        </p>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+
+                <p style="margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.55;">
+                  Fiyatlar Ayvacık merkez içindir. Merkez dışındaki adresler için teslimat, kurulum
+                  ve servis ücreti mesafeye göre WhatsApp'tan bildirilir. Sunum ekipmanında hasar
+                  olması durumunda bedeli ayrıca konuşulur.
+                </p>
+              </div>
+            </div>
+
+            <!-- Sağ: Masaüstü Yapışkan Özet & Rezervasyon Paneli -->
+            <aside class="summary-panel" id="ozet-paneli" aria-label="Menü özeti ve rezervasyon">
+              <div class="summary-head">
+                <p class="kicker" style="font-size: 12px;">Canlı Menü Özeti</p>
+                <h3 style="font-size: 26px; font-weight: 600; margin-top: 2px;">Seçtiğiniz lezzetler</h3>
+              </div>
+
+              <div class="summary-body">
+                <div class="guest-bar" style="padding: 10px 12px; margin-bottom: 12px; border-radius: 12px; background: var(--bg-canvas); border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <label for="sum-guests-input" style="font-weight: 600; font-size: 14px;">Toplam kişi sayısı</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" id="sum-guest-minus" aria-label="Kişi sayısını azalt">−</button>
+                    <input id="sum-guests-input" type="number" min="10" value="10" class="stepper-input tabular-nums" />
+                    <button type="button" class="stepper-btn" id="sum-guest-plus" aria-label="Kişi sayısını artır">+</button>
+                  </div>
+                </div>
+                <div id="selected-dishes-empty" style="font-size: 13px; color: var(--muted); padding: 12px; border-radius: 12px; background: var(--bg-canvas); border: 1px dashed var(--hairline);">
+                  Henüz yemek seçmediniz. Soldaki listeden en az 3 çeşit seçin veya yukarıdaki örnek menülerden birini düzenleyin.
+                </div>
+
+                <div class="selected-chips-list" id="selected-dishes-list" style="display: none;"></div>
+
+                <!-- 6+ çeşit kurabiye hediyesi satırı -->
+                <div class="gift-row" id="gift-cookie-row" style="display: none;">
+                  <span>🎁 Bir kutu kurabiye bizden</span>
+                  <span class="tabular-nums">0 TL</span>
+                </div>
+                <div class="gift-hint" id="gift-hint-row" style="display: none;">
+                  🎁 <span id="gift-hint-text"></span>
+                </div>
+
+                <!-- Etkinlik bilgileri -->
+                <div class="form-row-2">
+                  <div>
+                    <label class="field-label" for="event-type">Etkinlik türü</label>
+                    <select id="event-type" class="field-control">
+                      <option value="Gün">Gün</option>
+                      <option value="Kahvaltı / Brunch">Kahvaltı / Brunch</option>
+                      <option value="Doğum günü">Doğum günü</option>
+                      <option value="Baby shower">Baby shower</option>
+                      <option value="Kız isteme / Söz">Kız isteme / Söz</option>
+                      <option value="Nişan">Nişan</option>
+                      <option value="Akşam daveti">Akşam daveti</option>
+                      <option value="Diğer">Diğer</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="event-date">Tarih</label>
+                    <input id="event-date" type="date" class="field-control" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="event-region">Adres bölgesi</label>
+                  <select id="event-region" class="field-control">
+                    <option value="Ayvacık merkez">Ayvacık merkez</option>
+                    <option value="Ayvacık çevresi">Ayvacık çevresi (merkez dışı)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="field-label" for="event-note">Notunuz ve özel istekleriniz</label>
+                  <textarea id="event-note" class="field-control" rows="3" maxlength="600" style="resize: vertical; min-height: 84px; line-height: 1.5;" placeholder="Örn: Teslim saati 14.00 olsun, böreklerden biri az tuzlu olsun…"></textarea>
+                </div>
+
+                <!-- Hesaplama dökümü -->
+                <div class="calc-breakdown tabular-nums" id="calc-breakdown">
+                  <div class="calc-row">
+                    <span>Yemekler toplamı (<span id="sum-count">0</span> çeşit)</span>
+                    <span id="sum-food-total">0 TL</span>
+                  </div>
+                  <div class="calc-row">
+                    <span>Sunum ve servis (<span id="sum-guests-lbl">10</span> kişi × 45 TL)</span>
+                    <span id="sum-service-total">0 TL</span>
+                  </div>
+                  <div class="calc-row" id="sum-choc-row" style="display: none;">
+                    <span>Söz çikolatası (<span id="sum-choc-qty">50</span> adet)</span>
+                    <span id="sum-choc-total">1.500 TL</span>
+                  </div>
+                  <div class="calc-row" id="sum-delivery-row">
+                    <span>Teslim şekli</span>
+                    <span id="sum-delivery-fee">0 TL</span>
+                  </div>
+                  <div class="calc-total-row">
+                    <span>Tahmini toplam</span>
+                    <span id="sum-grand-total" style="font-family: var(--font-display); font-size: 26px; color: var(--olive);">0 TL</span>
+                  </div>
+                  <div class="calc-row">
+                    <span>Rezervasyon kaporası (%30)</span>
+                    <span id="sum-deposit">0 TL</span>
+                  </div>
+                </div>
+
+                <div class="alg-box" id="alg-box">
+                  <p id="alg-summary">Seçtiğiniz ürünlerde bulunabilecek alerjenler burada listelenir.</p>
+                  <label class="alg-check" for="alg-confirm">
+                    <input type="checkbox" id="alg-confirm" />
+                    <span>Seçtiğim ürünlerin içeriğini ve alerjen bilgisini okudum. Davetimdeki misafirlerin, belirtilen ya da belirtilmeyen hiçbir gıda veya içeriğe karşı bilinen bir alerjisi yoktur.</span>
+                  </label>
+                </div>
+
+                <p id="min-items-warning" style="font-size: 12px; font-weight: 600; color: var(--accent);">
+                  Gönder butonunun açılması için en az 3 çeşit seçmelisiniz (şu an 0/3).
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  <a
+                    id="send-wa-btn"
+                    href="#kendi-menun"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled="true"
+                    class="btn btn-primary is-disabled"
+                    style="width: 100%; min-height: 48px;"
+                  >
+                    Rezervasyon için WhatsApp'tan gönder
+                  </a>
+                  <button type="button" id="copy-wa-btn" class="btn btn-secondary" style="width: 100%; min-height: 44px;">
+                    Mesajı kopyala
+                  </button>
+                </div>
+
+                <p style="font-size: 12px; color: var(--muted); line-height: 1.5;">
+                  Bu tutar tahminidir. Ayvacık merkez dışı teslimat ücreti ve kesin fiyat WhatsApp'ta onaylanır.
+                  Tarihiniz, kesin tutarın %30'u kapora olarak ödendiğinde ayrılır; kalan tutar teslimde ödenir. Ödemeyi elden ya da havale ile yapabilirsiniz; kapora alındığında siparişinizin yazılı onayını WhatsApp'tan iletiriz.
+                  Yeni kurulmuş bir ev mutfağı girişimi olduğumuz için faturalandırma sürecimiz henüz başlamamıştır.
+                  Açılış fiyatlarımız 31 Ocak 2027'ye kadar geçerlidir.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BUGÜNÜN SUNUMU -->
+      <section id="bugunun-sunumu" class="section-pad section-olive-tint">
+        <div class="container">
+          <div class="menus-header">
+            <div>
+              <p class="kicker">
+                <span>Instagram</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>@ayvacikcatering</span>
+              </p>
+              <h2 class="section-title">Bugünün <em>sunumu</em></h2>
+              <p class="section-desc">
+                Her gün kendi misafirlerimize ve sipariş veren ailelere hazırladığımız
+                tabakları, kutu düzenimizi ve mutfaktan sıcak kareleri Instagram hesabımızda
+                paylaşıyoruz.
+              </p>
+            </div>
+            <a
+              href="https://instagram.com/ayvacikcatering"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              @ayvacikcatering'i takip et
+            </a>
+          </div>
+
+          <div class="gallery-grid" style="display: none;"><!-- Fotoğraflar eklenince display:none kaldırılacak -->
+            <div>
+              <div class="photo-placeholder tone-olive gallery-photo">
+                <div class="photo-placeholder-inner">
+                  <div class="photo-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </div>
+                  <p class="photo-desc">Bugünün kutulu gün tabağı</p>
+                </div>
+              </div>
+              <h3 style="margin-top: 10px; font-size: 19px; font-weight: 600;">Bugünün kutulu gün tabağı</h3>
+              <p style="margin-top: 3px; font-size: 13px; color: var(--muted);">Sarma, ıspanaklı gül böreği, kısır ve kurabiye</p>
+            </div>
+
+            <div>
+              <div class="photo-placeholder tone-lemon gallery-photo">
+                <div class="photo-placeholder-inner">
+                  <div class="photo-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </div>
+                  <p class="photo-desc">Fırından yeni çıkan börekler</p>
+                </div>
+              </div>
+              <h3 style="margin-top: 10px; font-size: 19px; font-weight: 600;">Fırından çıkan börekler</h3>
+              <p style="margin-top: 3px; font-size: 13px; color: var(--muted);">Gül böreği ve rulo börek çeşitleri</p>
+            </div>
+
+            <div>
+              <div class="photo-placeholder tone-apricot gallery-photo">
+                <div class="photo-placeholder-inner">
+                  <div class="photo-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </div>
+                  <p class="photo-desc">Kurabiye kutuları</p>
+                </div>
+              </div>
+              <h3 style="margin-top: 10px; font-size: 19px; font-weight: 600;">Kurabiye ve kek kutuları</h3>
+              <p style="margin-top: 3px; font-size: 13px; color: var(--muted);">Ağızda dağılan ev yapımı kurabiyeler ve kekler</p>
+            </div>
+
+            <div>
+              <div class="photo-placeholder tone-olive gallery-photo">
+                <div class="photo-placeholder-inner">
+                  <div class="photo-icon-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </div>
+                  <p class="photo-desc">İsteme ve nişan sunumu</p>
+                </div>
+              </div>
+              <h3 style="margin-top: 10px; font-size: 19px; font-weight: 600;">İsteme ve nişan servisi</h3>
+              <p style="margin-top: 3px; font-size: 13px; color: var(--muted);">Aile sofraları için özenli sunum tabakları</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. BİZ KİMİZ -->
+      <section id="biz-kimiz" class="section-pad section-apricot-tint">
+        <div class="container story-grid no-photo">
+          <div style="display:none">
+            <div class="photo-placeholder photo-arched tone-apricot story-photo">
+              <div class="photo-placeholder-inner">
+                <div class="photo-icon-circle" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                </div>
+                <p class="photo-desc">Anne ve kızlarının Ayvacık mutfağından fotoğrafı</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="kicker">
+              <span>Hikâyemiz</span>
+              <span class="kicker-sep" aria-hidden="true">·</span>
+              <span>Ayvacık mutfağımızdan sofranıza</span>
+            </p>
+            <h2 class="section-title">
+              Ayvacık’ta bir anne ve kızlarının kurduğu <em>ev mutfağı</em>
+            </h2>
+            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px; color: var(--muted); font-size: 16px; line-height: 1.76;">
+              <p class="drop-cap" style="color: var(--ink);">
+                Ayvacık Catering, kendi evimizin mutfağında misafir ağırlamayı seven bir anne
+                ve kızlarının ortak emeğiyle doğdu. Bizim için iyi yemek; gösterişten uzak,
+                malzemesi temiz, elde açılmış ve gönülden hazırlanmış olandır.
+              </p>
+              <p>
+                Yılların mutfak tecrübesiyle, en taze malzemeleri seçerek tüm ürünleri özenli ve
+                taze bir şekilde hazırlıyoruz. Evimizdeki sofraya ne koyuyorsak, misafirlerinize
+                de aynı özenle sunuyoruz.
+              </p>
+              <p>
+                Gün düzenleyen kadınlar, kız isteme ve nişan heyecanı yaşayan aileler, baby
+                shower veya doğum günü hazırlığındaki anneler ve özellikle yoğun iş
+                temposunda misafirine özenli bir sofra kurmaya vakit bulamayanlar için
+                buradayız.
+              </p>
+            </div>
+            <p class="font-display" style="margin-top: 20px; font-style: italic; font-size: 20px; color: var(--accent);">
+              — Sevgi ve özenle, Ayvacık mutfağımızdan
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. NASIL SİPARİŞ VERİLİR -->
+      <section id="siparis" class="section-pad">
+        <div class="container">
+          <div style="max-width: 680px;">
+            <p class="kicker">
+              <span>Adım adım rezervasyon</span>
+              <span class="kicker-sep" aria-hidden="true">·</span>
+              <span>Kolay ve doğrudan iletişim</span>
+            </p>
+            <h2 class="section-title">Nasıl <em>sipariş</em> verilir?</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-badge tabular-nums">01</span>
+              <h3 style="font-size: 22px; font-weight: 600;">Menünü oluştur ya da örnek menüyü düzenle</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
+                En az 10 kişilik davetler için yemeklerini seç, kişi sayını ve teslim şeklini belirle.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <span class="step-badge tabular-nums">02</span>
+              <h3 style="font-size: 22px; font-weight: 600;">WhatsApp'tan gönder</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
+                Oluşan özet mesajını tek dokunuşla gönder veya kopyalayıp bize yaz.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <span class="step-badge tabular-nums">03</span>
+              <h3 style="font-size: 22px; font-weight: 600;">Tarihini ayırtalım</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
+                Aynı gün içinde müsaitliği, kesin tutarı ve varsa merkez dışı teslimat ücretini netleştirelim. %30 kapora (elden ya da havale) ile tarihiniz size ayrılır, yazılı sipariş onayınızı WhatsApp'tan iletiriz.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <span class="step-badge tabular-nums">04</span>
+              <h3 style="font-size: 22px; font-weight: 600;">Teslim al ya da gel al</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted);">
+                Her sipariş davetinize özel, taze hazırlanır; adresine teslim edilir veya Ayvacık merkezden gelip alabilirsin.
+              </p>
+            </div>
+          </div>
+
+          <div class="notice-box">
+            <h3 style="font-size: 21px; font-weight: 600;">En az kaç gün önceden haber vermelisiniz?</h3>
+            <p style="margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.65;">
+              Günde yalnızca bir davete hazırlanıyor, her şeyi davetinize özel ve taze hazırlıyoruz.
+              Bu yüzden takvimimiz çabuk doluyor, ne kadar erken yazarsanız yer bulma şansınız o
+              kadar artar.
+            </p>
+            <p style="margin-top: 8px; font-size: 14px; color: var(--ink); font-weight: 500; line-height: 1.65;">
+              Davetiniz yakın mı? Yine de yazın, müsait bir günümüz varsa memnuniyetle hazırlarız.
+            </p>
+            <div style="margin-top: 16px;">
+              <a
+                id="availability-wa-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                style="min-height: 40px; padding: 8px 20px; font-size: 13px;"
+              >
+                Müsaitlik sor →
+              </a>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="notice-box" id="kapora">
+              <h3 style="font-size: 21px; font-weight: 600;">Kapora ve iptal</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.65;">
+                Günde yalnızca bir davet aldığımız için tarihiniz, kesin tutarın %30'u kapora olarak
+                ödendiğinde size ayrılır. Kalan tutar teslimde ödenir. Ödemeyi Ayvacık'ta elden ya da havale ile yapabilirsiniz; kapora alındığında menü, tarih, tutar ve kalan ödemeyi içeren yazılı sipariş onayınızı WhatsApp'tan iletiriz. Yeni kurulmuş bir ev mutfağı girişimi olduğumuz için faturalandırma sürecimiz henüz başlamamıştır.
+              </p>
+              <ul class="dot-list" style="margin-top: 10px; font-size: 14px;">
+                <li>Davetinize 2 günden fazla varken yapılan iptallerde kaporanın tamamı iade edilir.</li>
+                <li>Son 2 gün içindeki iptallerde, o gün yalnızca size ayrılmış olduğundan kapora iade edilmez.</li>
+                <li>Tarih değişikliğinde, yeni tarihte müsaitliğimiz varsa kaporanız aynen geçerlidir.</li>
+              </ul>
+            </div>
+
+            <div class="notice-box" id="alerjen">
+              <h3 style="font-size: 21px; font-weight: 600;">Alerjen bilgisi</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.65;">
+                Her yemeğin altında içerdiği alerjenleri (gluten, süt, yumurta, kuruyemiş ve yer fıstığı,
+                susam, soya, hardal, kereviz, sülfit) yazdık. Sipariş vermeden önce lütfen bunları okuyun ve misafirlerinizde gıda alerjisi
+                olup olmadığını kontrol edin.
+              </p>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.65;">
+                Ev mutfağımızda bu malzemelerin hepsi kullanıldığı için eser miktarda bulaşma
+                olabilir; tarifler mevsime göre küçük farklılıklar gösterebilir. Alerjisi olan bir
+                misafiriniz varsa sipariş vermeden önce WhatsApp'tan bize yazın, siparişinizi birlikte değerlendirelim.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. ALT BİLGİ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="font-display" style="font-size: 28px; font-weight: 600;">Ayvacık Catering</p>
+            <p style="margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 40ch;">
+              Çanakkale Ayvacık’ta anne ve kızları tarafından kurulan; her siparişi davetinize
+              özel, taze ve özenli bir şekilde hazırlayan ev yapımı catering mutfağı.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-display" style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">İletişim</h2>
+            <ul class="footer-links">
+              <li>
+                <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+                  WhatsApp Sipariş Hattı · 0541 960 58 28
+                </a>
+              </li>
+              <li>
+                <a href="https://instagram.com/ayvacikcatering" target="_blank" rel="noopener noreferrer">
+                  @ayvacikcatering
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ayvacikcatering@gmail.com">ayvacikcatering@gmail.com</a>
+              </li>
+              <li>Ayvacık Merkez, Çanakkale</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-display" style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">Teslimat ve Gel-Al</h2>
+            <p style="font-size: 14px; color: var(--muted);">
+              Ayvacık ve çevresine teslimat. Ayvacık merkez dışındaki adresler için mesafeye göre
+              ek ücret uygulanır, WhatsApp'tan bilgi alabilirsiniz. Ayvacık merkezden gel-al da mümkündür.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Ayvacık Catering · Tüm hakları saklıdır.</p>
+          <div style="display: flex; gap: 20px;">
+            <a href="#paketler">Paketler</a>
+            <a href="#menuler">Örnek Menüler</a>
+            <a href="#kendi-menun">Kendi Menünü Oluştur</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MOBİL YAPIŞKAN ÖZET ÇUBUĞU -->
+    <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Canlı menü özeti">
+      <div style="min-width: 0;">
+        <p style="font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <span id="mob-count">0</span> çeşit · <span id="mob-guests">10</span> kişi<span id="mob-gift-badge" style="display: none; color: var(--accent); font-weight: 600;"> · 🎁 Kurabiye hediye</span><span id="mob-gift-hint" style="display: none; color: var(--accent); font-weight: 600;"></span>
+        </p>
+        <p class="tabular-nums" style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--olive); line-height: 1.15;">
+          <span id="mob-total">0 TL</span>
+        </p>
+      </div>
+      <a
+        href="#ozet-paneli"
+        class="btn btn-primary"
+        style="min-height: 40px; padding: 8px 16px; font-size: 13px;"
+      >
+        Özeti gör &amp; Gönder
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        var WHATSAPP_NUMARASI = "905419605828";
+
+        function getWhatsAppHref(text) {
+          var digits = WHATSAPP_NUMARASI.replace(/\D/g, "");
+          var target = digits.length >= 10 ? digits : "";
+          return "https://wa.me/" + target + "?text=" + encodeURIComponent(text);
+        }
+
+        var generalGreeting = "Merhaba Ayvacık Catering, bilgi ve müsaitlik hakkında yazıyorum.";
+        ["hero-wa-btn", "mobile-drawer-wa", "footer-wa-link"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.href = getWhatsAppHref(generalGreeting);
+        });
+
+        // Mobil menü aç/kapat
+        var menuBtn = document.getElementById("mobile-menu-btn");
+        var drawer = document.getElementById("mobile-drawer");
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener("click", function () {
+            var isOpen = drawer.classList.toggle("open");
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+          });
+          drawer.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              drawer.classList.remove("open");
+              menuBtn.setAttribute("aria-expanded", "false");
+              menuBtn.textContent = "☰";
+            });
+          });
+        }
+
+        // TÜM YEMEKLER
+        var DISHES = [
+          // Kahvaltı ve brunch
+          { id: "sarkuteri", cat: "Kahvaltı ve brunch", name: "Şarküteri tabağı", portion: "Füme etler, salamlar, peynir çeşitleri, kraker, kuruyemiş veya kuru meyveler · kişi başı", price: 200 },
+          { id: "ezine-peynir", cat: "Kahvaltı ve brunch", name: "Peynir tabağı", portion: "Ezine peyniri başta olmak üzere yöresel peynir çeşitleri, mevsim yeşillikleriyle · kişi başı", price: 99 },
+          { id: "yoresel-zeytin", cat: "Kahvaltı ve brunch", name: "Yöresel zeytin tabağı", portion: "kırma yeşil ve siyah zeytin · kişi başı", price: 30 },
+          { id: "suzme-bal", cat: "Kahvaltı ve brunch", name: "Süzme bal", portion: "kişi başı", price: 40 },
+          { id: "ev-receli", cat: "Kahvaltı ve brunch", name: "Ev reçeli", portion: "Mevsime göre türü değişiklik gösterebilir · kişi başı", price: 25 },
+          { id: "acuka", cat: "Kahvaltı ve brunch", name: "Acuka", portion: "cevizli, zeytinyağlı biber ezmesi · kişi başı", price: 45 },
+          { id: "tahin-pekmez", cat: "Kahvaltı ve brunch", name: "Tahin-pekmez", portion: "kişi başı", price: 35 },
+          { id: "mucver", cat: "Kahvaltı ve brunch", name: "Mücver", portion: "3 adet · Mevsimine göre sebzelerle hazırlanır", price: 60 },
+          { id: "gozleme", cat: "Kahvaltı ve brunch", name: "Gözleme", portion: "1 dilim · Ilık servis edilir", price: 70, flavors: ["Peynirli", "Kaşarlı", "Patatesli"], maxFlavors: 3 },
+
+          // Çorbalar ve ana yemekler
+          { id: "mercimek-corbasi", cat: "Çorbalar ve ana yemekler", name: "Mercimek çorbası", portion: "1 kâse", price: 45 },
+          { id: "yayla-corbasi", cat: "Çorbalar ve ana yemekler", name: "Yayla çorbası", portion: "1 kâse", price: 45 },
+          { id: "mantar-corbasi", cat: "Çorbalar ve ana yemekler", name: "Kremalı mantar çorbası", portion: "1 kâse", price: 50 },
+          { id: "domates-corbasi", cat: "Çorbalar ve ana yemekler", name: "Közlenmiş domates çorbası", portion: "1 kâse", price: 45 },
+          { id: "tavuklu-pilav", cat: "Çorbalar ve ana yemekler", name: "Tavuklu pilav", portion: "1 tabak", price: 90 },
+          { id: "firinda-tavuk", cat: "Çorbalar ve ana yemekler", name: "Fırında tavuk ve patates", portion: "1 tabak", price: 140, flavors: ["Salça soslu", "Sossuz"], maxFlavors: 2 },
+          { id: "yogurt-soslu-patates", cat: "Çorbalar ve ana yemekler", name: "Fırında yoğurt soslu patates", portion: "1 tabak · Üzeri ev yapımı yoğurtlu sosla fırınlanır", price: 165, flavors: ["Kıymalı patates", "Patates karnıyarık"], maxFlavors: 2 },
+          { id: "pure-kofte", cat: "Çorbalar ve ana yemekler", name: "Patates püresi yatağında köfte", portion: "1 tabak · Tereyağlı ev yapımı püre üzerinde", price: 175, flavors: ["Izgara köfte", "İzmir usulü soslu köfte", "Tekirdağ köftesi", "Kadınbudu köfte"], maxFlavors: 2 },
+
+          // Zeytinyağlılar ve sarmalar
+          { id: "yaprak-sarma", cat: "Zeytinyağlılar ve sarmalar", name: "Zeytinyağlı yaprak sarma", portion: "6 adet", price: 90 },
+          { id: "mevsim-zeytinyaglisi", cat: "Zeytinyağlılar ve sarmalar", name: "Mevsim zeytinyağlısı", portion: "1 kâse · Mevsimine göre pırasa, kereviz, enginar ya da taze fasulye. Hangisi olacağını WhatsApp'tan birlikte seçeriz.", price: 80 },
+
+          // Mezeler ve salatalar
+          { id: "girit-ezme", cat: "Mezeler ve salatalar", name: "Fesleğenli Girit ezmesi", portion: "1 porsiyon", price: 50 },
+          { id: "ceri-domates", cat: "Mezeler ve salatalar", name: "Közlenmiş çeri domates mezesi", portion: "1 porsiyon", price: 50 },
+          { id: "tavuklu-sehriye", cat: "Mezeler ve salatalar", name: "Tavuklu şehriye salatası", portion: "1 porsiyon", price: 45 },
+          { id: "makarna-salatasi", cat: "Mezeler ve salatalar", name: "Makarna salatası", portion: "1 porsiyon", price: 40 },
+          { id: "havuc-tarator", cat: "Mezeler ve salatalar", name: "Havuç tarator", portion: "1 porsiyon", price: 40 },
+          { id: "haydari", cat: "Mezeler ve salatalar", name: "Haydari", portion: "1 porsiyon", price: 40 },
+          { id: "humus", cat: "Mezeler ve salatalar", name: "Humus", portion: "1 porsiyon", price: 40 },
+          { id: "muhammara", cat: "Mezeler ve salatalar", name: "Muhammara", portion: "1 porsiyon", price: 40 },
+          { id: "patates-salatasi", cat: "Mezeler ve salatalar", name: "Patates salatası", portion: "1 porsiyon", price: 40 },
+          { id: "kisir", cat: "Mezeler ve salatalar", name: "Kısır", portion: "1 porsiyon", price: 35 },
+
+          // Börekler ve hamur işleri
+          { id: "gul-boregi", cat: "Börekler ve hamur işleri", name: "Gül böreği", portion: "2 adet", price: 80, flavors: ["Patatesli", "Peynirli", "Ispanaklı"], maxFlavors: 3 },
+          { id: "rulo-borek", cat: "Börekler ve hamur işleri", name: "Rulo börek", portion: "2 adet", price: 80, flavors: ["Patatesli", "Peynirli", "Ispanaklı"], maxFlavors: 3 },
+          { id: "pogaca", cat: "Börekler ve hamur işleri", name: "Poğaça", portion: "2 adet", price: 55, flavors: ["Dereotlu peynirli", "Peynirli", "Patatesli"], maxFlavors: 3 },
+
+          // Ara atıştırmalıklar
+          { id: "mercimek-koftesi", cat: "Ara atıştırmalıklar", name: "Mercimek köftesi", portion: "4 adet", price: 50 },
+          { id: "cig-kofte", cat: "Ara atıştırmalıklar", name: "Çiğ köfte", portion: "4 adet", price: 50 },
+          { id: "mini-sandvic", cat: "Ara atıştırmalıklar", name: "Mini sandviç", portion: "2 adet", price: 75 },
+          { id: "mini-pizza", cat: "Ara atıştırmalıklar", name: "Mini pizza", portion: "2 adet", price: 70, flavors: ["Kaşarlı", "Sucuklu", "Sebzeli", "Mantarlı"], maxFlavors: 3 },
+
+          // Tatlılar
+          { id: "kurabiye-cesitleri", cat: "Tatlılar", name: "Kurabiye çeşitleri", portion: "3 adet", price: 50, flavors: ["Cevizli", "Portakallı", "Çikolatalı", "Tarçınlı", "Hindistan cevizli", "Tuzlu"], maxFlavors: 3 },
+          { id: "kek", cat: "Tatlılar", name: "Kek çeşitleri", portion: "1 dilim", price: 40, flavors: ["Vanilyalı", "Mozaik", "Kakaolu", "Portakallı", "Havuçlu-tarçınlı", "İncir & cevizli"], maxFlavors: 3 },
+          { id: "muffin-cesitleri", cat: "Tatlılar", name: "Muffin çeşitleri", portion: "1 adet", price: 60, flavors: ["Çikolatalı", "Limonlu", "Havuçlu-tarçınlı"], maxFlavors: 3 },
+          { id: "revani", cat: "Tatlılar", name: "Revani", portion: "1 dilim", price: 45, flavors: ["Sade", "Portakallı", "Limonlu"], maxFlavors: 3 },
+          { id: "brownie", cat: "Tatlılar", name: "Brownie", portion: "1 dilim", price: 65, flavors: ["Sütlü çikolatalı", "Bitter çikolatalı", "Beyaz çikolatalı"], maxFlavors: 3 },
+          { id: "pasta", cat: "Tatlılar", name: "Pasta", portion: "1 dilim", price: 99, flavors: ["Vanilyalı", "Beyaz çikolatalı", "Çikolatalı", "Mevsim meyveli"], maxFlavors: 2, flavorNotes: { "Mevsim meyveli": "Mevsimine göre çilek, muz vb." } },
+
+          // Kup tatlılar
+          { id: "sutlac", cat: "Kup tatlılar", name: "Sütlaç", portion: "1 kup", price: 45 },
+          { id: "magnolia", cat: "Kup tatlılar", name: "Magnolia", portion: "1 kup", price: 55, flavors: ["Klasik (bisküvili)", "Mevsim meyveli", "Çikolatalı"], maxFlavors: 3, flavorNotes: { "Mevsim meyveli": "Mevsimine göre çilek, muz vb." } },
+          { id: "sut-helvasi", cat: "Kup tatlılar", name: "Süt helvası", portion: "1 kup", price: 45 },
+
+          // Söz ve nişan ikramlıkları
+          { id: "kuruyemis-tabagi", cat: "Söz ve nişan ikramlıkları", name: "Kuruyemiş tabağı", portion: "1 tabak", price: 90 },
+          { id: "soz-cikolatasi", cat: "Söz ve nişan ikramlıkları", name: "Söz çikolatası", portion: "Çiftin isimleri ve tarih yazılı etiketle. En az 50 adet.", price: 30, perPiece: true },
+          { id: "lokum-tabagi", cat: "Söz ve nişan ikramlıkları", name: "Lokum tabağı", portion: "3 adet", price: 35 },
+
+          // İçecekler
+          { id: "limonata", cat: "İçecekler", name: "Ev yapımı limonata", portion: "1 bardak", price: 30 },
+          { id: "ayran", cat: "İçecekler", name: "Ayran", portion: "1 bardak", price: 25 }
+        ];
+
+        // ALERJEN BİLGİSİ
+        var ALG_LABELS = { G: "gluten", S: "süt", Y: "yumurta", K: "kuruyemiş", Su: "susam", So: "soya", H: "hardal", Ke: "kereviz", Sl: "sülfit" };
+        var ALG = {
+          "sarkuteri": ["G","S","K","So","H","Sl"], "ezine-peynir": ["S"], "acuka": ["G","K"], "tahin-pekmez": ["Su"],
+          "mucver": ["G","S","Y"], "gozleme": ["G","S"],
+          "mercimek-corbasi": ["G","S"], "yayla-corbasi": ["G","S","Y"], "mantar-corbasi": ["G","S"], "domates-corbasi": ["G","S"],
+          "tavuklu-pilav": ["G","S"], "yogurt-soslu-patates": ["S"], "pure-kofte": ["G","S","Y"],
+          "mevsim-zeytinyaglisi": ["Ke"],
+          "girit-ezme": ["S","K"], "tavuklu-sehriye": ["G","Y","H"], "makarna-salatasi": ["G","S","Y","H"], "havuc-tarator": ["S","K"],
+          "haydari": ["S"], "humus": ["Su"], "muhammara": ["G","K"], "kisir": ["G"],
+          "gul-boregi": ["G","S","Y","Su"], "rulo-borek": ["G","S","Y","Su"], "pogaca": ["G","S","Y","Su"],
+          "mercimek-koftesi": ["G"], "cig-kofte": ["G"], "mini-sandvic": ["G","S","Su"], "mini-pizza": ["G","S","So"],
+          "kurabiye-cesitleri": ["G","S","Y","K","So"], "kek": ["G","S","Y","K","So"], "muffin-cesitleri": ["G","S","Y","So"],
+          "revani": ["G","S","Y"], "brownie": ["G","S","Y","K","So"], "pasta": ["G","S","Y","So"],
+          "sutlac": ["S"], "magnolia": ["G","S","Y","So"], "sut-helvasi": ["G","S"],
+          "kuruyemis-tabagi": ["K"], "soz-cikolatasi": ["G","S","K","So"], "lokum-tabagi": ["G","K"], "ayran": ["S"]
+        };
+        // YEMEK FOTOĞRAFLARI (fotoğrafı olanlar; yenileri buraya eklenir)
+        var DISH_IMG = {
+          // Bütün kategorilerin fotoğrafları tamamlanınca açılacak:
+          // "mercimek-corbasi": "img/mercimek-corbasi.webp",
+          // "firinda-tavuk": "img/firinda-tavuk.webp",
+          // "tavuklu-pilav": "img/tavuklu-pilav.webp",
+          // "havuc-tarator": "img/havuc-tarator.webp"
+        };
+        function algText(id) {
+          return (ALG[id] || []).map(function (k) { return ALG_LABELS[k]; }).join(", ");
+        }
+
+        var CATEGORIES = [
+          "Tümü",
+          "Kahvaltı ve brunch",
+          "Çorbalar ve ana yemekler",
+          "Zeytinyağlılar ve sarmalar",
+          "Mezeler ve salatalar",
+          "Börekler ve hamur işleri",
+          "Ara atıştırmalıklar",
+          "Tatlılar",
+          "Kup tatlılar",
+          "Söz ve nişan ikramlıkları",
+          "İçecekler"
+        ];
+
+        // 9 ÖRNEK MENÜ
+        var SAMPLE_MENUS = [
+          {
+            id: "klasik-gun",
+            cat: "gun",
+            catLabel: "Gün tabağı",
+            title: "Klasik gün tabağı",
+            tone: "tone-olive",
+            photoDesc: "Klasik gün tabağı sunum fotoğrafı",
+            dishIds: ["yaprak-sarma", "gul-boregi", "kisir", "kek", "kurabiye-cesitleri"],
+            presetFlavors: {"gul-boregi": ["Peynirli"], "kek": ["Portakallı"], "kurabiye-cesitleri": ["Cevizli"]}
+          },
+          {
+            id: "ayvacik-gun",
+            cat: "gun",
+            catLabel: "Gün tabağı",
+            title: "Ayvacık gün tabağı",
+            tone: "tone-lemon",
+            photoDesc: "Ayvacık gün tabağı sunum fotoğrafı",
+            dishIds: ["mercimek-koftesi", "rulo-borek", "patates-salatasi", "havuc-tarator", "revani"],
+            presetFlavors: {"rulo-borek": ["Ispanaklı"], "revani": ["Sade"]}
+          },
+          {
+            id: "gun-kahvaltisi",
+            cat: "gun",
+            catLabel: "Kahvaltı sofrası",
+            title: "Gün kahvaltısı",
+            tone: "tone-lemon",
+            photoDesc: "Gün kahvaltısı sofrası fotoğrafı",
+            dishIds: ["ezine-peynir", "yoresel-zeytin", "suzme-bal", "mucver", "pogaca", "kek"],
+            presetFlavors: {"pogaca": ["Dereotlu peynirli"], "kek": ["Portakallı"]}
+          },
+          {
+            id: "sarkuterili-brunch",
+            cat: "gun",
+            catLabel: "Brunch sofrası",
+            title: "Şarküterili brunch",
+            tone: "tone-apricot",
+            photoDesc: "Şarküterili brunch masası fotoğrafı",
+            dishIds: ["sarkuteri", "gozleme", "mucver", "ev-receli", "muffin-cesitleri", "limonata"],
+            presetFlavors: {"gozleme": ["Kaşarlı", "Patatesli"], "muffin-cesitleri": ["Çikolatalı"]}
+          },
+          {
+            id: "pastel-baby-shower",
+            cat: "kutlama",
+            catLabel: "Kutlama masası",
+            title: "Pastel baby shower masası",
+            tone: "tone-apricot",
+            photoDesc: "Pastel baby shower masası fotoğrafı",
+            dishIds: ["pogaca", "gul-boregi", "tavuklu-sehriye", "brownie", "magnolia", "kek"],
+            presetFlavors: {"pogaca": ["Peynirli"], "gul-boregi": ["Ispanaklı"], "brownie": ["Beyaz çikolatalı"], "magnolia": ["Mevsim meyveli"], "kek": ["Vanilyalı"]}
+          },
+          {
+            id: "cocuk-dogum-gunu",
+            cat: "kutlama",
+            catLabel: "Kutlama masası",
+            title: "Çocuk doğum günü",
+            tone: "tone-lemon",
+            photoDesc: "Çocuk doğum günü ikram masası fotoğrafı",
+            dishIds: ["mini-pizza", "mini-sandvic", "makarna-salatasi", "brownie", "pasta", "limonata"],
+            presetFlavors: {"mini-pizza": ["Kaşarlı", "Sucuklu"], "brownie": ["Sütlü çikolatalı"], "pasta": ["Çikolatalı"]}
+          },
+          {
+            id: "klasik-isteme",
+            cat: "isteme",
+            catLabel: "Aile sofrası",
+            title: "Klasik isteme",
+            tone: "tone-apricot",
+            photoDesc: "Klasik kız isteme sofrası fotoğrafı",
+            dishIds: ["yaprak-sarma", "mercimek-koftesi", "kisir", "gul-boregi", "revani", "kurabiye-cesitleri"],
+            presetFlavors: {"gul-boregi": ["Peynirli"], "revani": ["Sade"], "kurabiye-cesitleri": ["Cevizli"]}
+          },
+          {
+            id: "mezeli-nisan",
+            cat: "isteme",
+            catLabel: "Aile sofrası",
+            title: "Meze sofrası",
+            tone: "tone-olive",
+            photoDesc: "Meze sofrası fotoğrafı",
+            dishIds: ["ezine-peynir", "girit-ezme", "ceri-domates", "muhammara", "cig-kofte", "sut-helvasi"],
+            presetFlavors: {}
+          },
+          {
+            id: "aksam-davet",
+            cat: "isteme",
+            catLabel: "Akşam davet sofrası",
+            title: "Ev usulü akşam daveti",
+            tone: "tone-olive",
+            photoDesc: "Akşam davet sofrası fotoğrafı",
+            dishIds: ["mercimek-corbasi", "firinda-tavuk", "tavuklu-pilav", "havuc-tarator"],
+            presetFlavors: {"firinda-tavuk": ["Salça soslu"]}
+          }
+        ];
+
+        var dishById = {};
+        DISHES.forEach(function (d) { dishById[d.id] = d; });
+
+        // STATE
+        var activeSampleFilter = "tumu";
+        var activeBuilderCategory = "Tümü";
+        var selectedIds = [];
+        var guests = 10;
+        var dishGuests = {};
+        var dishCustom = {};
+        var dishFlavors = {};
+        var sozCikolatasiAdet = 50;
+        var deliveryType = "kutulu";
+        var servisHours = 2;
+
+        function getDishFlavorText(dish) {
+          if (!dish || !dish.flavors) return "";
+          var chosen = dishFlavors[dish.id];
+          if (!chosen || !chosen.length) return "";
+          return chosen.join(", ");
+        }
+
+        function getMissingFlavorDishes() {
+          return selectedIds
+            .map(function (id) { return dishById[id]; })
+            .filter(function (d) {
+              return d && d.flavors && (!dishFlavors[d.id] || dishFlavors[d.id].length === 0);
+            });
+        }
+
+        function getDishGuests(id) {
+          var maxAllowed = guests * 2;
+          var val = dishGuests[id];
+          if (typeof val !== "number" || isNaN(val)) return guests;
+          return Math.min(maxAllowed, Math.max(10, val));
+        }
+
+        function syncDishGuestsWithTotal() {
+          var maxAllowed = guests * 2;
+          selectedIds.forEach(function (id) {
+            var d = dishById[id];
+            if (!d || d.perPiece) return;
+            if (!dishCustom[id]) {
+              dishGuests[id] = guests;
+            } else {
+              dishGuests[id] = Math.min(maxAllowed, Math.max(10, dishGuests[id] || guests));
+              if (dishGuests[id] === guests) {
+                dishCustom[id] = false;
+              }
+            }
+          });
+        }
+
+        // ÖRNEK MENÜLERİ OLUŞTURMA
+        var sampleGrid = document.getElementById("sample-menus-grid");
+        function renderSampleMenus() {
+          sampleGrid.innerHTML = "";
+          SAMPLE_MENUS.forEach(function (menu) {
+            if (activeSampleFilter !== "tumu" && menu.cat !== activeSampleFilter) return;
+            var card = document.createElement("article");
+            card.className = "card-silk sample-menu-card";
+
+            var dishesHtml = menu.dishIds.map(function (id) {
+              var preset = menu.presetFlavors && menu.presetFlavors[id];
+              var suffix = preset && preset.length ? " (" + preset.join(", ") + ")" : "";
+              return "<li>" + dishById[id].name + suffix + "</li>";
+            }).join("");
+
+            card.innerHTML =
+              '<div>' +
+                (menu.img ? '<img class="sample-img" src="' + menu.img + '" alt="' + menu.title + '" loading="lazy" />' : '') +
+                '<div style="margin-top: ' + (menu.img ? '18px' : '0') + ';">' +
+                  '<p class="kicker" style="font-size: 12px;">' +
+                    menu.catLabel + '<span class="kicker-sep" aria-hidden="true">·</span>En az 10 kişi' +
+                  '</p>' +
+                  '<h3 style="margin-top: 4px; font-size: 27px; font-weight: 600;">' + menu.title + '</h3>' +
+                  '<ul class="dot-list">' + dishesHtml + '</ul>' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<button type="button" class="btn btn-secondary edit-sample-btn" data-menu-id="' + menu.id + '" style="width: 100%;">' +
+                  'Bu menüyü düzenle →' +
+                '</button>' +
+              '</div>';
+
+            sampleGrid.appendChild(card);
+          });
+
+          sampleGrid.querySelectorAll(".edit-sample-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var id = btn.getAttribute("data-menu-id");
+              var found = SAMPLE_MENUS.find(function (m) { return m.id === id; });
+              if (found) {
+                selectedIds = found.dishIds.slice();
+                dishGuests = {};
+                dishCustom = {};
+                dishFlavors = {};
+                if (found.presetFlavors) {
+                  Object.keys(found.presetFlavors).forEach(function (fid) {
+                    if (selectedIds.indexOf(fid) !== -1) {
+                      dishFlavors[fid] = found.presetFlavors[fid].slice();
+                    }
+                  });
+                }
+                selectedIds.forEach(function (dishId) {
+                  var d = dishById[dishId];
+                  if (d && !d.perPiece) {
+                    dishGuests[dishId] = guests;
+                  }
+                });
+                activeBuilderCategory = "Tümü";
+                renderCatTabs();
+                renderBuilderDishes();
+                updateSummary();
+                var sec = document.getElementById("kendi-menun");
+                if (sec) sec.scrollIntoView({ behavior: "smooth" });
+              }
+            });
+          });
+        }
+
+        document.querySelectorAll("[data-sample-filter]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeSampleFilter = btn.getAttribute("data-sample-filter");
+            document.querySelectorAll("[data-sample-filter]").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            renderSampleMenus();
+          });
+        });
+
+        // KATEGORİ SEKMELERİ
+        var catTabsEl = document.getElementById("builder-cat-tabs");
+        function renderCatTabs() {
+          catTabsEl.innerHTML = "";
+          CATEGORIES.forEach(function (cat) {
+            var countInCat = cat === "Tümü"
+              ? selectedIds.length
+              : DISHES.filter(function (d) { return d.cat === cat && selectedIds.indexOf(d.id) !== -1; }).length;
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cat-tab" + (activeBuilderCategory === cat ? " active" : "");
+            btn.textContent = countInCat > 0 ? cat + " (" + countInCat + ")" : cat;
+            btn.addEventListener("click", function () {
+              activeBuilderCategory = cat;
+              renderCatTabs();
+              renderBuilderDishes();
+            });
+            catTabsEl.appendChild(btn);
+          });
+        }
+
+        // YEMEK KARTLARI
+        var dishesContainer = document.getElementById("builder-dishes-container");
+        function renderBuilderDishes() {
+          dishesContainer.innerHTML = "";
+          var catsToShow = activeBuilderCategory === "Tümü"
+            ? CATEGORIES.slice(1)
+            : [activeBuilderCategory];
+
+          catsToShow.forEach(function (cat) {
+            var catDishes = DISHES.filter(function (d) { return d.cat === cat; });
+            if (!catDishes.length) return;
+
+            var titleEl = document.createElement("h3");
+            titleEl.className = "cat-group-title";
+            titleEl.textContent = cat;
+            dishesContainer.appendChild(titleEl);
+
+            if (cat === "Kahvaltı ve brunch") {
+              var noteEl = document.createElement("p");
+              noteEl.className = "cat-group-note";
+              noteEl.textContent = "Fiyatlar kişi başıdır. Kahvaltılıklar masaya paylaşımlı büyük tabaklarda ve kâselerde sunulur.";
+              dishesContainer.appendChild(noteEl);
+            }
+
+            var gridEl = document.createElement("div");
+            gridEl.className = "dishes-grid";
+
+            catDishes.forEach(function (dish) {
+              var isSel = selectedIds.indexOf(dish.id) !== -1;
+              var card = document.createElement("div");
+              card.className = "dish-card" + (isSel ? " selected" : "");
+              card.setAttribute("role", "button");
+              card.setAttribute("tabindex", "0");
+              card.setAttribute("aria-pressed", String(isSel));
+
+              var priceText = dish.perPiece ? "Adeti 30 TL'den" : dish.price + " TL";
+
+              var flavorPickerHtml = "";
+              if (dish.flavors && isSel) {
+                var selectedFlavors = dishFlavors[dish.id] || [];
+                var maxF = dish.maxFlavors || 3;
+                var statusLbl = selectedFlavors.length
+                  ? selectedFlavors.length + "/" + maxF + " seçili"
+                  : "En az 1 çeşit";
+
+                var chipsHtml = dish.flavors.map(function (fl) {
+                  var isF = selectedFlavors.indexOf(fl) !== -1;
+                  var isDisabled = !isF && selectedFlavors.length >= maxF;
+                  var btnHtml =
+                    '<button type="button" class="flavor-chip' + (isF ? ' active' : '') + '" data-flavor="' + fl + '"' + (isDisabled ? ' disabled' : '') + '>' +
+                      fl +
+                    '</button>';
+                  var noteText = dish.flavorNotes && dish.flavorNotes[fl];
+                  if (noteText) {
+                    return '<span class="flavor-chip-group">' + btnHtml + '<span class="flavor-note">' + noteText + '</span></span>';
+                  }
+                  return btnHtml;
+                }).join("");
+
+                var flavorWarnHtml = !selectedFlavors.length
+                  ? '<p class="flavor-warning">Lütfen en az bir çeşit seçin</p>'
+                  : '';
+
+                flavorPickerHtml =
+                  '<div class="flavor-picker">' +
+                    '<div class="flavor-picker-head">' +
+                      '<span>Çeşit seçin (en fazla ' + maxF + ')</span>' +
+                      '<span class="flavor-picker-hint">' + statusLbl + '</span>' +
+                    '</div>' +
+                    '<div class="flavor-chips">' + chipsHtml + '</div>' +
+                    flavorWarnHtml +
+                  '</div>';
+              }
+
+              var qtyBoxHtml = "";
+              if (dish.perPiece && isSel) {
+                qtyBoxHtml =
+                  '<div class="choc-qty-box">' +
+                    '<span style="font-size: 12px; font-weight: 600;">Adet:</span>' +
+                    '<div style="display: inline-flex; align-items: center; gap: 4px;">' +
+                      '<button type="button" class="choc-mini-btn" id="choc-minus" aria-label="Adet azalt">−</button>' +
+                      '<input type="number" id="choc-qty-input" min="50" step="10" value="' + sozCikolatasiAdet + '" class="choc-mini-input tabular-nums" />' +
+                      '<button type="button" class="choc-mini-btn" id="choc-plus" aria-label="Adet artır">+</button>' +
+                    '</div>' +
+                  '</div>';
+              } else if (!dish.perPiece && isSel) {
+                var currentDishGuests = getDishGuests(dish.id);
+                qtyBoxHtml =
+                  '<div class="dish-qty-box">' +
+                    '<span style="font-size: 12px; font-weight: 600;">Kaç kişilik?</span>' +
+                    '<div style="display: inline-flex; align-items: center; gap: 4px;">' +
+                      '<button type="button" class="choc-mini-btn dish-qty-minus" aria-label="' + dish.name + ' kişi sayısını azalt">−</button>' +
+                      '<input type="number" min="10" max="' + (guests * 2) + '" value="' + currentDishGuests + '" class="choc-mini-input tabular-nums dish-qty-input" aria-label="' + dish.name + ' kişi sayısı" />' +
+                      '<button type="button" class="choc-mini-btn dish-qty-plus" aria-label="' + dish.name + ' kişi sayısını artır">+</button>' +
+                    '</div>' +
+                  '</div>';
+              }
+
+              card.innerHTML =
+                '<div>' +
+                  (DISH_IMG[dish.id] ? '<img class="dish-img" src="' + DISH_IMG[dish.id] + '" alt="' + dish.name + '" loading="lazy" />' : '') +
+                  '<div class="dish-name">' + dish.name + '</div>' +
+                  '<div class="dish-portion">' + dish.portion + '</div>' +
+                  (algText(dish.id) ? '<div class="dish-alg">Alerjen: ' + algText(dish.id) + '</div>' : '') +
+                '</div>' +
+                '<div>' +
+                  '<div class="dish-bottom">' +
+                    '<span class="dish-price tabular-nums">' + priceText + '</span>' +
+                    '<span class="dish-toggle-pill">' + (isSel ? '✓ Seçildi' : '+ Ekle') + '</span>' +
+                  '</div>' +
+                  flavorPickerHtml +
+                  qtyBoxHtml +
+                '</div>';
+
+              function toggleDish() {
+                var idx = selectedIds.indexOf(dish.id);
+                if (idx === -1) {
+                  selectedIds.push(dish.id);
+                  if (!dish.perPiece) {
+                    dishGuests[dish.id] = guests;
+                    dishCustom[dish.id] = false;
+                  }
+                } else {
+                  selectedIds.splice(idx, 1);
+                  delete dishGuests[dish.id];
+                  delete dishCustom[dish.id];
+                  delete dishFlavors[dish.id];
+                }
+                renderCatTabs();
+                renderBuilderDishes();
+                updateSummary();
+              }
+
+              card.addEventListener("click", function (e) {
+                if (e.target.closest && (e.target.closest(".choc-qty-box") || e.target.closest(".dish-qty-box") || e.target.closest(".flavor-picker"))) return;
+                toggleDish();
+              });
+
+              card.addEventListener("keydown", function (e) {
+                if (e.target.closest && (e.target.closest(".choc-qty-box") || e.target.closest(".dish-qty-box") || e.target.closest(".flavor-picker"))) return;
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  toggleDish();
+                }
+              });
+
+              if (dish.flavors && isSel) {
+                card.querySelectorAll(".flavor-chip").forEach(function (chipBtn) {
+                  chipBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    var flName = chipBtn.getAttribute("data-flavor");
+                    var arr = dishFlavors[dish.id] ? dishFlavors[dish.id].slice() : [];
+                    var fIdx = arr.indexOf(flName);
+                    var maxF = dish.maxFlavors || 3;
+                    if (fIdx !== -1) {
+                      arr.splice(fIdx, 1);
+                    } else if (arr.length < maxF) {
+                      arr.push(flName);
+                    }
+                    dishFlavors[dish.id] = arr;
+                    renderBuilderDishes();
+                    updateSummary();
+                  });
+                });
+              }
+
+              if (dish.perPiece && isSel) {
+                var cMinus = card.querySelector("#choc-minus");
+                var cPlus = card.querySelector("#choc-plus");
+                var cInput = card.querySelector("#choc-qty-input");
+                function setChocQty(val) {
+                  var n = Math.max(50, parseInt(val, 10) || 50);
+                  sozCikolatasiAdet = n;
+                  if (cInput) cInput.value = String(n);
+                  updateSummary();
+                }
+                if (cMinus) cMinus.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                  setChocQty(sozCikolatasiAdet - 10);
+                });
+                if (cPlus) cPlus.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                  setChocQty(sozCikolatasiAdet + 10);
+                });
+                if (cInput) {
+                  cInput.addEventListener("click", function (e) { e.stopPropagation(); });
+                  cInput.addEventListener("input", function () {
+                    var n = parseInt(cInput.value, 10);
+                    if (!isNaN(n) && n >= 50) {
+                      sozCikolatasiAdet = n;
+                      updateSummary();
+                    }
+                  });
+                  cInput.addEventListener("blur", function () { setChocQty(cInput.value); });
+                }
+              } else if (!dish.perPiece && isSel) {
+                var dMinus = card.querySelector(".dish-qty-minus");
+                var dPlus = card.querySelector(".dish-qty-plus");
+                var dInput = card.querySelector(".dish-qty-input");
+                function setDishQty(val) {
+                  var maxAllowed = guests * 2;
+                  var n = parseInt(val, 10);
+                  if (isNaN(n)) n = guests;
+                  n = Math.min(maxAllowed, Math.max(10, n));
+                  dishGuests[dish.id] = n;
+                  dishCustom[dish.id] = (n !== guests);
+                  if (dInput) dInput.value = String(n);
+                  updateSummary();
+                }
+                if (dMinus) dMinus.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                  setDishQty(getDishGuests(dish.id) - 1);
+                });
+                if (dPlus) dPlus.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                  setDishQty(getDishGuests(dish.id) + 1);
+                });
+                if (dInput) {
+                  dInput.addEventListener("click", function (e) { e.stopPropagation(); });
+                  dInput.addEventListener("input", function () {
+                    var n = parseInt(dInput.value, 10);
+                    var maxAllowed = guests * 2;
+                    if (!isNaN(n) && n >= 10 && n <= maxAllowed) {
+                      dishGuests[dish.id] = n;
+                      dishCustom[dish.id] = (n !== guests);
+                      updateSummary();
+                    }
+                  });
+                  dInput.addEventListener("blur", function () { setDishQty(dInput.value); });
+                }
+              }
+
+              gridEl.appendChild(card);
+            });
+
+            dishesContainer.appendChild(gridEl);
+          });
+        }
+
+        // KİŞİ SAYISI KONTROLLERİ (En az 10, varsayılan 10)
+        var guestInput = document.getElementById("builder-guests");
+        var sumGuestInput = document.getElementById("sum-guests-input");
+        var guestMinus = document.getElementById("guest-minus");
+        var guestPlus = document.getElementById("guest-plus");
+
+        function setGuests(val) {
+          var num = Math.max(10, parseInt(val, 10) || 10);
+          guests = num;
+          guestInput.value = String(num);
+          sumGuestInput.value = String(num);
+          syncDishGuestsWithTotal();
+          renderBuilderDishes();
+          updateSummary();
+        }
+
+        guestMinus.addEventListener("click", function () { setGuests(guests - 1); });
+        guestPlus.addEventListener("click", function () { setGuests(guests + 1); });
+        guestInput.addEventListener("input", function () {
+          var val = parseInt(guestInput.value, 10);
+          if (!isNaN(val) && val >= 10) {
+            guests = val;
+            sumGuestInput.value = String(val);
+            syncDishGuestsWithTotal();
+            renderBuilderDishes();
+            updateSummary();
+          }
+        });
+        guestInput.addEventListener("blur", function () { setGuests(guestInput.value); });
+        document.getElementById("sum-guest-minus").addEventListener("click", function () { setGuests(guests - 1); });
+        document.getElementById("sum-guest-plus").addEventListener("click", function () { setGuests(guests + 1); });
+        sumGuestInput.addEventListener("input", function () {
+          var val = parseInt(sumGuestInput.value, 10);
+          if (!isNaN(val) && val >= 10) {
+            guests = val;
+            guestInput.value = String(val);
+            syncDishGuestsWithTotal();
+            renderBuilderDishes();
+            updateSummary();
+          }
+        });
+        sumGuestInput.addEventListener("blur", function () { setGuests(sumGuestInput.value); });
+
+        // TESLİM ŞEKLİ KONTROLLERİ
+        var servisHoursWrap = document.getElementById("servis-hours-wrap");
+        var servisHoursInput = document.getElementById("servis-hours-input");
+        document.querySelectorAll('input[name="delivery_type"]').forEach(function (radio) {
+          radio.addEventListener("change", function () {
+            deliveryType = radio.value;
+            document.querySelectorAll(".delivery-option").forEach(function (lbl) {
+              lbl.classList.toggle("active", lbl.getAttribute("data-delivery") === deliveryType);
+            });
+            servisHoursWrap.style.display = deliveryType === "servisli" ? "block" : "none";
+            updateSummary();
+          });
+        });
+
+        servisHoursInput.addEventListener("input", function () {
+          var h = parseInt(servisHoursInput.value, 10);
+          if (!isNaN(h) && h >= 2) {
+            servisHours = h;
+            updateSummary();
+          }
+        });
+        servisHoursInput.addEventListener("blur", function () {
+          var h = Math.max(2, parseInt(servisHoursInput.value, 10) || 2);
+          servisHours = h;
+          servisHoursInput.value = String(h);
+          updateSummary();
+        });
+
+        // FORM ALANLARI
+        var eventTypeEl = document.getElementById("event-type");
+        var eventDateEl = document.getElementById("event-date");
+        var eventRegionEl = document.getElementById("event-region");
+        var eventNoteEl = document.getElementById("event-note");
+        [eventTypeEl, eventDateEl, eventRegionEl, eventNoteEl].forEach(function (el) {
+          el.addEventListener("change", updateSummary);
+        });
+        eventNoteEl.addEventListener("input", updateSummary);
+        var algConfirmEl = document.getElementById("alg-confirm");
+        algConfirmEl.addEventListener("change", updateSummary);
+
+        function formatTL(num) {
+          return Math.round(num).toLocaleString("tr-TR") + " TL";
+        }
+
+        var currentWhatsAppMessage = "";
+        var sendBtn = document.getElementById("send-wa-btn");
+        var copyBtn = document.getElementById("copy-wa-btn");
+        var availBtn = document.getElementById("availability-wa-btn");
+
+        function updateAvailabilityLink() {
+          var dateText = eventDateEl.value ? eventDateEl.value : "[tarih]";
+          availBtn.href = getWhatsAppHref("Merhaba, " + dateText + " için müsaitliğiniz var mı?");
+        }
+
+        function updateSummary() {
+          updateAvailabilityLink();
+
+          var count = selectedIds.length;
+          var hasChoc = selectedIds.indexOf("soz-cikolatasi") !== -1;
+
+          // İçecekler hariç 6 ve üzeri çeşit kontrolü
+          var nonBeverageCount = selectedIds.filter(function (id) {
+            return dishById[id].cat !== "İçecekler";
+          }).length;
+          var hasCookieGift = nonBeverageCount >= 6;
+
+          var emptyBox = document.getElementById("selected-dishes-empty");
+          var listBox = document.getElementById("selected-dishes-list");
+
+          if (count === 0) {
+            emptyBox.style.display = "block";
+            listBox.style.display = "none";
+            listBox.innerHTML = "";
+          } else {
+            emptyBox.style.display = "none";
+            listBox.style.display = "flex";
+            listBox.innerHTML = "";
+            selectedIds.forEach(function (id) {
+              var d = dishById[id];
+              var row = document.createElement("div");
+              row.className = "selected-item-row";
+              var labelText;
+              if (d.perPiece) {
+                labelText = d.name + ': ' + sozCikolatasiAdet + ' adet <span style="color: var(--muted); font-weight: 400;">(' + formatTL(sozCikolatasiAdet * d.price) + ')</span>';
+              } else {
+                var dGuests = getDishGuests(id);
+                var flText = getDishFlavorText(d);
+                var flSuffix = flText
+                  ? ' (' + flText + ')'
+                  : (d.flavors ? ' <span style="color: var(--accent); font-size: 12px;">(Çeşit seçilmedi)</span>' : '');
+                var qtySuffix = dGuests !== guests ? ' (' + dGuests + ' kişilik)' : '';
+                labelText = d.name + flSuffix + qtySuffix + ' <span style="color: var(--muted); font-weight: 400;">(' + formatTL(d.price * dGuests) + ')</span>';
+              }
+
+              row.innerHTML =
+                '<span style="font-weight: 500;">' + labelText + '</span>' +
+                '<button type="button" class="remove-item-btn" aria-label="' + d.name + ' çıkar">✕</button>';
+              row.querySelector("button").addEventListener("click", function () {
+                selectedIds = selectedIds.filter(function (x) { return x !== id; });
+                delete dishGuests[id];
+                delete dishCustom[id];
+                delete dishFlavors[id];
+                renderCatTabs();
+                renderBuilderDishes();
+                updateSummary();
+              });
+              listBox.appendChild(row);
+            });
+          }
+
+          // Hediye kurabiye satırı
+          document.getElementById("gift-cookie-row").style.display = hasCookieGift ? "flex" : "none";
+          document.getElementById("mob-gift-badge").style.display = hasCookieGift ? "inline" : "none";
+          var giftLeft = 6 - nonBeverageCount;
+          var showGiftHint = nonBeverageCount >= 1 && giftLeft > 0;
+          document.getElementById("gift-hint-row").style.display = showGiftHint ? "block" : "none";
+          document.getElementById("gift-hint-text").innerHTML = showGiftHint
+            ? "<strong>" + giftLeft + " çeşit</strong> daha ekleyin, <strong>bir kutu kurabiye bizden!</strong>"
+            : "";
+          var mobHint = document.getElementById("mob-gift-hint");
+          mobHint.style.display = showGiftHint ? "inline" : "none";
+          mobHint.textContent = showGiftHint ? " · 🎁 Kurabiyeye " + giftLeft + " çeşit" : "";
+
+          // Hesap: her yemek için (kişi başı fiyat × o yemeğin kişi sayısı) toplamı + (45 TL × toplam kişi sayısı) + söz çikolatası + teslimat
+          var foodTotal = selectedIds.reduce(function (acc, id) {
+            var d = dishById[id];
+            if (d.perPiece) return acc;
+            return acc + (d.price * getDishGuests(id));
+          }, 0);
+
+          var hasPerPersonItems = selectedIds.some(function (id) { return !dishById[id].perPiece; });
+          var serviceTotal = hasPerPersonItems ? (45 * guests) : 0;
+
+          var chocTotal = hasChoc ? sozCikolatasiAdet * 30 : 0;
+
+          var deliveryFee = 0;
+          var deliveryLabel = "Kutulu teslim";
+          var deliveryFeeText = "0 TL";
+
+          if (deliveryType === "kurulum") {
+            deliveryLabel = "Sunumlu kurulum ve toplama";
+            deliveryFee = 750;
+            deliveryFeeText = "750 TL";
+          } else if (deliveryType === "servisli") {
+            deliveryLabel = "Servisli — Servis: " + servisHours + " saat (tahmini)";
+            deliveryFee = 2000 + Math.max(0, servisHours - 2) * 500;
+            deliveryFeeText = formatTL(deliveryFee);
+          }
+
+          var grandTotal = foodTotal + serviceTotal + chocTotal + deliveryFee;
+          var grandTotalText = formatTL(grandTotal);
+
+          document.getElementById("sum-count").textContent = String(count);
+          document.getElementById("sum-food-total").textContent = formatTL(foodTotal);
+          document.getElementById("sum-guests-lbl").textContent = String(guests);
+          document.getElementById("sum-service-total").textContent = formatTL(serviceTotal);
+
+          var sumChocRow = document.getElementById("sum-choc-row");
+          sumChocRow.style.display = hasChoc ? "flex" : "none";
+          document.getElementById("sum-choc-qty").textContent = String(sozCikolatasiAdet);
+          document.getElementById("sum-choc-total").textContent = formatTL(chocTotal);
+
+          document.getElementById("sum-delivery-fee").textContent = deliveryFeeText;
+          document.getElementById("sum-grand-total").textContent = grandTotalText;
+          var depositAmount = Math.round(grandTotal * 0.3 / 10) * 10;
+          document.getElementById("sum-deposit").textContent = formatTL(depositAmount);
+
+          var algSet = [];
+          selectedIds.forEach(function (id) {
+            (ALG[id] || []).forEach(function (k) { if (algSet.indexOf(k) === -1) algSet.push(k); });
+          });
+          var algOrder = ["G","S","Y","K","Su","So","H","Ke","Sl"];
+          algSet.sort(function (a, b) { return algOrder.indexOf(a) - algOrder.indexOf(b); });
+          var algSummaryText = algSet.map(function (k) { return ALG_LABELS[k]; }).join(", ");
+          document.getElementById("alg-summary").innerHTML = count === 0
+            ? "Seçtiğiniz ürünlerde bulunabilecek alerjenler burada listelenir."
+            : (algSet.length
+                ? "<strong>Seçtiğiniz ürünlerde bulunan alerjenler:</strong> " + algSummaryText + "."
+                : "<strong>Seçtiğiniz ürünlerde</strong> listemizdeki yaygın alerjenler bulunmuyor.");
+          var algOk = algConfirmEl.checked;
+
+          // Mobil yapışkan çubuk
+          document.getElementById("mob-count").textContent = String(count);
+          document.getElementById("mob-guests").textContent = String(guests);
+          document.getElementById("mob-total").textContent = grandTotalText;
+
+          var missingFlavorDishes = getMissingFlavorDishes();
+          var canSend = count >= 3 && missingFlavorDishes.length === 0 && algOk;
+          var warnEl = document.getElementById("min-items-warning");
+          if (!canSend) {
+            sendBtn.classList.add("is-disabled");
+            sendBtn.setAttribute("aria-disabled", "true");
+            sendBtn.href = "#kendi-menun";
+            warnEl.style.display = "block";
+            if (count < 3) {
+              warnEl.textContent = "Gönder butonunun açılması için en az 3 çeşit seçmelisiniz (şu an " + count + "/3).";
+            } else if (missingFlavorDishes.length > 0) {
+              var missingNames = missingFlavorDishes.map(function (d) { return d.name; }).join(", ");
+              warnEl.textContent = missingNames + " için lütfen en az bir çeşit seçin.";
+            } else {
+              warnEl.textContent = "Göndermeden önce lütfen alerjen onay kutusunu işaretleyin.";
+            }
+          } else {
+            sendBtn.classList.remove("is-disabled");
+            sendBtn.setAttribute("aria-disabled", "false");
+            warnEl.style.display = "none";
+          }
+
+          // WhatsApp mesajını oluştur
+          var dishLines = selectedIds.map(function (id) {
+            var d = dishById[id];
+            if (d.perPiece) {
+              return "  - " + d.name + ": " + sozCikolatasiAdet + " adet (" + formatTL(sozCikolatasiAdet * d.price) + ")";
+            }
+            var dGuests = getDishGuests(id);
+            var flText = getDishFlavorText(d);
+            var flSuffix = flText ? " (" + flText + ")" : "";
+            if (dGuests !== guests) {
+              return "  - " + d.name + flSuffix + " (" + dGuests + " kişilik) (" + d.portion + " · " + d.price + " TL × " + dGuests + " = " + formatTL(d.price * dGuests) + ")";
+            }
+            return "  - " + d.name + flSuffix + " (" + d.portion + " · " + d.price + " TL)";
+          });
+
+          var msgLines = [
+            "Merhaba Ayvacık Catering, rezervasyon talebim aşağıdadır:",
+            "",
+            "• Etkinlik: " + eventTypeEl.value,
+            "• Toplam kişi sayısı: " + guests + " kişi",
+            "• Tarih: " + (eventDateEl.value ? eventDateEl.value : "Henüz belirlenmedi"),
+            "• Bölge: " + eventRegionEl.value,
+            "• Teslim şekli: " + deliveryLabel + " (" + deliveryFeeText + ")",
+            "",
+            "• Seçilenler (" + count + " çeşit):"
+          ].concat(dishLines);
+
+          if (hasChoc) {
+            msgLines.push("• Etikete yazılacak isimler ve tarih: ");
+          }
+          var noteVal = eventNoteEl && eventNoteEl.value ? eventNoteEl.value.trim() : "";
+          if (noteVal) {
+            msgLines.push("");
+            msgLines.push("• Notum: " + noteVal);
+          }
+          if (hasCookieGift) {
+            msgLines.push("• Hediye: Bir kutu kurabiye bizden (0 TL)");
+          }
+          msgLines.push("");
+          msgLines.push("• Alerjen onayı: Seçtiğim ürünlerin içeriğini ve alerjen bilgisini (" + (algSummaryText || "yok") + ") okudum. Misafirlerimin, belirtilen ya da belirtilmeyen hiçbir gıda veya içeriğe karşı bilinen bir alerjisi yoktur.");
+
+          var costLines = [
+            "",
+            "• Yemekler toplamı: " + formatTL(foodTotal)
+          ];
+          if (hasPerPersonItems) {
+            costLines.push("• Sunum ve servis ücreti (" + guests + " kişi × 45 TL): " + formatTL(serviceTotal));
+          }
+          costLines.push("• Tahmini toplam tutar: " + grandTotalText);
+          costLines.push("• Rezervasyon kaporası (%30): " + formatTL(depositAmount));
+          costLines.push("");
+          costLines.push("Müsaitlik ve kesin tutar için dönüşünüzü rica ederim.");
+
+          msgLines = msgLines.concat(costLines);
+
+          currentWhatsAppMessage = msgLines.join("\n");
+          if (canSend) {
+            sendBtn.href = getWhatsAppHref(currentWhatsAppMessage);
+          }
+        }
+
+        sendBtn.addEventListener("click", function (e) {
+          if (selectedIds.length < 3 || getMissingFlavorDishes().length > 0 || !algConfirmEl.checked) {
+            e.preventDefault();
+          }
+        });
+
+        copyBtn.addEventListener("click", function () {
+          if (!currentWhatsAppMessage || sendBtn.classList.contains("is-disabled")) {
+            var w = document.getElementById("min-items-warning");
+            if (w) w.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentWhatsAppMessage).then(function () {
+              copyBtn.textContent = "Kopyalandı ✓";
+              setTimeout(function () { copyBtn.textContent = "Mesajı kopyala"; }, 2400);
+            });
+          }
+        });
+
+        // İlk render
+        renderSampleMenus();
+        renderCatTabs();
+        renderBuilderDishes();
+        updateSummary();
+      })();
+    </script>
+  </body>
+</html>
