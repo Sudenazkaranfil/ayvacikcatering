@@ -148,7 +148,7 @@ npm run lighthouse
 Çıktı tamamen statiktir: `.output/public` klasörü herhangi bir statik barındırmaya yüklenebilir.
 
 - **Netlify:**
-  1. Depoyu bağlayın. `netlify.toml` hazır: build komutu `npm run build`, yayın klasörü `.output/public`, önbellek başlıkları dahil.
+  1. Depoyu bağlayın. `netlify.toml` hazır: build komutu `npm run build`, yayın klasörü `dist` (Netlify ortamında Nuxt çıktıyı `dist` klasörüne yazar), önbellek başlıkları dahil.
   2. Alan adı ayarlarından `ayvacikcatering.com.tr` alan adını ekleyin.
 - **Vercel:** "Nuxt" ön ayarını seçin. Vercel bunu otomatik algılar.
 - **cPanel / klasik hosting:**
