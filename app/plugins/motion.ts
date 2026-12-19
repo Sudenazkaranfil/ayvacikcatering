@@ -13,6 +13,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.isIntersecting) {
+          ;(e.target as HTMLElement).dataset.revealed = '1'
           e.target.classList.add('in')
           io!.unobserve(e.target)
         }
@@ -27,8 +28,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (binding.value) el.style.setProperty('--d', binding.value + 'ms')
       const obs = getIO()
       if (obs) obs.observe(el)
-      else el.classList.add('in')
+      else { el.dataset.revealed = '1'; el.classList.add('in') }
     },
+    // :class bağlaması olan öğelerde Vue yeniden çizerken "in" sınıfını silmesin
+    updated(el) { if (el.dataset.revealed) el.classList.add('in') },
     unmounted(el) { io?.unobserve(el) },
   }
 

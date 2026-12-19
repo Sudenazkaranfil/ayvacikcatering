@@ -72,7 +72,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <header class="hdr" :class="{ scrolled, open }">
     <a class="sr-only-focusable skip" href="#icerik">İçeriğe geç</a>
     <div class="container-x hdr-inner">
-      <a href="#giris" class="brand" aria-label="Ayvacık Catering, sayfanın başına dön" @click="open = false">
+      <a href="#giris" class="brand" @click="open = false">
         <span class="brand-mark" aria-hidden="true"><OliveBranch /></span>
         <span class="brand-name">Ayvacık Catering<small>Ev yemekleri · İkram</small></span>
       </a>
