@@ -101,3 +101,27 @@
 - **Neden:** Kız isteme ve nişan gibi törensel anlara çok yakışıyor. Ancak markanın "mesafeli olmayan" ilkesine en uzak yön bu: Bodoni'nin ince çizgileri küçük boyutta zor okunuyor ve bakır tonlar bal kimliğine yaklaşabilir.
 
 Tüm metin/zemin çiftleri WCAG AA (≥ 4.5) değerini geçiyor. 360, 390, 768, 1280 ve 1440 px genişliklerde yatay taşma yok.
+
+## 5. v2: Yön 1 ve Yön 3 (geri bildirim: "daha kaliteli, animasyon ve tasarım")
+
+Her iki yöne eklenenler:
+
+- **Canlı örnek hesap.** Hero'daki fişte kişi sayısı değiştirilebiliyor ve tutarlar yumuşak bir sayaçla güncelleniyor. Formül menü oluşturucuyla aynı. Orijinal siteyle Playwright üzerinden karşılaştırıldı: "Klasik gün tabağı" menüsü 10, 15 ve 37 kişide yemekler, sunum, toplam ve kapora birebir aynı çıktı.
+- **Giriş koreografisi.** Fontlar yüklenince başlıyor:
+  - Yön 1: başlık satırları maskeden yukarı kayıyor, "kutlamalarınız" altına el yazısı çizgi çiziliyor, kemer aşağıdan açılıyor, mühür dönerek geliyor, fiş yukarıdan aşağı "basılıyor" ve satırları sırayla beliriyor.
+  - Yön 3: kelimeler bulanıktan netleşiyor, italik kelimede tek seferlik bakır parıltı geçiyor, davetiye kartı hafif açıyla oturuyor ve noktalı satırları uzuyor.
+- **Mikro etkileşimler:**
+  - Butonlarda hover'da dolan zemin ve ok kayması.
+  - Paket kartlarında kalkma; Yön 1'de imleci izleyen sıcak ışık, Yön 3'te içeri daralan bakır çerçeve.
+  - Yön 1 menüsünde imleci izleyen hap şeklinde vurgu.
+  - Yön 3'te koyu bölgede imleci yumuşakça izleyen "mum ışığı" (yalnızca fareli cihazlarda).
+  - Zeytin dalı ayracı ve süs çizgileri kaydırınca çiziliyor.
+- **Üst menü ve mobil buton.** Kaydırınca menü buzlu cama dönüyor ve inceliyor. Mobil sabit buton hero geçildikten sonra aşağıdan beliriyor; açılışta içeriği kapatmıyor.
+- **Erişilebilirlik ve hız:**
+  - `prefers-reduced-motion` açıksa tüm hareketler kapanıyor.
+  - JavaScript yoksa içerik görünür kalıyor (animasyon stilleri `.js` sınıfına bağlı).
+  - Kişi sayısı `aria-live` ile duyuruluyor.
+  - Animasyonlar yalnızca `transform`, `opacity` ve `clip-path` kullanıyor; sürekli çalışan tek animasyon mühürdeki yavaş dönüş.
+- **Yön 3'e özel.** Daha sıcak ve samimi olması için butonlar büyük harften cümle düzenine geçti; Bodoni yalnızca büyük boyutlarda kullanılıyor.
+
+Hareket kayıtları: `preview/hareket/yon-1-hareket.mp4`, `preview/hareket/yon-3-hareket.mp4`.
