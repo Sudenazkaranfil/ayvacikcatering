@@ -1,0 +1,11 @@
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+.env
+*.log
+tests/e2e/__out__
+.trash
