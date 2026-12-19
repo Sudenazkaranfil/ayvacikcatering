@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yön 3 · Akşam daveti — Ayvacık Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   YÖN 3 — AKŞAM DAVETİ · sıcak koyu tonlar, zarif tipografi
+   Tasarım token'ları (8px ızgara)
+   ============================================================ */
+:root {
+  --murdum: #2A1D1F;       /* koyu zemin (soğuk siyah değil, sıcak mürdüm) */
+  --murdum-2: #36262A;     /* koyu yüzey */
+  --kaymak: #F4EBDD;       /* açık zemin + koyu üstü metin */
+  --kaymak-2: #D2C2AF;     /* koyu üstü ikincil metin */
+  --bakir: #CF9063;        /* koyu üstü vurgu: bakır */
+  --bakir-deep: #8E5230;   /* açık üstü vurgu */
+  --gul: #E2B3A8;          /* gül kurusu */
+  --ink: #2A1D1F;
+  --ink-2: #66524C;
+  --line-d: rgba(244, 235, 221, .16);
+  --line-l: #DCCDB8;
+
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px;
+  --s-6: 48px; --s-8: 64px; --s-10: 80px; --s-12: 96px; --s-16: 128px;
+  --r-sm: 4px; --r-pill: 999px; --r-arch: 999px 999px 4px 4px;
+  --shadow: 0 32px 64px -32px rgba(0, 0, 0, .55);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--kaymak); color: var(--ink); font: 400 16px/24px var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+:focus-visible { outline: 2px solid var(--bakir); outline-offset: 3px; border-radius: 4px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-3); }
+@media (min-width: 768px) { .container { padding: 0 var(--s-5); } }
+.icon { width: 18px; height: 18px; flex: none; stroke-width: 1.5; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 52px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid transparent; font: 600 14px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.btn-primary { background: var(--bakir); color: var(--murdum); }
+.btn-primary:hover { background: var(--kaymak); }
+.btn-line { border-color: rgba(244, 235, 221, .4); color: var(--kaymak); }
+.btn-line:hover { border-color: var(--kaymak); background: rgba(244, 235, 221, .06); }
+.btn-dark { background: var(--murdum); color: var(--kaymak); }
+.btn-dark:hover { background: var(--bakir-deep); }
+.btn-outline-dark { border-color: var(--ink); color: var(--ink); }
+.btn-outline-dark:hover { background: var(--ink); color: var(--kaymak); }
+.btn-sm { height: 40px; padding: 0 var(--s-3); font-size: 12px; }
+.btn-block { width: 100%; }
+
+.label { font: 600 12px/16px var(--font-body); letter-spacing: .2em; text-transform: uppercase; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--bakir); }
+.ornament::before, .ornament::after { content: ""; width: 48px; height: 1px; background: currentColor; opacity: .7; }
+.ornament i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; }
+
+/* Koyu bölge */
+.dark { background: var(--murdum); color: var(--kaymak); position: relative; overflow: hidden; }
+.dark::before { content: ""; position: absolute; inset: -20% 10% auto; height: 640px; background: radial-gradient(closest-side, rgba(207, 144, 99, .18), transparent); pointer-events: none; }
+
+.header { position: sticky; top: 0; z-index: 20; background: rgba(42, 29, 31, .9); backdrop-filter: blur(10px); color: var(--kaymak); border-bottom: 1px solid var(--line-d); }
+.header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+@media (min-width: 1024px) { .header-inner { height: 80px; } }
+.brand { font: 500 22px/1 var(--font-display); letter-spacing: .01em; }
+.brand em { color: var(--bakir); }
+.nav { display: none; gap: var(--s-4); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--kaymak-2); }
+.nav a { transition: color .2s; }
+.nav a:hover { color: var(--kaymak); }
+.header-cta { display: none; }
+.menu-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-d); background: transparent; color: var(--kaymak); display: grid; place-items: center; cursor: pointer; }
+@media (min-width: 1024px) { .nav, .header-cta { display: inline-flex; } .menu-btn { display: none; } }
+
+.hero { position: relative; padding: var(--s-8) 0 var(--s-10); text-align: center; }
+@media (min-width: 1024px) { .hero { padding: var(--s-12) 0 var(--s-16); } }
+.hero .label { color: var(--bakir); }
+.hero h1 { margin: var(--s-3) auto 0; max-width: 14em; font: 400 44px/52px var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.01em; text-wrap: balance; }
+.hero h1 em { color: var(--gul); }
+@media (min-width: 768px) { .hero h1 { font-size: 64px; line-height: 72px; } }
+@media (min-width: 1280px) { .hero h1 { font-size: 80px; line-height: 88px; } }
+.hero-lead { margin: var(--s-3) auto 0; max-width: 36em; font-size: 18px; line-height: 28px; color: var(--kaymak-2); }
+.hero-actions { margin-top: var(--s-5); display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+@media (min-width: 560px) { .hero-actions { flex-direction: row; } }
+.hero .ornament { margin-top: var(--s-5); }
+
+.showcase { position: relative; margin-top: var(--s-8); display: grid; gap: var(--s-4); text-align: left; }
+@media (min-width: 900px) { .showcase { grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: center; max-width: 960px; margin-left: auto; margin-right: auto; } }
+.arch { aspect-ratio: 4 / 5; border-radius: var(--r-arch); border: 1px solid rgba(207, 144, 99, .5); padding: 12px; }
+.arch-inner { height: 100%; border-radius: var(--r-arch); background: var(--murdum-2) repeating-radial-gradient(circle at 50% 120%, transparent 0 22px, rgba(207, 144, 99, .07) 22px 23px); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: var(--s-4); text-align: center; }
+.arch-inner .label { color: var(--bakir); }
+.arch-inner p:last-child { margin-top: var(--s-1); font: italic 400 20px/28px var(--font-display); color: var(--kaymak-2); }
+@media (max-width: 899px) { .arch { aspect-ratio: 1 / 1; } }
+
+.card { position: relative; background: var(--kaymak); color: var(--ink); border-radius: var(--r-sm); padding: var(--s-4); box-shadow: var(--shadow); }
+.card::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line-l); border-radius: 2px; pointer-events: none; }
+.card-head { text-align: center; padding-bottom: var(--s-2); }
+.card-head .label { color: var(--bakir-deep); }
+.card-head h2 { margin-top: var(--s-1); font: 400 28px/36px var(--font-display); }
+.card ul { padding: var(--s-2) 0; border-top: 1px solid var(--line-l); border-bottom: 1px solid var(--line-l); display: grid; gap: 8px; }
+.card li, .card .row { display: flex; align-items: baseline; gap: var(--s-1); font-size: 14px; line-height: 20px; }
+.card li::after, .card .row::after { content: none; }
+.card .dots { flex: 1; border-bottom: 1px dotted #BFAE97; transform: translateY(-4px); }
+.card .rows { padding-top: var(--s-2); display: grid; gap: 4px; color: var(--ink-2); }
+.card .row { font-size: 13px; }
+.card .total { margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--line-l); display: flex; justify-content: space-between; align-items: baseline; }
+.card .total strong { font: 500 32px/40px var(--font-display); }
+.card .deposit { display: flex; justify-content: space-between; color: var(--bakir-deep); font-weight: 600; font-size: 13px; }
+
+/* Değerler bandı */
+.values { border-top: 1px solid var(--line-d); }
+.values ul { display: grid; }
+@media (min-width: 768px) { .values ul { grid-template-columns: repeat(3, 1fr); } }
+.values li { padding: var(--s-4) 0; text-align: center; border-bottom: 1px solid var(--line-d); }
+.values li:last-child { border-bottom: 0; }
+@media (min-width: 768px) { .values li { border-bottom: 0; border-left: 1px solid var(--line-d); } .values li:first-child { border-left: 0; } }
+.values strong { display: block; font: 400 22px/28px var(--font-display); }
+.values span { display: block; margin-top: 4px; font-size: 14px; color: var(--kaymak-2); }
+
+/* Paketler (açık bölge) */
+.section { padding: var(--s-10) 0; }
+@media (min-width: 1024px) { .section { padding: var(--s-16) 0; } }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto; }
+.section-head .label { color: var(--bakir-deep); }
+.section-head h2 { margin-top: var(--s-2); font: 400 40px/48px var(--font-display); letter-spacing: -.01em; }
+.section-head h2 em { color: var(--bakir-deep); }
+@media (min-width: 768px) { .section-head h2 { font-size: 56px; line-height: 64px; } }
+.section-head p:not(.label) { margin-top: var(--s-2); color: var(--ink-2); font-size: 17px; line-height: 28px; }
+.section-head .ornament { margin-top: var(--s-3); color: var(--bakir-deep); }
+
+.promo { margin: var(--s-5) auto 0; max-width: 760px; text-align: center; padding: var(--s-2) var(--s-3); border-top: 1px solid var(--line-l); border-bottom: 1px solid var(--line-l); font-size: 15px; line-height: 24px; }
+.promo .label { display: block; color: var(--bakir-deep); margin-bottom: 4px; }
+
+.packages { margin-top: var(--s-6); display: grid; gap: var(--s-3); }
+@media (min-width: 900px) { .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+.pkg { position: relative; display: flex; flex-direction: column; text-align: center; background: #FBF6EE; border-radius: var(--r-sm); padding: var(--s-5) var(--s-4) var(--s-4); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.pkg::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--line-l); border-radius: 2px; pointer-events: none; transition: border-color .35s; }
+.pkg:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(42, 29, 31, .45); }
+.pkg:hover::before { border-color: var(--bakir); }
+.pkg-dark { background: var(--murdum); color: var(--kaymak); }
+.pkg-dark::before { border-color: rgba(207, 144, 99, .45); }
+.pkg-dark .pkg-desc, .pkg-dark .pkg-unit, .pkg-dark .pkg-meta { color: var(--kaymak-2); }
+.pkg-dark .label { color: var(--bakir); }
+.pkg-dark .pkg-list { border-color: var(--line-d); }
+.pkg-dark .pkg-list li + li { border-color: var(--line-d); }
+.pkg .label { color: var(--bakir-deep); }
+.pkg h3 { margin-top: var(--s-2); font: 400 32px/40px var(--font-display); }
+.pkg-desc { margin-top: var(--s-1); font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.pkg-price { margin-top: var(--s-3); font: 500 44px/48px var(--font-display); font-variation-settings: "opsz" 96; }
+.pkg-unit { display: block; margin-top: 4px; font: 500 13px/20px var(--font-body); color: var(--ink-2); letter-spacing: .04em; }
+.pkg-list { margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line-l); flex: 1; }
+.pkg-list li { padding: 8px 0; font-size: 15px; line-height: 24px; }
+.pkg-list li + li { border-top: 1px dashed var(--line-l); }
+.pkg-meta { margin-top: var(--s-2); font-size: 13px; color: var(--ink-2); }
+.pkg .btn { margin-top: var(--s-3); }
+.packages-note { margin-top: var(--s-4); text-align: center; font-size: 14px; color: var(--ink-2); }
+
+.mobile-cta { position: fixed; left: var(--s-2); right: var(--s-2); bottom: var(--s-2); z-index: 30; display: flex; gap: var(--s-1); padding: var(--s-1); border-radius: var(--r-pill); background: rgba(42, 29, 31, .96); border: 1px solid var(--line-d); box-shadow: var(--shadow); }
+.mobile-cta .btn { flex: 1; height: 44px; padding: 0 var(--s-2); letter-spacing: .02em; text-transform: none; font-size: 14px; }
+@media (min-width: 1024px) { .mobile-cta { display: none; } }
+@media (max-width: 1023px) { body { padding-bottom: 88px; } }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .btn, .pkg, .pkg::before { transition: none; } }
+
+.preview-badge { display: block; padding: 8px 16px; background: var(--bakir); color: var(--murdum); text-align: center; font: 600 12px/16px var(--font-body); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<p class="preview-badge">Önizleme · Yön 3 — Akşam daveti (hero + paketler)</p>
+
+<div class="dark">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Ayvacık <em>Catering</em></a>
+      <nav class="nav" aria-label="Ana menü"><a href="#paketler">Paketler</a><a href="#">Menüler</a><a href="#">Menünü oluştur</a><a href="#">Hikâyemiz</a><a href="#">Sipariş</a></nav>
+      <a href="#" class="btn btn-line btn-sm header-cta"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</a>
+      <button type="button" class="menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="label reveal">Çanakkale Ayvacık · Anne ve kızlarının mutfağı</p>
+      <h1 class="reveal">Günleriniz ve <em>kutlamalarınız</em> bize emanet.</h1>
+      <p class="hero-lead reveal">Her lezzeti kendi el emeğimizle, özenle seçtiğimiz malzemelerle ve yılların tecrübesiyle hazırlıyoruz. Özel davetinizde de yoğun bir gününüzde de ev sıcaklığını sofranıza taşıyoruz.</p>
+      <div class="hero-actions reveal">
+        <a href="#paketler" class="btn btn-primary">Menüleri gör<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="btn btn-line"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
+      </div>
+
+      <div class="showcase">
+        <div class="arch reveal"><div class="arch-inner"><p class="label">Fotoğraf alanı</p><p>Instagram'dan gerçek bir davet sofrası buraya gelecek</p></div></div>
+        <div class="card reveal" aria-label="Örnek fiyat hesabı">
+          <div class="card-head"><p class="label num">Örnek hesap · 10 kişi</p><h2>Klasik gün tabağı</h2></div>
+          <ul class="num">
+            <li><span>Zeytinyağlı yaprak sarma</span><span class="dots"></span><span>90 TL</span></li>
+            <li><span>Gül böreği, peynirli</span><span class="dots"></span><span>80 TL</span></li>
+            <li><span>Kısır</span><span class="dots"></span><span>35 TL</span></li>
+            <li><span>Kek, portakallı</span><span class="dots"></span><span>40 TL</span></li>
+            <li><span>Kurabiye, cevizli</span><span class="dots"></span><span>50 TL</span></li>
+          </ul>
+          <div class="rows num">
+            <div class="row"><span>Yemekler × 10 kişi</span><span class="dots"></span><span>2.950 TL</span></div>
+            <div class="row"><span>Sunum ve servis, 10 × 45 TL</span><span class="dots"></span><span>450 TL</span></div>
+            <div class="row"><span>Kutulu teslim, Ayvacık merkez</span><span class="dots"></span><span>0 TL</span></div>
+          </div>
+          <div class="total num"><span class="label">Tahmini toplam</span><strong>3.400 TL</strong></div>
+          <div class="deposit num"><span>Kapora (%30)</span><span>1.020 TL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" aria-label="İlkelerimiz">
+    <div class="container"><ul>
+      <li><strong>El emeği</strong><span>Doğal malzeme, yılların tecrübesi</span></li>
+      <li><strong>Taze hazırlanır</strong><span>Her sipariş davetinize özel</span></li>
+      <li><strong>Teslimat</strong><span>Ayvacık ve çevresi, gel-al da var</span></li>
+    </ul></div>
+  </section>
+</div>
+
+<main>
+  <section class="section" id="paketler">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">Kişi başı fiyatlar · En az 10 kişi</p>
+        <h2>Davetinize göre <em>üç paket</em></h2>
+        <p>Kişi başı başlangıç fiyatlarımızdır. Dilerseniz paketi menü oluşturucuda açıp yemekleri tek tek değiştirebilir, fiyatı anında görebilirsiniz.</p>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+      </div>
+      <p class="promo reveal"><span class="label">Açılış fiyatları</span>Yeni açıldığımız için fiyatlarımız <strong>31 Ocak 2027'ye kadar</strong> açılışa özeldir. Bu tarihten sonra güncellenecektir.</p>
+
+      <div class="packages">
+        <article class="pkg reveal">
+          <p class="label">Ev toplantıları · Gün</p>
+          <h3>Gün tabağı</h3>
+          <p class="pkg-desc">Her misafir için özenle kutulanmış, servis kolaylığı sağlayan porsiyonluk ev yapımı tabak.</p>
+          <p class="pkg-price num">300 TL'den<span class="pkg-unit">kişi başı</span></p>
+          <ul class="pkg-list"><li>Zeytinyağlı yaprak sarma</li><li>Gül böreği ya da rulo börek</li><li>Günün zeytinyağlısı veya mezesi</li><li>Kurabiye çeşitleri veya gün tatlısı</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Kutulu sunum</p>
+          <a href="#" class="btn btn-outline-dark btn-block">Menüden düzenle</a>
+        </article>
+        <article class="pkg reveal">
+          <p class="label">Doğum günü · Baby shower</p>
+          <h3>Kutlama masası</h3>
+          <p class="pkg-desc">Canlı, ferah ve masa düzenine yakışan, hem göze hem damağa hitap eden ikram sofrası.</p>
+          <p class="pkg-price num">385 TL'den<span class="pkg-unit">kişi başı</span></p>
+          <ul class="pkg-list"><li>İki çeşit ev yapımı tuzlu</li><li>Üç çeşit mini tatlı</li><li>Bir çeşit taze salata</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Masaya hazır</p>
+          <a href="#" class="btn btn-outline-dark btn-block">Menüden düzenle</a>
+        </article>
+        <article class="pkg pkg-dark reveal">
+          <p class="label">Kız isteme · Nişan</p>
+          <h3>Aile sofrası</h3>
+          <p class="pkg-desc">Aile büyüklerini mahcup etmeyecek, uzun sohbetli akşamlar için eksiksiz Ege sofrası.</p>
+          <p class="pkg-price num">475 TL'den<span class="pkg-unit">kişi başı</span></p>
+          <ul class="pkg-list"><li>Zeytinyağlı sarma</li><li>Bir çeşit çorba</li><li>Bir çeşit ev yemeği</li><li>Soğuk mezeler</li><li>El yapımı börekler</li><li>İki çeşit ev yapımı tatlı</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Özenli sunum</p>
+          <a href="#" class="btn btn-primary btn-block">Menüden düzenle</a>
+        </article>
+      </div>
+      <p class="packages-note">Tüm paketler davetinize özel, taze hazırlanır.</p>
+    </div>
+  </section>
+</main>
+
+<div class="mobile-cta">
+  <a href="#" class="btn btn-line">Menünü oluştur</a>
+  <a href="#" class="btn btn-primary"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<script>
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); }); }
+</script>
+</body>
+</html>

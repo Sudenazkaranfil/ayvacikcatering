@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ayvacık Catering · 3 tasarım yönü karşılaştırması</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #E9E6E0; color: #222; }
+  header { padding: 24px 32px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 20px; }
+  .tabs { display: flex; gap: 8px; }
+  .tabs button { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #999; background: #fff; cursor: pointer; font: inherit; }
+  .tabs button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  .stage { display: flex; gap: 32px; padding: 0 32px 32px; align-items: flex-start; }
+  .frame { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px -16px rgba(0,0,0,.3); }
+  .frame p { margin: 0; padding: 8px 12px; font-size: 12px; color: #666; border-bottom: 1px solid #eee; }
+  .desk { width: 960px; height: 640px; }
+  .desk iframe { width: 1440px; height: 960px; border: 0; transform: scale(.6667); transform-origin: 0 0; }
+  .mob iframe { width: 390px; height: 780px; border: 0; display: block; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>3 tasarım yönü</h1>
+  <div class="tabs" role="group" aria-label="Yön seç">
+    <button data-f="yon-1.html" aria-pressed="true">1 · Ege ev sofrası</button>
+    <button data-f="yon-2.html" aria-pressed="false">2 · Modern editoryal</button>
+    <button data-f="yon-3.html" aria-pressed="false">3 · Akşam daveti</button>
+  </div>
+  <a id="open" href="yon-1.html" target="_blank">Tam ekranda aç ↗</a>
+</header>
+<div class="stage">
+  <div class="frame"><p>Masaüstü · 1440px (%67 ölçekli)</p><div class="desk"><iframe id="d" src="yon-1.html" title="Masaüstü önizleme"></iframe></div></div>
+  <div class="frame mob"><p>Mobil · 390px</p><iframe id="m" src="yon-1.html" title="Mobil önizleme"></iframe></div>
+</div>
+<script>
+  document.querySelectorAll("[data-f]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      var f = b.getAttribute("data-f");
+      document.getElementById("d").src = f; document.getElementById("m").src = f; document.getElementById("open").href = f;
+    });
+  });
+</script>
+</body>
+</html>

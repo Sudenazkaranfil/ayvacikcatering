@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yön 2 · Modern editoryal — Ayvacık Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   YÖN 2 — MODERN EDİTORYAL · dergi sayfası hissi
+   Tasarım token'ları (8px ızgara, 12 sütun)
+   ============================================================ */
+:root {
+  --paper: #F2EEE6;        /* sayfa */
+  --paper-deep: #E7E0D2;   /* ikincil yüzey */
+  --ink: #1A1815;          /* metin + çizgiler */
+  --ink-2: #57514A;        /* ikincil metin */
+  --rule-soft: #D3CABA;
+  --nar: #B3362A;          /* tek vurgu: nar kırmızısı */
+  --nar-deep: #8F2A20;
+  --sage: #5D6D51;         /* yardımcı: adaçayı */
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px;
+  --s-6: 48px; --s-8: 64px; --s-10: 80px; --s-12: 96px; --s-16: 128px;
+
+  --r-0: 0; --r-1: 2px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/24px var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+:focus-visible { outline: 2px solid var(--nar); outline-offset: 3px; }
+
+.container { max-width: 1312px; margin: 0 auto; padding: 0 var(--s-3); }
+@media (min-width: 768px) { .container { padding: 0 var(--s-5); } }
+.icon { width: 18px; height: 18px; flex: none; stroke-width: 1.5; }
+
+/* Butonlar: köşesiz, net */
+.btn { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--s-3); height: 56px; padding: 0 var(--s-3); border-radius: var(--r-1); border: 1px solid var(--ink); font: 500 15px/1 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.btn .icon { transition: transform .25s var(--ease); }
+.btn:hover .icon { transform: translateX(4px); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--nar); border-color: var(--nar); }
+.btn-outline { background: transparent; color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+.btn-sm { height: 40px; padding: 0 var(--s-2); font-size: 14px; gap: var(--s-1); }
+.btn-block { width: 100%; }
+
+.label { font: 500 12px/16px var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Üst menü */
+.header { position: sticky; top: 0; z-index: 20; background: rgba(242, 238, 230, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink); }
+.header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.brand { font: 400 26px/1 var(--font-display); letter-spacing: -.01em; }
+.brand i { color: var(--nar); }
+.nav { display: none; gap: var(--s-4); font-size: 14px; font-weight: 500; }
+.nav a { padding: var(--s-1) 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--ease); }
+.nav a:hover { background-size: 100% 1px; }
+.header-cta { display: none; }
+.menu-btn { height: 40px; padding: 0 var(--s-2); border: 1px solid var(--ink); background: transparent; font: 500 14px/1 var(--font-body); color: var(--ink); cursor: pointer; border-radius: var(--r-1); }
+@media (min-width: 1024px) { .nav, .header-cta { display: inline-flex; } .menu-btn { display: none; } }
+
+/* Hero */
+.hero { padding: var(--s-5) 0 var(--s-8); border-bottom: 1px solid var(--ink); }
+@media (min-width: 1024px) { .hero { padding: var(--s-8) 0 var(--s-10); } }
+.issue { display: flex; justify-content: space-between; gap: var(--s-2); padding-bottom: var(--s-2); border-bottom: 1px solid var(--rule-soft); color: var(--ink-2); }
+.hero h1 { margin-top: var(--s-4); font: 400 52px/52px var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.hero h1 em { color: var(--nar); }
+@media (min-width: 768px) { .hero h1 { font-size: 88px; line-height: 88px; } }
+@media (min-width: 1280px) { .hero h1 { font-size: 112px; line-height: 104px; max-width: 12em; } }
+
+.hero-grid { margin-top: var(--s-6); display: grid; gap: var(--s-6); }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-8); } }
+.hero-copy { display: flex; flex-direction: column; gap: var(--s-4); }
+@media (min-width: 1024px) { .hero-copy { grid-column: 1 / span 4; } }
+.hero-lead { font-size: 18px; line-height: 28px; color: var(--ink-2); }
+.hero-lead::first-line { color: var(--ink); }
+.hero-actions { display: grid; gap: 12px; }
+
+.photo { position: relative; aspect-ratio: 4 / 3; background:
+  repeating-linear-gradient(135deg, transparent 0 11px, rgba(26, 24, 21, .07) 11px 12px), var(--paper-deep);
+  border: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s-2); }
+.photo .label { color: var(--ink-2); }
+.photo p:last-child { margin-top: 4px; font: 400 20px/24px var(--font-display); }
+@media (min-width: 1024px) { .photo { grid-column: 5 / span 4; aspect-ratio: auto; min-height: 100%; } }
+
+.ledger { border-top: 1px solid var(--ink); }
+@media (min-width: 1024px) { .ledger { grid-column: 9 / span 4; } }
+.ledger-head { display: flex; justify-content: space-between; align-items: baseline; padding: var(--s-2) 0; border-bottom: 1px solid var(--rule-soft); }
+.ledger-head h2 { font: 400 28px/32px var(--font-display); }
+.ledger-head p { color: var(--ink-2); }
+.ledger li, .ledger .row { display: flex; justify-content: space-between; gap: var(--s-2); padding: 10px 0; border-bottom: 1px solid var(--rule-soft); font-size: 15px; line-height: 20px; }
+.ledger .row { color: var(--ink-2); font-size: 14px; }
+.ledger .total { display: flex; justify-content: space-between; align-items: baseline; padding: var(--s-2) 0 var(--s-1); border-bottom: 1px solid var(--ink); }
+.ledger .total strong { font: 400 44px/48px var(--font-display); letter-spacing: -.02em; }
+.ledger .deposit { display: flex; justify-content: space-between; padding: 10px 0; color: var(--nar-deep); font-weight: 600; font-size: 14px; }
+.ledger-link { margin-top: var(--s-2); display: inline-flex; gap: var(--s-1); align-items: center; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+/* Bant: değerler */
+.strip { border-bottom: 1px solid var(--ink); }
+.strip ul { display: grid; }
+@media (min-width: 768px) { .strip ul { grid-template-columns: repeat(3, 1fr); } }
+.strip li { padding: var(--s-3) 0; display: flex; gap: var(--s-2); align-items: baseline; border-bottom: 1px solid var(--rule-soft); }
+.strip li:last-child { border-bottom: 0; }
+@media (min-width: 768px) { .strip li { padding: var(--s-3); border-bottom: 0; border-left: 1px solid var(--rule-soft); } .strip li:first-child { border-left: 0; padding-left: 0; } }
+.strip .n { font: 400 28px/1 var(--font-display); color: var(--nar); }
+.strip strong { font-weight: 600; }
+.strip span { color: var(--ink-2); }
+
+/* Paketler */
+.section { padding: var(--s-10) 0; }
+@media (min-width: 1024px) { .section { padding: var(--s-16) 0 var(--s-12); } }
+.section-head { display: grid; gap: var(--s-3); padding-bottom: var(--s-5); }
+@media (min-width: 1024px) { .section-head { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4); align-items: end; } .section-head > :first-child { grid-column: 1 / span 7; } .section-head > :last-child { grid-column: 9 / span 4; } }
+.section-head .label { color: var(--nar); }
+.section-head h2 { margin-top: var(--s-2); font: 400 48px/52px var(--font-display); letter-spacing: -.02em; }
+.section-head h2 em { color: var(--nar); }
+@media (min-width: 768px) { .section-head h2 { font-size: 72px; line-height: 72px; } }
+.section-head p:not(.label) { color: var(--ink-2); font-size: 17px; line-height: 28px; }
+
+.promo { display: grid; gap: var(--s-1); padding: var(--s-2) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+@media (min-width: 768px) { .promo { grid-template-columns: 200px 1fr; align-items: center; gap: var(--s-3); } }
+.promo .label { color: var(--nar); display: flex; align-items: center; gap: var(--s-1); }
+.promo .label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nar); }
+
+.packages { display: grid; }
+@media (min-width: 900px) { .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pkg { display: flex; flex-direction: column; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule-soft); transition: background-color .3s var(--ease); }
+@media (min-width: 900px) { .pkg { padding: var(--s-5) var(--s-4); border-bottom: 0; border-left: 1px solid var(--rule-soft); } .pkg:first-child { border-left: 0; padding-left: 0; } .pkg:last-child { padding-right: 0; } }
+.pkg-top { display: flex; justify-content: space-between; align-items: baseline; }
+.pkg-top .label { color: var(--ink-2); }
+.pkg-no { font: 400 20px/1 var(--font-display); font-style: italic; color: var(--nar); }
+.pkg h3 { margin-top: var(--s-3); font: 400 40px/44px var(--font-display); letter-spacing: -.015em; }
+.pkg-desc { margin-top: var(--s-2); color: var(--ink-2); font-size: 15px; line-height: 24px; min-height: 48px; }
+.pkg-price { margin-top: var(--s-4); display: flex; align-items: baseline; gap: var(--s-1); padding-bottom: var(--s-3); border-bottom: 1px solid var(--ink); }
+.pkg-price strong { font: 400 64px/64px var(--font-display); letter-spacing: -.03em; }
+.pkg-price span { color: var(--ink-2); font-size: 14px; }
+.pkg-list { padding-top: var(--s-1); flex: 1; }
+.pkg-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); font-size: 15px; line-height: 20px; }
+.pkg-list li::before { content: "—"; color: var(--nar); }
+.pkg-meta { margin-top: var(--s-2); color: var(--ink-2); font-size: 13px; }
+.pkg .btn { margin-top: var(--s-3); }
+.packages-note { padding-top: var(--s-3); border-top: 1px solid var(--ink); color: var(--ink-2); font-size: 14px; }
+
+.mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); background: var(--paper); }
+.mobile-cta a { height: 56px; display: flex; align-items: center; justify-content: center; gap: var(--s-1); font-weight: 500; font-size: 15px; }
+.mobile-cta a:last-child { background: var(--ink); color: var(--paper); }
+@media (min-width: 1024px) { .mobile-cta { display: none; } }
+@media (max-width: 1023px) { body { padding-bottom: 56px; } }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .btn .icon, .nav a { transition: none; } }
+
+.preview-badge { display: block; padding: 8px 16px; background: var(--nar); color: #fff; text-align: center; font: 600 12px/16px var(--font-body); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<p class="preview-badge">Önizleme · Yön 2 — Modern editoryal (hero + paketler)</p>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="brand">Ayvacık <i>Catering</i></a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#paketler">Paketler</a><a href="#">Örnek menüler</a><a href="#">Menünü oluştur</a><a href="#">Hikâyemiz</a><a href="#">Sipariş</a>
+    </nav>
+    <a href="#" class="btn btn-primary btn-sm header-cta"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
+    <button type="button" class="menu-btn" aria-expanded="false">Menü</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="issue label reveal"><span>Çanakkale · Ayvacık</span><span>Anne ve kızlarının mutfağı</span></div>
+      <h1 class="reveal">Günleriniz ve <em>kutlamalarınız</em> bize emanet.</h1>
+
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="hero-lead">Her lezzeti kendi el emeğimizle, özenle seçtiğimiz malzemelerle ve yılların tecrübesiyle hazırlıyoruz. Özel davetinizde de yoğun bir gününüzde de ev sıcaklığını sofranıza taşıyoruz.</p>
+          <div class="hero-actions">
+            <a href="#paketler" class="btn btn-primary">Menüleri gör<svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#" class="btn btn-outline">WhatsApp'tan yaz<svg class="icon"><use href="#i-wa"/></svg></a>
+          </div>
+        </div>
+
+        <figure class="photo reveal" style="margin:0" aria-label="Fotoğraf alanı">
+          <p class="label">Fotoğraf alanı</p>
+          <p>Instagram'dan gerçek bir sofra karesi buraya gelecek</p>
+        </figure>
+
+        <div class="ledger reveal" aria-label="Örnek fiyat hesabı">
+          <div class="ledger-head"><h2>Örnek hesap</h2><p class="label num">10 kişi</p></div>
+          <ul class="num">
+            <li><span>Zeytinyağlı yaprak sarma</span><span>90 TL</span></li>
+            <li><span>Gül böreği, peynirli</span><span>80 TL</span></li>
+            <li><span>Kısır</span><span>35 TL</span></li>
+            <li><span>Kek, portakallı</span><span>40 TL</span></li>
+            <li><span>Kurabiye, cevizli</span><span>50 TL</span></li>
+          </ul>
+          <div class="row num"><span>Yemekler × 10 kişi</span><span>2.950 TL</span></div>
+          <div class="row num"><span>Sunum ve servis, 10 × 45 TL</span><span>450 TL</span></div>
+          <div class="row num"><span>Kutulu teslim, Ayvacık merkez</span><span>0 TL</span></div>
+          <div class="total num"><span class="label">Tahmini toplam</span><strong>3.400 TL</strong></div>
+          <div class="deposit num"><span>Kapora (%30)</span><span>1.020 TL</span></div>
+          <a href="#" class="ledger-link">Kendi menünü oluştur<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="İlkelerimiz">
+    <div class="container">
+      <ul>
+        <li><span class="n num">01</span><p><strong>El emeği.</strong> <span>Doğal malzeme, yılların tecrübesi.</span></p></li>
+        <li><span class="n num">02</span><p><strong>Taze hazırlanır.</strong> <span>Her sipariş davetinize özel.</span></p></li>
+        <li><span class="n num">03</span><p><strong>Teslimat.</strong> <span>Ayvacık ve çevresi, gel-al da var.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="paketler">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><p class="label">Paketler — kişi başı, en az 10 kişi</p><h2>Davetinize göre <em>üç paket</em></h2></div>
+        <p>Kişi başı başlangıç fiyatlarımızdır. Dilerseniz paketi menü oluşturucuda açıp yemekleri tek tek değiştirebilir, fiyatı anında görebilirsiniz.</p>
+      </div>
+
+      <p class="promo reveal"><span class="label">Açılış fiyatları</span><span>Yeni açıldığımız için fiyatlarımız <strong>31 Ocak 2027'ye kadar</strong> açılışa özeldir. Bu tarihten sonra güncellenecektir.</span></p>
+
+      <div class="packages">
+        <article class="pkg reveal">
+          <div class="pkg-top"><span class="label">Ev toplantıları · Gün</span><span class="pkg-no num">No. 1</span></div>
+          <h3>Gün tabağı</h3>
+          <p class="pkg-desc">Her misafir için özenle kutulanmış, servis kolaylığı sağlayan porsiyonluk ev yapımı tabak.</p>
+          <div class="pkg-price num"><strong>300 TL'den</strong><span>/ kişi</span></div>
+          <ul class="pkg-list"><li>Zeytinyağlı yaprak sarma</li><li>Gül böreği ya da rulo börek</li><li>Günün zeytinyağlısı veya mezesi</li><li>Kurabiye çeşitleri veya gün tatlısı</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Kutulu sunum</p>
+          <a href="#" class="btn btn-outline btn-block">Menüden düzenle<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="pkg reveal">
+          <div class="pkg-top"><span class="label">Doğum günü · Baby shower</span><span class="pkg-no num">No. 2</span></div>
+          <h3>Kutlama masası</h3>
+          <p class="pkg-desc">Canlı, ferah ve masa düzenine yakışan, hem göze hem damağa hitap eden ikram sofrası.</p>
+          <div class="pkg-price num"><strong>385 TL'den</strong><span>/ kişi</span></div>
+          <ul class="pkg-list"><li>İki çeşit ev yapımı tuzlu</li><li>Üç çeşit mini tatlı</li><li>Bir çeşit taze salata</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Masaya hazır</p>
+          <a href="#" class="btn btn-primary btn-block">Menüden düzenle<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="pkg reveal">
+          <div class="pkg-top"><span class="label">Kız isteme · Nişan</span><span class="pkg-no num">No. 3</span></div>
+          <h3>Aile sofrası</h3>
+          <p class="pkg-desc">Aile büyüklerini mahcup etmeyecek, uzun sohbetli akşamlar için eksiksiz Ege sofrası.</p>
+          <div class="pkg-price num"><strong>475 TL'den</strong><span>/ kişi</span></div>
+          <ul class="pkg-list"><li>Zeytinyağlı sarma</li><li>Bir çeşit çorba</li><li>Bir çeşit ev yemeği</li><li>Soğuk mezeler</li><li>El yapımı börekler</li><li>İki çeşit ev yapımı tatlı</li></ul>
+          <p class="pkg-meta">En az 10 kişi · Özenli sunum</p>
+          <a href="#" class="btn btn-outline btn-block">Menüden düzenle<svg class="icon"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+      <p class="packages-note">Tüm paketler davetinize özel, taze hazırlanır.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-cta" aria-label="Hızlı sipariş">
+  <a href="#">Menünü oluştur</a>
+  <a href="#"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); }); }
+</script>
+</body>
+</html>
