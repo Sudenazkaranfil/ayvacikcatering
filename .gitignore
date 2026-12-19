@@ -9,3 +9,4 @@ dist
 *.log
 tests/e2e/__out__
 .trash
+*.zip

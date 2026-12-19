@@ -8,7 +8,7 @@
 | Varlıklar | `img/` içinde yalnızca logo (`logo-yesil.webp` 900×900), OG görseli (`paylasim.jpg` 1200×630), favicon ve apple-touch-icon. **Hiç yemek fotoğrafı yok.** |
 | Fontlar | Google Fonts: Cormorant Garamond + Plus Jakarta Sans |
 | Hosting | Zip'te deploy dosyası yok (CNAME, netlify.toml, vercel.json, .htaccess yok). Mutlak `/img/...` yolları sitenin alan adının kökünden sunulduğunu gösteriyor. **Hosting sağlayıcısı belirsiz.** |
-| Bölümler | Üst menü → Hero → Güven şeridi (3 madde) → Paketler (3) → Örnek menüler (9, filtreli) → Kendi menünü oluştur (51 yemek, 10 kategori, canlı hesap) → Bugünün sunumu (**gizli**) → Biz kimiz → Sipariş adımları + müsaitlik + kapora/iptal + alerjen → Footer → Mobil yapışkan özet çubuğu |
+| Bölümler | Üst menü → Hero → Güven şeridi (3 madde) → Paketler (3) → Örnek menüler (9, filtreli) → Kendi menünü oluştur (50 yemek, 10 kategori, canlı hesap) → Bugünün sunumu (**gizli**) → Biz kimiz → Sipariş adımları + müsaitlik + kapora/iptal + alerjen → Footer → Mobil yapışkan özet çubuğu |
 
 ## 2. Zayıf noktalar
 
@@ -45,7 +45,7 @@
 
 **Hız**
 - Sabit katmanda 9 SVG süs sürekli (infinite) animasyonla hareket ediyor. "Açılış fiyatları" kutusu da sürekli parlıyor; bu ikisi pil ve dikkat tüketiyor.
-- Her etkileşimde tüm yemek listesi `innerHTML` ile baştan çiziliyor ve dinleyiciler yeniden bağlanıyor (51 kart).
+- Her etkileşimde tüm yemek listesi `innerHTML` ile baştan çiziliyor ve dinleyiciler yeniden bağlanıyor (50 kart).
 - Fontlar render'ı engelleyen bir stylesheet ile yükleniyor, preload yok.
 
 **Erişilebilirlik**
@@ -63,7 +63,7 @@
 - **Paketler:** Gün tabağı 300 TL'den, Kutlama masası 385 TL'den, Aile sofrası 475 TL'den (kişi başı, en az 10 kişi), madde listeleriyle birlikte.
 - **Açılış notu:** fiyatlar 31 Ocak 2027'ye kadar geçerli.
 - **9 örnek menü:** ön seçili çeşitleriyle ve "Bu menüyü düzenle" davranışıyla.
-- **Menü oluşturucu:** 51 yemek, fiyatları, porsiyonları, çeşit seçimi (en fazla N), alerjenler; yemek başına kişi sayısı (en az 10, en fazla toplamın 2 katı); söz çikolatası (en az 50 adet, 10'ar artış, 30 TL).
+- **Menü oluşturucu:** 50 yemek, fiyatları, porsiyonları, çeşit seçimi (en fazla N), alerjenler; yemek başına kişi sayısı (en az 10, en fazla toplamın 2 katı); söz çikolatası (en az 50 adet, 10'ar artış, 30 TL).
 - **Hesap kuralları:**
   - Sunum ve servis: 45 TL × kişi (yalnız kişi başı ürün varsa).
   - Teslim: Kutulu 0 TL, Kurulum 750 TL, Servisli 2.000 TL (2 saat) + saat başı 500 TL.

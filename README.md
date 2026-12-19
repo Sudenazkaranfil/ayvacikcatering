@@ -1,0 +1,173 @@
+# Ayvacık Catering
+
+Çanakkale Ayvacık'ta bir anne ve kızlarının kurduğu ev yapımı catering mutfağının web sitesi.
+Ziyaretçi menüsünü kendisi oluşturur, fiyatı anında görür ve siparişini hazır bir mesajla WhatsApp'tan gönderir.
+
+**Canlı:** https://ayvacikcatering.com.tr
+
+![Masaüstü](docs/after/masaustu-1440-ilk-ekran.png)
+
+## Amaç
+
+Eski site tek bir 3.245 satırlık HTML dosyasıydı. İçerik ve hesap mantığı sağlamdı; görsel dil, bileşen yapısı ve bakım kolaylığı zayıftı.
+Bu çalışmanın hedefleri:
+
+- "Premium ama ulaşılabilir" bir kimlik: sıcak, samimi, kurumsal kalitede. Lüks restoran soğukluğu, kampanya sitesi ucuzluğu ve kitsch yok.
+- Fiyat şeffaflığı ve kolay sipariş merkezde: menü oluşturucu sayfanın kalbi.
+- Fiyatlara, politikalara ve hesap sonuçlarına **hiç dokunmadan** yeniden kurmak. Bu, testle kanıtlanıyor.
+
+## Tasarım kararları (Yön 1 — "Ege ev sofrası")
+
+| Karar | Neden |
+|---|---|
+| **Renk:** keten `#F7F1E6` zemin, zeytin `#3D5A33`, kiremit `#B04A22` vurgu | Ayvacık'ın zeytinliği ve toprak tonları. Sıcak ama ciddi. Kardeş marka Laden Bal'dan bilinçli olarak farklı. |
+| **Yazı:** Fraunces (başlık) + Figtree (metin) | Fraunces'in yumuşak "SOFT" ekseni ev sıcaklığı verir, Figtree okunaklı ve sade. İkisi de Türkçe karakterleri tam destekler. |
+| **8px ızgara**, 8/16/24 köşe, sıcak kahve tonlu gölgeler | Tutarlı ritim; her ölçü token'dan gelir. |
+| **Kemer (arch) formu** | Logoyu ve fotoğraf alanlarını Ege kapı/pencere kemerine oturtur. |
+| **Fiş metaforu** | Hero'daki örnek hesap ve sipariş özeti tırtıklı kenarlı bir fiş gibi davranır. Fiyat şeffaflığını görselleştirir. |
+| **Zeytin dalı** | Hero'da, hikâyede ve logoda kendini çizen tek imza öğe. Dönen mühür kullanıcı geri bildirimiyle kaldırıldı. |
+| **Kontrast** | Tüm metin çiftleri WCAG AA ≥ 4.5:1 (ör. mürekkep/keten 13.6, beyaz/zeytin 7.75, kiremit metin 5.95). |
+
+### Hareket
+Hareket abartısız ve her zaman bir anlam taşıyor:
+
+- Başlıklar satır satır maskeden yükselir.
+- El yazısı alt çizgi ve zeytin dalı kendini çizer.
+- Hero kemeri açılır; örnek fiş "yazıcıdan çıkar".
+- Kartlarda imleci izleyen sıcak ışık, menüde kayan bir zemin.
+- Yemek eklenince küçük bir **zeytin tanesi sepete uçar**. 6 çeşitte hediye çubuğu dolar ve küçük bir kutlama patlar.
+- Toplamlar sayarak değişir; sipariş adımlarını bağlayan çizgi sayfa kaydıkça dolar.
+- Alt bilgideki büyük yazı harf harf yükselir.
+
+Erişilebilirlik ve performans için:
+
+- `prefers-reduced-motion` açıkken hareketlerin hepsi kapanır.
+- JavaScript yoksa içerik gizlenmez (`html.js` kapısı).
+- Hero animasyonları hidrasyonu beklemeden CSS ile başlar; LCP etkilenmez.
+
+## Teknoloji
+
+- **Nuxt 4** (Vue 3.5), statik üretim (`nuxt generate`). Nuxt 3 bakım moduna geçtiği için güncel ana sürüm seçildi; API'si aynı, `app/` klasör yapısı yeni.
+- **Tailwind CSS v4** (`@tailwindcss/vite`). Tasarım token'ları `app/assets/css/main.css` içinde `@theme` ile tanımlı.
+- Fontlar kendi sunucumuzda: Türkçe alt kümeli değişken woff2, toplam ~130 KB, ön yüklemeli.
+- Görseller `sharp` ile AVIF + WebP olarak 400/800 px üretiliyor (`npm run images`), `<picture>` + `srcset` ile sunuluyor.
+- **SEO:**
+  - başlık, açıklama, canonical, Open Graph / Twitter görseli;
+  - `FoodEstablishment` JSON-LD (yalnızca sitede zaten yazan gerçek bilgiler);
+  - `robots.txt`, `sitemap.xml`.
+
+```
+app/
+  utils/pricing.ts        ← hesap motoru (saf fonksiyonlar; tüm fiyat kuralları burada)
+  composables/useBuilder  ← paylaşılan durum (hero fişi, örnek menüler, oluşturucu, mobil çubuk)
+  components/             ← her bölüm ayrı bileşen
+  data/menu.json          ← 50 yemek, 11 kategori, 9 örnek menü, alerjenler (eski siteden betikle çıkarıldı)
+  data/site.ts            ← iletişim bilgileri, galeri/hikâye fotoğrafları
+legacy/                   ← orijinal site (değiştirilmedi; eşdeğerlik testinin referansı)
+tests/unit                ← vitest
+tests/e2e                 ← Playwright: eşdeğerlik + yerleşim
+```
+
+## Menü oluşturucu: sonuçlar eskisiyle birebir aynı
+
+`npm run test:parity` aynı kullanıcı adımlarını gerçek tarayıcıda **eski sitede ve yeni sitede** uygular. Sonra şunları karakter karakter karşılaştırır:
+
+- tahmini toplam, kapora ve yemekler toplamı;
+- uyarı metni;
+- müsaitlik bağlantısı;
+- WhatsApp mesajının tamamı.
+
+26 senaryo şunları kapsar:
+
+- 9 örnek menü;
+- çeşit seçimi ve çeşit sınırı;
+- yemek başına kişi sayısı ve bu sayıların sınırlanması;
+- söz çikolatası (50 adet alt sınırı, ±10);
+- kurulum ve servisli teslim (saat sınırı);
+- hediye eşiği;
+- tarih, bölge, not ve tüm uyarı durumları.
+
+```
+26/26 senaryo birebir aynı.
+```
+
+Ayrıca hesap motoru için 15 birim testi var (`npm test`).
+
+## Kalite
+
+| Ölçüm | Sonuç |
+|---|---|
+| Lighthouse mobil: Performans | **100** (5 çalıştırmanın ortancası, gzip + önbellekli yerel sunucu) |
+| Lighthouse mobil: Erişilebilirlik | **100** |
+| Lighthouse mobil: En iyi uygulamalar | **100** |
+| Lighthouse mobil: SEO | **100** |
+| LCP / CLS | 1.2 s / 0 |
+| Yatay taşma (360 · 390 · 768 · 1280 · 1440) | yok, konsol hatası yok |
+
+Erişilebilirlik:
+
+- Klavye ile tam kullanım: "İçeriğe geç" bağlantısı, görünür odak halkası, Esc ile kapanan mobil menü (`inert`).
+- Gerçek `button`, `aria-pressed`, `fieldset` ve `legend` kullanımı.
+- Etiketli form alanları; canlı toplamlar `aria-live` ile duyurulur.
+
+Rapor: `docs/lighthouse-mobil.html`.
+
+## Önce / sonra
+
+| | Önce | Sonra |
+|---|---|---|
+| Masaüstü | ![](docs/before/once-desktop-1440-fold.png) | ![](docs/after/masaustu-1440-ilk-ekran.png) |
+| Mobil | ![](docs/before/once-mobile-390-fold.png) | ![](docs/after/mobil-390-ilk-ekran.png) |
+
+Tam sayfa görüntüleri: `docs/before/`, `docs/after/`. İnceleme ve üç tasarım yönü: `docs/01-inceleme-ve-yonler.md`, `preview/`.
+
+## Geliştirme
+
+```bash
+npm install
+```
+
+```bash
+npm run dev          # http://localhost:3000
+```
+
+```bash
+npm run build        # statik çıktı: .output/public
+```
+
+```bash
+npm test && npm run test:parity && npm run test:layout
+```
+
+```bash
+npm run lighthouse
+```
+
+## Yayına alma
+
+Çıktı tamamen statiktir: `.output/public` klasörü herhangi bir statik barındırmaya yüklenebilir.
+
+- **Netlify:**
+  1. Depoyu bağlayın. `netlify.toml` hazır: build komutu `npm run build`, yayın klasörü `.output/public`, önbellek başlıkları dahil.
+  2. Alan adı ayarlarından `ayvacikcatering.com.tr` alan adını ekleyin.
+- **Vercel:** "Nuxt" ön ayarını seçin. Vercel bunu otomatik algılar.
+- **cPanel / klasik hosting:**
+  1. `npm run build` komutunu çalıştırın.
+  2. `.output/public` içeriğini `public_html/` klasörüne yükleyin.
+  3. Sunucuda gzip/brotli sıkıştırmanın açık olduğundan emin olun.
+  4. Mümkünse `/_nuxt/` ve `/fonts/` için uzun süreli önbellek tanımlayın.
+- **GitHub Pages:** Pages ayarında GitHub Actions ile `npm run build` çalıştırın ve `.output/public` klasörünü yayınlayın.
+
+Yayından sonra şunları kontrol edin:
+
+- https://ayvacikcatering.com.tr/sitemap.xml açılıyor mu?
+- Paylaşım önizlemesi `paylasim.jpg` görselini gösteriyor mu?
+- WhatsApp bağlantıları 0541 960 58 28 numarasına gidiyor mu?
+
+## Bekleyen içerik
+
+- **Ürün fotoğrafları:** yerleri ve ekleme adımları `docs/fotograf-yerleri.md` içinde. Stok fotoğraf kullanılmadı.
+
+---
+
+Claude Code ile geliştirildi ([claude.com/claude-code](https://claude.com/claude-code)).
