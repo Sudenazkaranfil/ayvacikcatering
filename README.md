@@ -95,13 +95,17 @@ Ayrıca hesap motoru için 15 birim testi var (`npm test`).
 
 ## Kalite
 
+Canlı sitede [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fayvacikcatering.com.tr%2F) ile ölçüldü (21 Aralık 2026, mobil: Moto G Power emülasyonu, yavaş 4G, Lighthouse 13.8).
+
 | Ölçüm | Sonuç |
 |---|---|
-| Lighthouse mobil: Performans | **100** (5 çalıştırmanın ortancası, gzip + önbellekli yerel sunucu; Instagram akışı ve SSS eklenmeden önceki ölçüm) |
+| Lighthouse mobil: Performans | **100** |
 | Lighthouse mobil: Erişilebilirlik | **100** |
 | Lighthouse mobil: En iyi uygulamalar | **100** |
 | Lighthouse mobil: SEO | **100** |
-| LCP / CLS | 1.2 s / 0 |
+| FCP / LCP | 1,0 s / 1,0 s |
+| TBT / CLS | 0 ms / 0,004 |
+| Speed Index | 2,1 s |
 | Yatay taşma (360 · 390 · 768 · 1280 · 1440) | yok, konsol hatası yok |
 
 Erişilebilirlik:
@@ -110,7 +114,7 @@ Erişilebilirlik:
 - Gerçek `button`, `aria-pressed`, `fieldset` ve `legend` kullanımı.
 - Etiketli form alanları; canlı toplamlar `aria-live` ile duyurulur.
 
-Rapor: `docs/lighthouse-mobil.html`.
+Yerel ölçüm raporu (`npm run lighthouse`): `docs/lighthouse-mobil.html`.
 
 ## Önce / sonra
 
