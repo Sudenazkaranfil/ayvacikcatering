@@ -97,7 +97,7 @@ Ayrıca hesap motoru için 15 birim testi var (`npm test`).
 
 | Ölçüm | Sonuç |
 |---|---|
-| Lighthouse mobil: Performans | **100** (5 çalıştırmanın ortancası, gzip + önbellekli yerel sunucu) |
+| Lighthouse mobil: Performans | **100** (5 çalıştırmanın ortancası, gzip + önbellekli yerel sunucu; Instagram akışı ve SSS eklenmeden önceki ölçüm) |
 | Lighthouse mobil: Erişilebilirlik | **100** |
 | Lighthouse mobil: En iyi uygulamalar | **100** |
 | Lighthouse mobil: SEO | **100** |
