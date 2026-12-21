@@ -9,7 +9,7 @@ Ziyaretçi menüsünü kendisi oluşturur, fiyatı anında görür ve siparişin
 
 ## Amaç
 
-Eski site tek bir 3.245 satırlık HTML dosyasıydı. İçerik ve hesap mantığı sağlamdı; görsel dil, bileşen yapısı ve bakım kolaylığı zayıftı.
+Sitenin ilk sürümünü de ben hazırlamıştım: tek bir 3.245 satırlık HTML dosyasıydı. Bu depo, aynı projenin baştan yeniden kurulmuş ikinci sürümü. İçerik ve hesap mantığı sağlamdı; görsel dil, bileşen yapısı ve bakım kolaylığı zayıftı.
 Bu çalışmanın hedefleri:
 
 - "Premium ama ulaşılabilir" bir kimlik: sıcak, samimi, kurumsal kalitede. Lüks restoran soğukluğu, kampanya sitesi ucuzluğu ve kitsch yok.
@@ -63,7 +63,7 @@ app/
   components/             ← her bölüm ayrı bileşen
   data/menu.json          ← 50 yemek, 11 kategori, 9 örnek menü, alerjenler (eski siteden betikle çıkarıldı)
   data/site.ts            ← iletişim bilgileri, galeri/hikâye fotoğrafları
-legacy/                   ← orijinal site (değiştirilmedi; eşdeğerlik testinin referansı)
+legacy/                   ← sitenin ilk sürümü (değiştirilmedi; eşdeğerlik testinin referansı)
 tests/unit                ← vitest
 tests/e2e                 ← Playwright: eşdeğerlik + yerleşim
 ```
@@ -114,7 +114,7 @@ Rapor: `docs/lighthouse-mobil.html`.
 
 ## Önce / sonra
 
-| | Önce | Sonra |
+| | İlk sürüm | Yeni sürüm |
 |---|---|---|
 | Masaüstü | ![](docs/before/once-desktop-1440-fold.png) | ![](docs/after/masaustu-1440-ilk-ekran.png) |
 | Mobil | ![](docs/before/once-mobile-390-fold.png) | ![](docs/after/mobil-390-ilk-ekran.png) |
@@ -158,7 +158,7 @@ npm run lighthouse
   4. Mümkünse `/_nuxt/` ve `/fonts/` için uzun süreli önbellek tanımlayın.
 - **GitHub Pages:** Pages ayarında GitHub Actions ile `npm run build` çalıştırın ve `.output/public` klasörünü yayınlayın.
 
-Yayından sonra şunları kontrol edin:
+Her yayından sonra kısa kontrol listesi:
 
 - https://ayvacikcatering.com.tr/sitemap.xml açılıyor mu?
 - Paylaşım önizlemesi `paylasim.jpg` görselini gösteriyor mu?
@@ -166,8 +166,10 @@ Yayından sonra şunları kontrol edin:
 
 ## Instagram akışı (son paylaşımlar)
 
-"Mutfağımızdan son paylaşımlar" bölümü Instagram'daki son 9 gönderiyi her ziyarette canlı çeker.
+"Mutfağımızdan son paylaşımlar" bölümü Instagram'daki son 9 gönderiyi her ziyarette canlı çeker. Akış bağlı ve çalışıyor.
 Kaynak [Behold.so](https://behold.so) (ücretsiz plan): Instagram'ın resmî API'sini kullanır, erişim anahtarını kendisi yeniler, anahtar sitede görünmez.
+
+Akışı değiştirmek veya başka bir hesap bağlamak için:
 
 1. behold.so'da hesap açın, **Instagram hesabını bağlayın**.
 2. **New feed → JSON** seçin, gönderi sayısını 9 yapın.
@@ -177,9 +179,8 @@ Adres boşsa veya akış okunamazsa bölüm **hiç gösterilmez**, böylece yar�
 
 ## Bekleyen içerik
 
-- **Instagram akışı adresi:** yukarıdaki 3 adım.
 - **Ürün fotoğrafları:** yerleri ve ekleme adımları `docs/fotograf-yerleri.md` içinde. Stok fotoğraf kullanılmadı.
 
 ---
 
-Claude Code ile geliştirildi ([claude.com/claude-code](https://claude.com/claude-code)).
+Tasarım ve geliştirme: Sudenaz Karanfil. Claude Code ile geliştirildi ([claude.com/claude-code](https://claude.com/claude-code)).
