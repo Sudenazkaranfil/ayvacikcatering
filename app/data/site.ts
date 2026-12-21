@@ -22,7 +22,7 @@ export const SITE = {
  * Örn: 'https://feeds.behold.so/AbCdEf123456'
  * Boş bırakılırsa veya akış okunamazsa Instagram bölümü hiç gösterilmez (yarım bölüm görünmez).
  */
-export const INSTAGRAM_FEED_URL = ''
+export const INSTAGRAM_FEED_URL = 'https://feeds.behold.so/ltDuUHFsyytagV7kIItq'
 export const INSTAGRAM_POST_COUNT = 9
 
 /** Örn: { src: '/img/hikaye.webp', alt: 'Anne ve kızlarının Ayvacık mutfağından fotoğrafı' } */
