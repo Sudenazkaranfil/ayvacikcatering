@@ -71,6 +71,7 @@ onMounted(async () => {
 .handle-tt { text-transform: none; letter-spacing: .04em; }
 .grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 @media (min-width: 640px) { .grid { gap: 12px; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .tile { border-radius: 8px; } }
 .tile { position: relative; display: block; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--color-zeytin-700); }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
