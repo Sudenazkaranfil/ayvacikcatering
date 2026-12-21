@@ -33,7 +33,7 @@ onMounted(async () => {
 
 <template>
   <section v-if="posts.length" id="bugunun-sunumu" ref="root" class="ig on-dark" aria-labelledby="ig-title">
-    <div class="container-x">
+    <div class="container-x ig-wrap">
       <div class="ig-head">
         <div v-reveal class="reveal-lines">
           <p class="eyebrow eyebrow-light">Instagram · <span class="handle-tt">@{{ SITE.instagram }}</span></p>
@@ -66,12 +66,16 @@ onMounted(async () => {
 @media (min-width: 1024px) { .ig { padding: 128px 0; } }
 .ig .container-x { position: relative; z-index: 1; }
 .ig-head { display: grid; gap: 24px; align-items: end; }
-@media (min-width: 900px) { .ig-head { grid-template-columns: 1fr auto; } }
+@media (min-width: 900px) and (max-width: 1023px) { .ig-head { grid-template-columns: 1fr auto; } }
+@media (min-width: 1024px) {
+  .ig-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .ig-head { justify-items: start; gap: 32px; }
+  .grid { margin-top: 0; }
+}
 .ig h2 { margin-top: 16px; }
 .handle-tt { text-transform: none; letter-spacing: .04em; }
 .grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 @media (min-width: 640px) { .grid { gap: 12px; } }
-@media (min-width: 1024px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .tile { border-radius: 8px; } }
 .tile { position: relative; display: block; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--color-zeytin-700); }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
