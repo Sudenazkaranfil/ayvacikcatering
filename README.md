@@ -7,22 +7,38 @@ Ziyaretçi menüsünü kendisi oluşturur, fiyatı anında görür ve siparişin
 
 ## Görünüm
 
+Bölüm bölüm masaüstü (1440 px) ve mobil (390 px) görünüm.
+
 <table>
+  <tr><th></th><th>Masaüstü</th><th>Mobil</th></tr>
   <tr>
-    <th>Masaüstü (1440 px)</th>
-    <th>Mobil (390 px)</th>
+    <td><b>Giriş</b></td>
+    <td valign="top"><img src="docs/ekran/masaustu-1-giris.jpg" alt="Giriş, masaüstü" width="560"></td>
+    <td valign="top"><img src="docs/ekran/mobil-1-giris.jpg" alt="Giriş, mobil" width="200"></td>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/after/masaustu-1440-ilk-ekran.png" alt="Masaüstü ilk ekran" width="620"></td>
-    <td valign="top"><img src="docs/after/mobil-390-ilk-ekran.png" alt="Mobil ilk ekran" width="220"></td>
+    <td><b>Paketler</b></td>
+    <td valign="top"><img src="docs/ekran/masaustu-2-paketler.jpg" alt="Paketler, masaüstü" width="560"></td>
+    <td valign="top"><img src="docs/ekran/mobil-2-paketler.jpg" alt="Paketler, mobil" width="200"></td>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/after/masaustu-1440-tam.jpg" alt="Masaüstü tam sayfa" width="620"></td>
-    <td valign="top"><img src="docs/after/mobil-390-tam.jpg" alt="Mobil tam sayfa" width="220"></td>
+    <td><b>Örnek menüler</b></td>
+    <td valign="top"><img src="docs/ekran/masaustu-3-ornek-menuler.jpg" alt="Örnek menüler, masaüstü" width="560"></td>
+    <td valign="top"><img src="docs/ekran/mobil-3-ornek-menuler.jpg" alt="Örnek menüler, mobil" width="200"></td>
+  </tr>
+  <tr>
+    <td><b>Menü oluşturucu ve sipariş özeti</b></td>
+    <td valign="top"><img src="docs/ekran/masaustu-4-menu-olusturucu.jpg" alt="Menü oluşturucu ve sipariş özeti, masaüstü" width="560"></td>
+    <td valign="top"><img src="docs/ekran/mobil-5-siparis-ozeti.jpg" alt="Menü oluşturucu ve sipariş özeti, mobil" width="200"></td>
+  </tr>
+  <tr>
+    <td><b>Sık sorulanlar</b></td>
+    <td valign="top"><img src="docs/ekran/masaustu-6-sss.jpg" alt="Sık sorulanlar, masaüstü" width="560"></td>
+    <td valign="top"><img src="docs/ekran/mobil-6-sss.jpg" alt="Sık sorulanlar, mobil" width="200"></td>
   </tr>
 </table>
 
-Tablet (768 px) ve 360/1280 px görüntüleri: `docs/after/`.
+Tam sayfa ve diğer genişliklerdeki (360 · 768 · 1280 px) görüntüler: `docs/after/`.
 
 ## Neler yaptık
 
