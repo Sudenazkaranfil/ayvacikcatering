@@ -49,7 +49,7 @@ Ailemizin catering işi için siteyi baştan sona kurduk: fikirden canlı yayın
 - **Hesap motoru:** Tüm fiyat kuralları (kişi sayısı, servis, çikolata, teslimat, kapora, hediye) test edilen saf fonksiyonlarda.
 - **Hareket tasarımı:** Kaydırınca beliren, anlamı olan animasyonlar. Hareket azaltma tercihine tam uyum.
 - **Erişilebilirlik:** Klavyeyle tam kullanım, etiketli formlar, yeterli kontrast.
-- **Canlı Instagram akışı:** Son 9 paylaşım her ziyarette otomatik gelir.
+- **Canlı Instagram akışı:** Son 6 paylaşım her ziyarette otomatik gelir.
 - **SEO ve yerel görünürlük:** Meta etiketleri, JSON-LD, site haritası, Google Search Console ve Google İşletme Profili kurulumu.
 - **Kalite kanıtı:** 15 birim testi, ilk sürümle 26 senaryoluk eşdeğerlik testi, 5 ekran genişliğinde yerleşim testi, canlı sitede Lighthouse mobil 4 × 100.
 - **Yayın:** Netlify'da statik site, kendi alan adımızla (`ayvacikcatering.com.tr`).
@@ -205,13 +205,13 @@ Her yayından sonra kısa kontrol listesi:
 
 ## Instagram akışı (son paylaşımlar)
 
-"Mutfağımızdan son paylaşımlar" bölümü Instagram'daki son 9 gönderiyi her ziyarette canlı çeker. Akış bağlı ve çalışıyor.
+"Mutfağımızdan son paylaşımlar" bölümü Instagram'daki son 6 gönderiyi her ziyarette canlı çeker. Akış bağlı ve çalışıyor.
 Kaynak [Behold.so](https://behold.so) (ücretsiz plan): Instagram'ın resmî API'sini kullanır, erişim anahtarını kendisi yeniler, anahtar sitede görünmez.
 
 Akışı değiştirmek veya başka bir hesap bağlamak için:
 
 1. behold.so'da hesap açın, **Instagram hesabını bağlayın**.
-2. **New feed → JSON** seçin, gönderi sayısını 9 yapın.
+2. **New feed → JSON** seçin, gönderi sayısını 6 yapın.
 3. Verilen adresi (`https://feeds.behold.so/...`) `app/data/site.ts` içindeki `INSTAGRAM_FEED_URL` alanına yazın, `npm run build` ile yeniden derleyin.
 
 Adres boşsa veya akış okunamazsa bölüm **hiç gösterilmez**, böylece yarım kalmış boş bir bölüm görünmez.
