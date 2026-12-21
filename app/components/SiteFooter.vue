@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { SITE } from '~/data/site'
-import { GENERAL_GREETING, whatsAppHref } from '~/utils/pricing'
-
-const waHref = whatsAppHref(GENERAL_GREETING)
 const WORD = 'Ayvacık Catering'.split('')
 function toTop() { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }) }
 </script>
@@ -14,7 +11,6 @@ function toTop() { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 
         <p class="ftr-cta-text">Sofranızı birlikte kuralım.</p>
         <div class="ftr-cta-actions">
           <a href="#kendi-menun" class="btn btn-light">Menünü oluştur<AppIcon name="arrow" class="icon-arrow" /></a>
-          <a :href="waHref" target="_blank" rel="noopener noreferrer" class="btn btn-wa"><AppIcon name="wa" :size="18" />WhatsApp'tan yaz</a>
         </div>
       </div>
 
@@ -29,7 +25,7 @@ function toTop() { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 
         <div>
           <h2 class="ftr-h">İletişim</h2>
           <ul class="ftr-links">
-            <li><a :href="waHref" target="_blank" rel="noopener noreferrer" class="link-u"><AppIcon name="wa" :size="16" />WhatsApp Sipariş Hattı · {{ SITE.phoneDisplay }}</a></li>
+            <li><a :href="`tel:${SITE.phoneE164}`" class="link-u"><AppIcon name="phone" :size="16" />Sipariş hattı · {{ SITE.phoneDisplay }}</a></li>
             <li><a :href="SITE.instagramUrl" target="_blank" rel="noopener noreferrer" class="link-u"><AppIcon name="instagram" :size="16" />@{{ SITE.instagram }}</a></li>
             <li><a :href="`mailto:${SITE.email}`" class="link-u"><AppIcon name="mail" :size="16" />{{ SITE.email }}</a></li>
             <li><span><AppIcon name="pin" :size="16" />Ayvacık Merkez, Çanakkale</span></li>
@@ -71,9 +67,6 @@ function toTop() { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 
 .ftr-cta-text { font: italic 500 40px/44px var(--font-display); letter-spacing: -.02em; color: #fff; }
 @media (min-width: 768px) { .ftr-cta-text { font-size: 56px; line-height: 60px; } }
 .ftr-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn-wa { background: transparent; color: #fff; border-color: rgb(233 227 214 / .35); }
-.btn-wa::before { background: var(--color-wa); }
-.btn-wa:hover { border-color: var(--color-wa); }
 .ftr-grid { display: grid; gap: 40px; padding-top: 56px; }
 @media (min-width: 900px) { .ftr-grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; } }
 .ftr-brand { display: flex; align-items: center; gap: 12px; font: 500 28px/32px var(--font-display); color: #fff; }

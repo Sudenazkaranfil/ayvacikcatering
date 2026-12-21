@@ -16,10 +16,14 @@ export const SITE = {
   priceValidUntil: "31 Ocak 2027",
 }
 
-export interface GalleryPhoto { src: string, alt: string, title: string, caption: string }
-
-/** Örn: { src: '/img/galeri/gun-tabagi.webp', alt: '...', title: 'Bugünün kutulu gün tabağı', caption: 'Sarma, ıspanaklı gül böreği, kısır ve kurabiye' } */
-export const GALLERY: GalleryPhoto[] = []
+/**
+ * Instagram'dan son paylaşımlar (canlı akış).
+ * Behold.so ücretsiz planı: Instagram hesabını bağlayın → "JSON feed" oluşturun → verilen adresi buraya yazın.
+ * Örn: 'https://feeds.behold.so/AbCdEf123456'
+ * Boş bırakılırsa veya akış okunamazsa Instagram bölümü hiç gösterilmez (yarım bölüm görünmez).
+ */
+export const INSTAGRAM_FEED_URL = ''
+export const INSTAGRAM_POST_COUNT = 9
 
 /** Örn: { src: '/img/hikaye.webp', alt: 'Anne ve kızlarının Ayvacık mutfağından fotoğrafı' } */
 export const STORY_PHOTO: { src: string, alt: string } | null = null

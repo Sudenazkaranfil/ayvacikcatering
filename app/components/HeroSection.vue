@@ -140,14 +140,13 @@ onMounted(() => {
 /* Görsel taraf */
 .hero-visual { position: relative; --px: 0; --py: 0; }
 .hero-branch { position: absolute; z-index: 0; top: -24px; right: 46%; width: 300px; color: var(--color-zeytin-600); opacity: .55; transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px)) rotate(-8deg); pointer-events: none; }
-@media (max-width: 1023px) { .hero-branch { right: auto; left: -40px; top: -40px; width: 240px; } }
 .arch-wrap { position: relative; z-index: 1; max-width: 420px; margin-left: auto; transform: translate(calc(var(--px) * 12px), calc(var(--py) * 10px)); transition: transform .6s var(--ease-out); }
-@media (max-width: 1023px) { .arch-wrap { max-width: 360px; margin-right: 0; } }
+/* Mobil/tablet: üst üste binen kemer yerine yalnızca canlı fiş (logo zaten üst menüde) */
+@media (max-width: 1023px) { .arch-wrap, .hero-branch { display: none; } .receipt { margin: 0 auto; width: min(100%, 440px); } }
 .arch { position: relative; aspect-ratio: 1 / 1.1; border-radius: 999px 999px 24px 24px; overflow: hidden; background: var(--color-zeytin-700); box-shadow: var(--shadow-3); }
 .arch img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
 .arch::after { content: ""; position: absolute; inset: 10px; border-radius: 999px 999px 16px 16px; border: 1px solid rgb(239 227 207 / .28); pointer-events: none; }
 .arch-chip { position: absolute; right: -8px; top: 22%; display: inline-flex; align-items: center; gap: 8px; max-width: 220px; padding: 10px 16px; border-radius: 999px; background: var(--color-kaymak); box-shadow: var(--shadow-2); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--color-zeytin-900); }
-@media (max-width: 559px) { .arch-chip { right: 8px; top: auto; bottom: 40%; font-size: 12px; max-width: 190px; } }
 .arch-chip .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--color-kiremit-600); box-shadow: 0 0 0 4px var(--color-kiremit-100); }
 
 .receipt { position: relative; z-index: 2; margin: -112px auto 0 0; width: min(100%, 360px); background: var(--color-kaymak); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-3); border: 1px solid var(--color-line); transform: translate(calc(var(--px) * -18px), calc(var(--py) * -14px)); transition: transform .6s var(--ease-out); }

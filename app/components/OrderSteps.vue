@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { availabilityHref } = useBuilder()
-
 const STEPS = [
   { icon: 'list', title: 'Menünü oluştur ya da örnek menüyü düzenle', text: 'En az 10 kişilik davetler için yemeklerini seç, kişi sayını ve teslim şeklini belirle.' },
   { icon: 'wa', title: "WhatsApp'tan gönder", text: 'Oluşan özet mesajını tek dokunuşla gönder veya kopyalayıp bize yaz.' },
@@ -54,52 +52,6 @@ onMounted(() => {
         </ol>
       </div>
 
-      <div v-reveal class="notice reveal">
-        <div class="notice-icon" aria-hidden="true"><AppIcon name="clock" :size="28" /></div>
-        <div class="notice-body">
-          <h3 class="notice-title">En az kaç gün önceden haber vermelisiniz?</h3>
-          <p>
-            Günde yalnızca bir davete hazırlanıyor, her şeyi davetinize özel ve taze hazırlıyoruz. Bu yüzden takvimimiz
-            çabuk doluyor, ne kadar erken yazarsanız yer bulma şansınız o kadar artar.
-          </p>
-          <p class="notice-strong">Davetiniz yakın mı? Yine de yazın, müsait bir günümüz varsa memnuniyetle hazırlarız.</p>
-        </div>
-        <a id="availability-wa-btn" :href="availabilityHref" target="_blank" rel="noopener noreferrer" class="btn btn-accent notice-btn">
-          Müsaitlik sor<AppIcon name="arrow" class="icon-arrow" />
-        </a>
-      </div>
-
-      <div class="info">
-        <article id="kapora" v-reveal class="info-card reveal">
-          <span class="info-icon"><AppIcon name="shield" :size="22" /></span>
-          <h3 class="info-title">Kapora ve iptal</h3>
-          <p>
-            Günde yalnızca bir davet aldığımız için tarihiniz, kesin tutarın %30'u kapora olarak ödendiğinde size ayrılır.
-            Kalan tutar teslimde ödenir. Ödemeyi Ayvacık'ta elden ya da havale ile yapabilirsiniz; kapora alındığında menü,
-            tarih, tutar ve kalan ödemeyi içeren yazılı sipariş onayınızı WhatsApp'tan iletiriz. Yeni kurulmuş bir ev mutfağı
-            girişimi olduğumuz için faturalandırma sürecimiz henüz başlamamıştır.
-          </p>
-          <ul class="info-list">
-            <li>Davetinize 2 günden fazla varken yapılan iptallerde kaporanın tamamı iade edilir.</li>
-            <li>Son 2 gün içindeki iptallerde, o gün yalnızca size ayrılmış olduğundan kapora iade edilmez.</li>
-            <li>Tarih değişikliğinde, yeni tarihte müsaitliğimiz varsa kaporanız aynen geçerlidir.</li>
-          </ul>
-        </article>
-        <article id="alerjen" v-reveal="120" class="info-card reveal">
-          <span class="info-icon"><AppIcon name="info" :size="22" /></span>
-          <h3 class="info-title">Alerjen bilgisi</h3>
-          <p>
-            Her yemeğin altında içerdiği alerjenleri (gluten, süt, yumurta, kuruyemiş ve yer fıstığı, susam, soya, hardal,
-            kereviz, sülfit) yazdık. Sipariş vermeden önce lütfen bunları okuyun ve misafirlerinizde gıda alerjisi olup
-            olmadığını kontrol edin.
-          </p>
-          <p>
-            Ev mutfağımızda bu malzemelerin hepsi kullanıldığı için eser miktarda bulaşma olabilir; tarifler mevsime göre
-            küçük farklılıklar gösterebilir. Alerjisi olan bir misafiriniz varsa sipariş vermeden önce WhatsApp'tan bize yazın,
-            siparişinizi birlikte değerlendirelim.
-          </p>
-        </article>
-      </div>
     </div>
   </section>
 </template>
@@ -124,21 +76,4 @@ onMounted(() => {
 @media (min-width: 900px) { .step-title { margin-top: 24px; } }
 .step-text { margin-top: 8px; font-size: 15px; line-height: 24px; color: var(--color-ink-muted); }
 
-.notice { margin-top: 72px; display: grid; gap: 24px; padding: 32px; border-radius: var(--radius-lg); background: var(--color-kaymak); border: 1px solid var(--color-line); box-shadow: var(--shadow-1); }
-@media (min-width: 900px) { .notice { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 40px; } }
-.notice-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--color-kiremit-100); color: var(--color-kiremit-700); }
-.notice-title { font: 500 26px/32px var(--font-display); letter-spacing: -.01em; }
-.notice-body p { margin-top: 8px; font-size: 15px; line-height: 24px; color: var(--color-ink-muted); }
-.notice-body .notice-strong { color: var(--color-ink); font-weight: 500; }
-.notice-btn { justify-self: start; }
-
-.info { margin-top: 24px; display: grid; gap: 24px; }
-@media (min-width: 900px) { .info { grid-template-columns: 1fr 1fr; } }
-.info-card { padding: 32px; border-radius: var(--radius-lg); background: var(--color-kaymak); border: 1px solid var(--color-line); font-size: 15px; line-height: 24px; color: var(--color-ink-muted); }
-.info-card p + p { margin-top: 12px; }
-.info-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--color-zeytin-100); color: var(--color-zeytin-700); }
-.info-title { margin: 16px 0 8px; font: 500 26px/32px var(--font-display); letter-spacing: -.01em; color: var(--color-ink); }
-.info-list { margin-top: 16px; display: grid; gap: 12px; }
-.info-list li { position: relative; padding-left: 28px; color: var(--color-ink); }
-.info-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-zeytin-600) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat; }
 </style>

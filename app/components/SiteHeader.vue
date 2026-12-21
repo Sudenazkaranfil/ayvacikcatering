@@ -106,9 +106,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </a>
       </nav>
       <div class="drawer-foot" style="--i:6">
-        <a :href="waHref" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-          <AppIcon name="wa" :size="18" />WhatsApp'tan yaz
-        </a>
         <p class="drawer-meta">Ayvacık Merkez, Çanakkale · 0541 960 58 28</p>
       </div>
       <OliveBranch variant="long" class="drawer-branch" />

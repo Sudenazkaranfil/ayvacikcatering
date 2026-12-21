@@ -164,8 +164,20 @@ Yayından sonra şunları kontrol edin:
 - Paylaşım önizlemesi `paylasim.jpg` görselini gösteriyor mu?
 - WhatsApp bağlantıları 0541 960 58 28 numarasına gidiyor mu?
 
+## Instagram akışı (son paylaşımlar)
+
+"Mutfağımızdan son paylaşımlar" bölümü Instagram'daki son 9 gönderiyi her ziyarette canlı çeker.
+Kaynak [Behold.so](https://behold.so) (ücretsiz plan): Instagram'ın resmî API'sini kullanır, erişim anahtarını kendisi yeniler, anahtar sitede görünmez.
+
+1. behold.so'da hesap açın, **Instagram hesabını bağlayın**.
+2. **New feed → JSON** seçin, gönderi sayısını 9 yapın.
+3. Verilen adresi (`https://feeds.behold.so/...`) `app/data/site.ts` içindeki `INSTAGRAM_FEED_URL` alanına yazın, `npm run build` ile yeniden derleyin.
+
+Adres boşsa veya akış okunamazsa bölüm **hiç gösterilmez**, böylece yarım kalmış boş bir bölüm görünmez.
+
 ## Bekleyen içerik
 
+- **Instagram akışı adresi:** yukarıdaki 3 adım.
 - **Ürün fotoğrafları:** yerleri ve ekleme adımları `docs/fotograf-yerleri.md` içinde. Stok fotoğraf kullanılmadı.
 
 ---

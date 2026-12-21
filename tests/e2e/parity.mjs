@@ -97,7 +97,6 @@ const legacy = {
       warning: warn.style.display === 'none' ? '' : warn.textContent.trim(),
       message: href.startsWith('https://wa.me/') ? decodeURIComponent(href.split('?text=')[1]) : null,
       href: href.startsWith('https://wa.me/') ? href : null,
-      avail: document.getElementById('availability-wa-btn').getAttribute('href'),
     }
   }),
 }
@@ -132,7 +131,6 @@ const modern = {
       warning: document.getElementById('gonder-uyari').textContent.trim(),
       message: href.startsWith('https://wa.me/') ? decodeURIComponent(href.split('?text=')[1]) : null,
       href: href.startsWith('https://wa.me/') ? href : null,
-      avail: document.getElementById('availability-wa-btn').getAttribute('href'),
     }
   }),
 }
@@ -162,7 +160,7 @@ let pass = 0
 const fails = []
 for (const sc of S) {
   const [a, b] = await Promise.all([play(A.url, legacy, sc), play(B.url, modern, sc)])
-  const keys = ['total', 'deposit', 'food', 'warning', 'href', 'avail']
+  const keys = ['total', 'deposit', 'food', 'warning', 'href']
   const diff = keys.filter(k => a[k] !== b[k])
   if (a.errors.length || b.errors.length) diff.push('errors')
   if (!diff.length) {

@@ -13,7 +13,6 @@ export function useBuilder() {
 
   const summary = computed(() => P.computeSummary(state.value))
   const sendHref = computed(() => summary.value.canSend ? P.whatsAppHref(summary.value.message) : '#kendi-menun')
-  const availabilityHref = computed(() => P.whatsAppHref(P.availabilityText(state.value.eventDate)))
 
   function scrollToBuilder() {
     if (import.meta.server) return
@@ -35,5 +34,5 @@ export function useBuilder() {
     if (adding) pulse.value++
   }
 
-  return { state, summary, activeCategory, pulse, sendHref, availabilityHref, editSample, toggle, scrollToBuilder, P }
+  return { state, summary, activeCategory, pulse, sendHref, editSample, toggle, scrollToBuilder, P }
 }

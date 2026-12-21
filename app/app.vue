@@ -59,6 +59,7 @@ useHead({
       <InstagramBand />
       <StorySection />
       <OrderSteps />
+      <FaqSection />
     </main>
     <SiteFooter />
     <MobileCta />
