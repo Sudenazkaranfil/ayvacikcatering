@@ -42,7 +42,9 @@ for (const w of WIDTHS) {
   console.log(`${ok ? '✓' : '✗'} ${w}px  scrollWidth=${over.sw}/${over.W}${over.bad.length ? '  taşan: ' + over.bad.join(', ') : ''}${errors.length ? '  hatalar: ' + errors.join(' | ') : ''}`)
   const name = w < 768 ? `mobil-${w}` : w < 1024 ? `tablet-${w}` : `masaustu-${w}`
   await page.screenshot({ path: path.join(out, `${name}-ilk-ekran.png`) })
-  await page.screenshot({ path: path.join(out, `${name}-tam.jpg`), fullPage: true, type: 'jpeg', quality: 80 })
+  // Chromium 16384 pikselden uzun görüntülerin altını boş çizer; o yüzden tam sayfa yalnızca sığarsa alınır.
+  const fullH = await page.evaluate(() => document.documentElement.scrollHeight) * Number(process.env.DPR || 1)
+  if (fullH <= 16000) await page.screenshot({ path: path.join(out, `${name}-tam.jpg`), fullPage: true, type: 'jpeg', quality: 80 })
   await page.close()
 }
 await browser.close()

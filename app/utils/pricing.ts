@@ -104,10 +104,6 @@ export function whatsAppHref(text: string): string {
   return 'https://wa.me/' + target + '?text=' + encodeURIComponent(text)
 }
 
-export function availabilityText(date: string): string {
-  return 'Merhaba, ' + (date ? date : '[tarih]') + ' için müsaitliğiniz var mı?'
-}
-
 export function allergenText(id: string): string {
   return (ALLERGENS[id] || []).map(k => ALLERGEN_LABELS[k]).join(', ')
 }

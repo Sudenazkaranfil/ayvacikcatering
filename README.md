@@ -38,7 +38,7 @@ Bölüm bölüm masaüstü (1440 px) ve mobil (390 px) görünüm.
   </tr>
 </table>
 
-Tam sayfa ve diğer genişliklerdeki (360 · 768 · 1280 px) görüntüler: `docs/after/`.
+Diğer genişliklerdeki (360 · 768 · 1280 px) ilk ekran görüntüleri: `docs/after/`.
 
 ## Neler yaptık
 
