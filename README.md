@@ -80,6 +80,7 @@ Hareket abartısız ve her zaman bir anlam taşıyor:
 - Yemek eklenince küçük bir **zeytin tanesi sepete uçar**. 6 çeşitte hediye çubuğu dolar ve küçük bir kutlama patlar.
 - Toplamlar sayarak değişir; sipariş adımlarını bağlayan çizgi sayfa kaydıkça dolar.
 - Alt bilgideki büyük yazı harf harf yükselir.
+- Kutular bölümü masaüstünde ekrana sabitlenir; sayfa kaydıkça cookie'nin üstüne çikolata dökülür. 72 karelik WebP dizisi (~1,4 MB) yalnızca bölüme yaklaşınca yüklenir ve tuvale çizilir; mobilde sabitleme yerine kaydırma boyunca oynar. Görsel yapay zekâ ile üretildi, sitede "temsili görseldir" notuyla gösterilir.
 
 Erişilebilirlik ve performans için:
 

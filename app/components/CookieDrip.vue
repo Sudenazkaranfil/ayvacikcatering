@@ -8,8 +8,9 @@ import { dishById } from '~/utils/pricing'
  * Hareketi azalt seçiliyse son kare sabit gösterilir. Görsel yapay zekâ ile üretildi: temsilidir.
  */
 const { activeCategory } = useBuilder()
-const BOXES = ['cookie-kutusu', 'brownie-kutusu', 'karisik-kutu', 'kahvalti-kutusu', 'sandvic-kutusu'].map(id => dishById[id]!)
-const SAUCE = BOXES[0]!.variants?.find(v => v.add)?.add ?? 0
+// Menüde olmayan kutu atlanır; hiç kutu yoksa bölüm çizilmez (ilk sürümün menüsüyle yapılan eşdeğerlik derlemesi gibi)
+const BOXES = ['cookie-kutusu', 'brownie-kutusu', 'karisik-kutu', 'kahvalti-kutusu', 'sandvic-kutusu'].map(id => dishById[id]).filter(d => !!d)
+const SAUCE = BOXES[0]?.variants?.find(v => v.add)?.add ?? 0
 
 const N = 72
 const W = 720
@@ -66,6 +67,7 @@ function load(onlyLast = false) {
 }
 
 onMounted(() => {
+  if (!root.value) return
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const wide = window.matchMedia('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)')
   pinned.value = wide.matches
@@ -86,7 +88,7 @@ function showBoxes() {
 </script>
 
 <template>
-  <section id="kutular" ref="root" class="drip-band" aria-labelledby="drip-title">
+  <section v-if="BOXES.length" id="kutular" ref="root" class="drip-band" aria-labelledby="drip-title">
     <div class="drip-pin">
     <div class="container-x drip-grid">
       <div class="drip-copy">
@@ -98,7 +100,7 @@ function showBoxes() {
         </p>
         <ul v-reveal="220" class="drip-prices reveal">
           <li v-for="b in BOXES" :key="b.id"><span>{{ b.name }}</span><strong class="num">{{ b.price }} TL</strong></li>
-          <li class="sauce"><span>Çikolata sosu</span><strong class="num">+{{ SAUCE }} TL</strong></li>
+          <li v-if="SAUCE" class="sauce"><span>Çikolata sosu</span><strong class="num">+{{ SAUCE }} TL</strong></li>
         </ul>
         <button v-reveal="280" type="button" class="btn btn-accent reveal" @click="showBoxes">Kutulara göz at</button>
         <p class="drip-note">Siparişe özel hazırlanır; lütfen önceden müsaitliğimizi sorun.</p>
