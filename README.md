@@ -45,7 +45,7 @@ Diğer genişliklerdeki (360 · 768 · 1280 px) ilk ekran görüntüleri: `docs/
 Ailemizin catering işi için siteyi baştan sona kurduk: fikirden canlı yayına ve Google'da görünmeye kadar.
 
 - **Marka ve tasarım sistemi:** "Premium ama ulaşılabilir" bir kimlik. Renk, yazı tipi, 8px ızgara, kemer ve fiş metaforu, kendini çizen zeytin dalı.
-- **Menü oluşturucu:** 62 ürün, 11 kategori, 9 hazır örnek menü. Kurabiyelerde boy (Medium/XL), muffinde krema, kutularda sos seçenekleri; 750 cc kutular 10 kişi sınırı olmadan tek başına sipariş edilebilir. Ziyaretçi menüsünü kurar, toplamı ve %30 kaporayı anında görür, siparişini hazır bir mesajla WhatsApp'tan gönderir.
+- **Menü oluşturucu:** 61 ürün, 11 kategori, 9 hazır örnek menü. Kurabiyelerde boy (Medium/XL), muffinde krema, kutularda sos seçenekleri; 750 cc kutular 10 kişi sınırı olmadan tek başına sipariş edilebilir. Ziyaretçi menüsünü kurar, toplamı ve %30 kaporayı anında görür, siparişini hazır bir mesajla WhatsApp'tan gönderir.
 - **Hesap motoru:** Tüm fiyat kuralları (kişi sayısı, servis, çikolata, teslimat, kapora, hediye) test edilen saf fonksiyonlarda.
 - **Hareket tasarımı:** Kaydırınca beliren, anlamı olan animasyonlar. Hareket azaltma tercihine tam uyum.
 - **Erişilebilirlik:** Klavyeyle tam kullanım, etiketli formlar, yeterli kontrast.
@@ -103,7 +103,7 @@ app/
   utils/pricing.ts        ← hesap motoru (saf fonksiyonlar; tüm fiyat kuralları burada)
   composables/useBuilder  ← paylaşılan durum (hero fişi, örnek menüler, oluşturucu, mobil çubuk)
   components/             ← her bölüm ayrı bileşen
-  data/menu.json          ← 62 ürün, 11 kategori, 9 örnek menü, alerjenler (Aralık 2026 fiyatları)
+  data/menu.json          ← 61 ürün, 11 kategori, 9 örnek menü, alerjenler (Aralık 2026 fiyatları)
 tests/fixtures/menu.legacy.json ← ilk sürümün menüsü (eşdeğerlik testleri için sabit kopya)
   data/site.ts            ← iletişim bilgileri, galeri/hikâye fotoğrafları
 legacy/                   ← sitenin ilk sürümü (değiştirilmedi; eşdeğerlik testinin referansı)

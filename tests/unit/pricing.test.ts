@@ -122,7 +122,7 @@ describe('kutular', () => {
     expect(r.message).toContain('  - Kahvaltı kutusu (Kuru meyve, Salça sos + tahin & bal): 1 kutu (1 × 365 TL = 365 TL)')
   })
   it('hediye sayımına girmez', () => {
-    const s = menu(['kisir', 'humus', 'haydari', 'muhammara', 'girit-ezme', 'cookie-kutusu', 'brownie-kutusu'])
+    const s = menu(['kisir', 'humus', 'haydari', 'havuc-tarator', 'girit-ezme', 'cookie-kutusu', 'brownie-kutusu'])
     expect(computeSummary(s).hasGift).toBe(false)
   })
 })

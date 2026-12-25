@@ -140,13 +140,6 @@
       "price": 60
     },
     {
-      "id": "muhammara",
-      "cat": "Salatalar ve mezeler",
-      "name": "Muhammara",
-      "portion": "1 porsiyon",
-      "price": 60
-    },
-    {
       "id": "sarkuteri",
       "cat": "Kahvaltı ve brunch",
       "name": "Şarküteri tabağı",
@@ -736,10 +729,6 @@
     "humus": [
       "Su"
     ],
-    "muhammara": [
-      "G",
-      "K"
-    ],
     "sarkuteri": [
       "G",
       "S",
@@ -1163,7 +1152,6 @@
         "ezine-peynir",
         "girit-ezme",
         "ceri-domates",
-        "muhammara",
         "cig-kofte",
         "sut-helvasi"
       ],
