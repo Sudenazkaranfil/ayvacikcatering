@@ -55,6 +55,7 @@ useHead({
       <ValuesStrip />
       <PackagesSection />
       <SampleMenus />
+      <CookieDrip />
       <MenuBuilder />
       <InstagramBand />
       <StorySection />

@@ -4,6 +4,7 @@ import { GENERAL_GREETING, whatsAppHref } from '~/utils/pricing'
 const NAV = [
   { href: '#paketler', label: 'Paketler' },
   { href: '#menuler', label: 'Örnek menüler' },
+  { href: '#kutular', label: 'Kutular' },
   { href: '#kendi-menun', label: 'Menünü oluştur' },
   { href: '#biz-kimiz', label: 'Hikâyemiz' },
   { href: '#siparis', label: 'Sipariş' },
@@ -126,11 +127,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .brand-mark { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--color-zeytin-700); color: #EFE3CF; transition: transform var(--dur-3) var(--ease-out); }
 .brand:hover .brand-mark { transform: rotate(-14deg) scale(1.05); }
 .brand-mark svg { width: 28px; height: 28px; }
-.brand-name { font: 600 19px/1 var(--font-display); letter-spacing: -.01em; }
+.brand-name { white-space: nowrap; font: 600 19px/1 var(--font-display); letter-spacing: -.01em; }
 .brand-name small { display: block; margin-top: 4px; font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-muted); }
 
 .nav { position: relative; display: none; gap: 4px; padding: 4px; font-size: 15px; font-weight: 500; color: var(--color-ink-muted); }
-.nav a { position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px; transition: color var(--dur-1); }
+.nav a { position: relative; z-index: 1; white-space: nowrap; padding: 8px 14px; border-radius: 999px; transition: color var(--dur-1); }
 .nav a:hover, .nav a[aria-current] { color: var(--color-ink); }
 .nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--color-kiremit-600); }
 .nav-pill { position: absolute; z-index: 0; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 999px; background: var(--color-kaymak); box-shadow: var(--shadow-1); transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out), opacity var(--dur-1); }
@@ -145,7 +146,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .open .burger i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .open .burger i:nth-child(2) { opacity: 0; }
 .open .burger i:nth-child(3) { width: 100%; transform: translateY(-5px) rotate(-45deg); }
-@media (min-width: 1024px) { .nav, .hdr-cta { display: flex; } .menu-btn, .drawer { display: none; } }
+@media (min-width: 1180px) { .nav, .hdr-cta { display: flex; } .menu-btn, .drawer { display: none; } }
 
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--color-zeytin-600), var(--color-kiremit-600)); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity var(--dur-2); }
 .scrolled .progress { opacity: 1; }
