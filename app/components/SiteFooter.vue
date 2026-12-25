@@ -18,8 +18,8 @@ function toTop() { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 
         <div>
           <p class="ftr-brand"><span class="ftr-mark" aria-hidden="true"><OliveBranch /></span>Ayvacık Catering</p>
           <p class="ftr-about">
-            Çanakkale Ayvacık’ta anne ve kızları tarafından kurulan; her siparişi davetinize özel, taze ve özenli bir
-            şekilde hazırlayan ev yapımı catering mutfağı.
+            Çanakkale Ayvacık’ta her siparişi davetinize özel, taze ve özenli bir şekilde hazırlayan
+            ev yapımı catering mutfağı.
           </p>
         </div>
         <div>

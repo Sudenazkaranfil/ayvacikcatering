@@ -104,6 +104,12 @@ const DELIVERY = [
                 <p v-if="g.cat === 'Kahvaltı ve brunch'" class="group-note">
                   Fiyatlar kişi başıdır. Kahvaltılıklar masaya paylaşımlı büyük tabaklarda ve kâselerde sunulur.
                 </p>
+                <p v-else-if="g.cat === 'Kurabiyeler'" class="group-note">
+                  Fiyatlar kişi başıdır. Medium ve XL boyların örneklerini Instagram hesabımızda görebilirsiniz.
+                </p>
+                <p v-else-if="g.cat === 'Kutular'" class="group-note">
+                  550 cc kutular adetle satılır; 10 kişi ve 3 çeşit sınırı yoktur, tek başına da sipariş edebilirsiniz.
+                </p>
                 <div class="dishes">
                   <DishCard v-for="d in g.dishes" :key="d.id" :dish="d" />
                 </div>

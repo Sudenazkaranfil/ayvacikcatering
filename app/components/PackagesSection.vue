@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { SITE } from '~/data/site'
 
-/* Paket içerikleri ve fiyatlar eski siteden birebir alınmıştır */
+/* Paket içerikleri ve başlangıç fiyatları (kişi başı) */
 const PACKAGES = [
   {
     icon: 'package', for: 'Ev toplantıları · Gün buluşmaları', title: 'Gün tabağı', price: 300,
     desc: 'Her misafir için özenle kutulanmış, servis kolaylığı sağlayan porsiyonluk ev yapımı tabak.',
-    items: ['Zeytinyağlı yaprak sarma', 'Gül böreği ya da rulo börek', 'Günün zeytinyağlısı veya mezesi', 'Kurabiye çeşitleri veya gün tatlısı'],
+    items: ['Zeytinyağlı yaprak sarma', 'El yapımı rulo börek', 'Günün zeytinyağlısı veya mezesi', 'Ev yapımı kurabiye veya gün tatlısı'],
     meta: 'En az 10 kişi · Kutulu sunum',
   },
   {

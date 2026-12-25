@@ -1,6 +1,6 @@
 # Ayvacık Catering
 
-Çanakkale Ayvacık'ta bir anne ve kızlarının kurduğu ev yapımı catering mutfağının web sitesi.
+Çanakkale Ayvacık'taki ev yapımı catering mutfağımızın web sitesi.
 Ziyaretçi menüsünü kendisi oluşturur, fiyatı anında görür ve siparişini hazır bir mesajla WhatsApp'tan gönderir.
 
 **Canlı:** https://ayvacikcatering.com.tr
@@ -45,13 +45,13 @@ Diğer genişliklerdeki (360 · 768 · 1280 px) ilk ekran görüntüleri: `docs/
 Ailemizin catering işi için siteyi baştan sona kurduk: fikirden canlı yayına ve Google'da görünmeye kadar.
 
 - **Marka ve tasarım sistemi:** "Premium ama ulaşılabilir" bir kimlik. Renk, yazı tipi, 8px ızgara, kemer ve fiş metaforu, kendini çizen zeytin dalı.
-- **Menü oluşturucu:** 50 yemek, 11 kategori, 9 hazır örnek menü. Ziyaretçi menüsünü kurar, toplamı ve %30 kaporayı anında görür, siparişini hazır bir mesajla WhatsApp'tan gönderir.
+- **Menü oluşturucu:** 60 ürün, 11 kategori, 9 hazır örnek menü. Kurabiyelerde boy (Medium/XL), muffinde krema, kutularda çikolata sosu seçeneği; 550 cc kutular 10 kişi sınırı olmadan tek başına sipariş edilebilir. Ziyaretçi menüsünü kurar, toplamı ve %30 kaporayı anında görür, siparişini hazır bir mesajla WhatsApp'tan gönderir.
 - **Hesap motoru:** Tüm fiyat kuralları (kişi sayısı, servis, çikolata, teslimat, kapora, hediye) test edilen saf fonksiyonlarda.
 - **Hareket tasarımı:** Kaydırınca beliren, anlamı olan animasyonlar. Hareket azaltma tercihine tam uyum.
 - **Erişilebilirlik:** Klavyeyle tam kullanım, etiketli formlar, yeterli kontrast.
 - **Canlı Instagram akışı:** Son 6 paylaşım her ziyarette otomatik gelir.
 - **SEO ve yerel görünürlük:** Meta etiketleri, JSON-LD, site haritası, Google Search Console ve Google İşletme Profili kurulumu.
-- **Kalite kanıtı:** 15 birim testi, ilk sürümle 26 senaryoluk eşdeğerlik testi, 5 ekran genişliğinde yerleşim testi, canlı sitede Lighthouse mobil 4 × 100.
+- **Kalite kanıtı:** 26 birim testi, ilk sürümle 26 senaryoluk eşdeğerlik testi, 5 ekran genişliğinde yerleşim testi, canlı sitede Lighthouse mobil 4 × 100.
 - **Yayın:** Netlify'da statik site, kendi alan adımızla (`ayvacikcatering.com.tr`).
 
 ### Nasıl yapıldı
@@ -103,20 +103,22 @@ app/
   utils/pricing.ts        ← hesap motoru (saf fonksiyonlar; tüm fiyat kuralları burada)
   composables/useBuilder  ← paylaşılan durum (hero fişi, örnek menüler, oluşturucu, mobil çubuk)
   components/             ← her bölüm ayrı bileşen
-  data/menu.json          ← 50 yemek, 11 kategori, 9 örnek menü, alerjenler (ilk sürümden betikle çıkarıldı)
+  data/menu.json          ← 60 ürün, 11 kategori, 9 örnek menü, alerjenler (Aralık 2026 fiyatları)
+tests/fixtures/menu.legacy.json ← ilk sürümün menüsü (eşdeğerlik testleri için sabit kopya)
   data/site.ts            ← iletişim bilgileri, galeri/hikâye fotoğrafları
 legacy/                   ← sitenin ilk sürümü (değiştirilmedi; eşdeğerlik testinin referansı)
 tests/unit                ← vitest
 tests/e2e                 ← Playwright: eşdeğerlik + yerleşim
 ```
 
-## Menü oluşturucu: sonuçlar eskisiyle birebir aynı
+## Menü oluşturucu: hesap kuralları ilk sürümle birebir aynı
 
-`npm run test:parity` aynı kullanıcı adımlarını gerçek tarayıcıda **ilk sürümde ve yeni sürümde** uygular. Sonra şunları karakter karakter karşılaştırır:
+Site yeniden kurulurken hesap kuralları ilk sürümden birebir taşındı. Aralık 2026'da fiyatlar ve menü güncellendi (yeni ürünler, kurabiye boyları, kutular). Kuralların yine de değişmediğini kanıtlamak için eşdeğerlik testi yeni siteyi **ilk sürümün menü verisiyle** (`tests/fixtures/menu.legacy.json`) ayrı bir klasöre derler.
+
+`npm run test:parity` bu derlemeyle aynı kullanıcı adımlarını gerçek tarayıcıda **ilk sürümde ve yeni sürümde** uygular. Sonra şunları karakter karakter karşılaştırır:
 
 - tahmini toplam, kapora ve yemekler toplamı;
 - uyarı metni;
-- müsaitlik bağlantısı;
 - WhatsApp mesajının tamamı.
 
 26 senaryo şunları kapsar:
@@ -133,7 +135,10 @@ tests/e2e                 ← Playwright: eşdeğerlik + yerleşim
 26/26 senaryo birebir aynı.
 ```
 
-Ayrıca hesap motoru için 15 birim testi var (`npm test`).
+Ayrıca hesap motoru için 26 birim testi var (`npm test`):
+
+- 15 test ilk sürümün menüsüyle ölçülen değerleri doğrular (`vitest.legacy.config.ts`);
+- 11 test güncel fiyatları ve sonradan eklenen kuralları doğrular: boy/krema/sos seçenekleri, en fazla 2 çeşit, tek başına kutu siparişi.
 
 ## Kalite
 

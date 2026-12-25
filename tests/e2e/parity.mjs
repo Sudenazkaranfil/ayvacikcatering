@@ -3,12 +3,14 @@
  *
  * Aynı kullanıcı adımlarını iki sitede de gerçek tarayıcıda uygular:
  *   A) legacy/index.html  (orijinal site, hiç değiştirilmedi)
- *   B) .output/public     (yeni Nuxt sitesi)
+ *   B) .output-legacy/public (yeni Nuxt sitesi, ilk sürümün menüsüyle derlenmiş)
  * ve şunları karakteri karakterine karşılaştırır:
  *   tahmini toplam, kapora, yemekler toplamı, uyarı metni ve
  *   WhatsApp bağlantısındaki mesajın tamamı (çözümlenmiş metin).
  *
- * Kullanım: npm run build && npm run test:parity
+ * Fiyatlar Aralık 2026'da güncellendi; bu yüzden yeni site burada ilk sürümün menü verisiyle
+ * (tests/fixtures/menu.legacy.json) derlenir. Böylece test, hesap kurallarının ve mesaj biçiminin
+ * değişmediğini kanıtlar. Kullanım: npm run test:parity
  */
 import path from 'node:path'
 import fs from 'node:fs'
@@ -16,7 +18,7 @@ import { chromium } from 'playwright'
 import { serve } from './serve.mjs'
 
 const root = path.resolve(import.meta.dirname, '../..')
-const menu = JSON.parse(fs.readFileSync(path.join(root, 'app/data/menu.json'), 'utf8'))
+const menu = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/menu.legacy.json'), 'utf8'))
 const nameOf = Object.fromEntries(menu.dishes.map(d => [d.id, d.name]))
 
 /* ---------- Senaryolar: her biri temiz sayfada baştan çalışır ---------- */
@@ -137,7 +139,7 @@ const modern = {
 
 /* ---------- Çalıştır ---------- */
 const A = await serve(path.join(root, 'legacy'))
-const B = await serve(path.join(root, '.output/public'))
+const B = await serve(path.join(root, '.output-legacy/public'))
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
 

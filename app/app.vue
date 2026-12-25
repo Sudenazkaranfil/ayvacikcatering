@@ -2,7 +2,7 @@
 import { SITE } from '~/data/site'
 
 const title = 'Ayvacık Catering · Ev yapımı catering, Ayvacık / Çanakkale'
-const description = 'Ayvacık’ta anne ve kızlarının ev mutfağı: gün, doğum günü, baby shower, kız isteme ve nişan davetlerine taze hazırlanan ikramlar. Menünüzü oluşturun, fiyatı anında görün, WhatsApp’tan gönderin.'
+const description = 'Ayvacık’ta ev yapımı catering: gün, doğum günü, baby shower, kız isteme ve nişan davetlerine taze hazırlanan ikramlar. Menünüzü oluşturun, fiyatı anında görün, WhatsApp’tan gönderin.'
 
 useSeoMeta({
   title,

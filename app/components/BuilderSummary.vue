@@ -54,14 +54,15 @@ async function copy() {
 
       <p v-if="!summary.count" class="p-empty">
         <AppIcon name="utensils" :size="20" />
-        Henüz yemek seçmediniz. Listeden en az 3 çeşit seçin veya örnek menülerden birini düzenleyin.
+        Henüz yemek seçmediniz. Listeden en az 3 çeşit seçin, örnek menülerden birini düzenleyin ya da tek başına bir kutu ekleyin.
       </p>
       <TransitionGroup v-else tag="ul" name="item" class="p-items" aria-label="Seçilen yemekler">
         <li v-for="it in summary.items" :key="it.id" class="p-item">
           <span class="p-item-name">
             <template v-if="it.perPiece">{{ it.name }}: {{ it.qty }} adet</template>
+            <template v-else-if="it.box">{{ it.name }}<template v-if="it.variantText"> ({{ it.variantText }})</template>: {{ it.qty }} kutu</template>
             <template v-else>
-              {{ it.name }}<template v-if="it.flavorText"> ({{ it.flavorText }})</template>
+              {{ it.name }}<template v-if="it.flavorText || it.variantText"> ({{ [it.flavorText, it.variantText].filter(Boolean).join(', ') }})</template>
               <span v-if="it.missingFlavor" class="p-missing">(Çeşit seçilmedi)</span>
               <template v-if="it.custom"> ({{ it.guests }} kişilik)</template>
             </template>
@@ -121,8 +122,9 @@ async function copy() {
 
       <!-- Hesap dökümü -->
       <div class="calc num" aria-live="polite" aria-atomic="false">
-        <div class="row"><span>Yemekler toplamı ({{ summary.count }} çeşit)</span><span>{{ formatTL(food) }}</span></div>
-        <div class="row"><span>Sunum ve servis ({{ state.guests }} kişi × 45 TL)</span><span>{{ formatTL(summary.serviceTotal) }}</span></div>
+        <div v-if="summary.menuCount || !summary.boxCount" class="row"><span>Yemekler toplamı ({{ summary.menuCount }} çeşit)</span><span>{{ formatTL(food) }}</span></div>
+        <div v-if="summary.menuCount || !summary.boxCount" class="row"><span>{{ P.SERVICE_LABEL }} ({{ state.guests }} kişi × 45 TL)</span><span>{{ formatTL(summary.serviceTotal) }}</span></div>
+        <div v-if="summary.boxCount" class="row"><span>Kutular ({{ summary.boxCount }} çeşit)</span><span>{{ formatTL(summary.boxTotal) }}</span></div>
         <div v-if="summary.hasChoc" class="row"><span>Söz çikolatası ({{ state.chocQty }} adet)</span><span>{{ formatTL(summary.chocTotal) }}</span></div>
         <div class="row"><span>Teslim şekli</span><span>{{ summary.deliveryFeeText }}</span></div>
         <div class="total"><span>Tahmini toplam</span><strong data-total>{{ formatTL(grand) }}</strong></div>

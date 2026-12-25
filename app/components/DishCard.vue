@@ -6,10 +6,12 @@ const { state, toggle, P } = useBuilder()
 
 const selected = computed(() => state.value.selectedIds.includes(props.dish.id))
 const flavors = computed(() => state.value.dishFlavors[props.dish.id] || [])
-const maxF = computed(() => props.dish.maxFlavors || 3)
+const maxF = computed(() => props.dish.maxFlavors || P.DEFAULT_MAX_FLAVORS)
+const variantIdx = computed(() => state.value.dishVariant[props.dish.id] ?? 0)
+const boxQty = computed(() => P.getBoxQty(state.value, props.dish.id))
 const allergens = computed(() => P.allergenText(props.dish.id))
 const dishGuests = computed(() => P.getDishGuests(state.value, props.dish.id))
-const priceText = computed(() => props.dish.perPiece ? "Adeti 30 TL'den" : props.dish.price + ' TL')
+const priceText = computed(() => props.dish.perPiece ? "Adeti 30 TL'den" : props.dish.box ? props.dish.price + ' TL / kutu' : props.dish.price + ' TL')
 
 function onToggle(e: MouseEvent) {
   const adding = !selected.value
@@ -58,7 +60,26 @@ function onToggle(e: MouseEvent) {
           <p v-if="!flavors.length" class="flavor-warn">Lütfen en az bir çeşit seçin</p>
         </div>
 
-        <div v-if="selected && dish.perPiece" class="qty">
+        <div v-if="dish.variants && selected" class="flavors" role="radiogroup" :aria-label="`${dish.name} seçeneği`">
+          <p class="flavors-head"><span>{{ dish.box ? 'Sos' : 'Seçenek' }}</span></p>
+          <div class="chips">
+            <button
+              v-for="(v, i) in dish.variants" :key="v.label" type="button" class="chip" role="radio"
+              :aria-checked="variantIdx === i" :aria-pressed="variantIdx === i"
+              @click="P.setVariant(state, dish.id, i)"
+            >{{ v.label }}<template v-if="v.add"> +{{ v.add }} TL</template></button>
+          </div>
+        </div>
+
+        <div v-if="selected && dish.box" class="qty">
+          <label :for="`qty-${dish.id}`">Kaç kutu?</label>
+          <NumberStepper
+            :input-id="`qty-${dish.id}`" :label="`${dish.name} adedi`" size="sm" :value="boxQty" :min="1" :step="1"
+            @type="P.typeBoxQty(state, dish.id, $event)" @commit="P.setBoxQty(state, dish.id, $event)"
+            @step="P.setBoxQty(state, dish.id, boxQty + $event)"
+          />
+        </div>
+        <div v-else-if="selected && dish.perPiece" class="qty">
           <label :for="`qty-${dish.id}`">Adet:</label>
           <NumberStepper
             :input-id="`qty-${dish.id}`" label="Adet" size="sm" :value="state.chocQty" :min="50" :step="10"

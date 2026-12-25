@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GENERAL_GREETING, dishById, formatTL, sampleMenuEstimate, SAMPLE_MENUS, whatsAppHref } from '~/utils/pricing'
+import { GENERAL_GREETING, SERVICE_LABEL, dishById, formatTL, sampleMenuEstimate, SAMPLE_MENUS, whatsAppHref } from '~/utils/pricing'
 
 const { editSample } = useBuilder()
 const waHref = whatsAppHref(GENERAL_GREETING)
@@ -46,7 +46,7 @@ onMounted(() => {
     <div class="sun" aria-hidden="true" />
     <div class="container-x hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow h-fade" style="--d:80ms">Çanakkale Ayvacık · Anne ve kızlarının mutfağı</p>
+        <p class="eyebrow h-fade" style="--d:80ms">Çanakkale Ayvacık · Mutfağımızdan</p>
         <h1 id="hero-title" class="display-xl hero-title">
           <span class="line"><span style="--i:0">Günleriniz ve</span></span>
           <span class="line"><span style="--i:1"><em class="scribble">kutlamalarınız<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 2, 90 2, 120 6 S 180 11, 198 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg></em></span></span>
@@ -97,7 +97,7 @@ onMounted(() => {
           </ul>
           <div class="receipt-rows num">
             <div><span>Yemekler · {{ guests }} kişi</span><span>{{ formatTL(est.foodTotal) }}</span></div>
-            <div><span>Sunum ve servis · {{ guests }} × 45 TL</span><span>{{ formatTL(est.serviceTotal) }}</span></div>
+            <div><span>{{ SERVICE_LABEL }} · {{ guests }} × 45 TL</span><span>{{ formatTL(est.serviceTotal) }}</span></div>
             <div><span>Kutulu teslim · Ayvacık merkez</span><span>0 TL</span></div>
           </div>
           <div class="receipt-total num">

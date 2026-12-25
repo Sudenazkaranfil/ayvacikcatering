@@ -25,5 +25,5 @@ export const SITE = {
 export const INSTAGRAM_FEED_URL = 'https://feeds.behold.so/ltDuUHFsyytagV7kIItq'
 export const INSTAGRAM_POST_COUNT = 6
 
-/** Örn: { src: '/img/hikaye.webp', alt: 'Anne ve kızlarının Ayvacık mutfağından fotoğrafı' } */
+/** Örn: { src: '/img/hikaye.webp', alt: 'Ayvacık mutfağımızdan bir fotoğraf' } */
 export const STORY_PHOTO: { src: string, alt: string } | null = null

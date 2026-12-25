@@ -1,0 +1,903 @@
+{
+  "whatsappNumber": "905419605828",
+  "dishes": [
+    {
+      "id": "sarkuteri",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Şarküteri tabağı",
+      "portion": "Füme etler, salamlar, peynir çeşitleri, kraker, kuruyemiş veya kuru meyveler · kişi başı",
+      "price": 200
+    },
+    {
+      "id": "ezine-peynir",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Peynir tabağı",
+      "portion": "Ezine peyniri başta olmak üzere yöresel peynir çeşitleri, mevsim yeşillikleriyle · kişi başı",
+      "price": 99
+    },
+    {
+      "id": "yoresel-zeytin",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Yöresel zeytin tabağı",
+      "portion": "kırma yeşil ve siyah zeytin · kişi başı",
+      "price": 30
+    },
+    {
+      "id": "suzme-bal",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Süzme bal",
+      "portion": "kişi başı",
+      "price": 40
+    },
+    {
+      "id": "ev-receli",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Ev reçeli",
+      "portion": "Mevsime göre türü değişiklik gösterebilir · kişi başı",
+      "price": 25
+    },
+    {
+      "id": "acuka",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Acuka",
+      "portion": "cevizli, zeytinyağlı biber ezmesi · kişi başı",
+      "price": 45
+    },
+    {
+      "id": "tahin-pekmez",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Tahin-pekmez",
+      "portion": "kişi başı",
+      "price": 35
+    },
+    {
+      "id": "mucver",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Mücver",
+      "portion": "3 adet · Mevsimine göre sebzelerle hazırlanır",
+      "price": 60
+    },
+    {
+      "id": "gozleme",
+      "cat": "Kahvaltı ve brunch",
+      "name": "Gözleme",
+      "portion": "1 dilim · Ilık servis edilir",
+      "price": 70,
+      "flavors": [
+        "Peynirli",
+        "Kaşarlı",
+        "Patatesli"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "mercimek-corbasi",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Mercimek çorbası",
+      "portion": "1 kâse",
+      "price": 45
+    },
+    {
+      "id": "yayla-corbasi",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Yayla çorbası",
+      "portion": "1 kâse",
+      "price": 45
+    },
+    {
+      "id": "mantar-corbasi",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Kremalı mantar çorbası",
+      "portion": "1 kâse",
+      "price": 50
+    },
+    {
+      "id": "domates-corbasi",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Közlenmiş domates çorbası",
+      "portion": "1 kâse",
+      "price": 45
+    },
+    {
+      "id": "tavuklu-pilav",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Tavuklu pilav",
+      "portion": "1 tabak",
+      "price": 90
+    },
+    {
+      "id": "firinda-tavuk",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Fırında tavuk ve patates",
+      "portion": "1 tabak",
+      "price": 140,
+      "flavors": [
+        "Salça soslu",
+        "Sossuz"
+      ],
+      "maxFlavors": 2
+    },
+    {
+      "id": "yogurt-soslu-patates",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Fırında yoğurt soslu patates",
+      "portion": "1 tabak · Üzeri ev yapımı yoğurtlu sosla fırınlanır",
+      "price": 165,
+      "flavors": [
+        "Kıymalı patates",
+        "Patates karnıyarık"
+      ],
+      "maxFlavors": 2
+    },
+    {
+      "id": "pure-kofte",
+      "cat": "Çorbalar ve ana yemekler",
+      "name": "Patates püresi yatağında köfte",
+      "portion": "1 tabak · Tereyağlı ev yapımı püre üzerinde",
+      "price": 175,
+      "flavors": [
+        "Izgara köfte",
+        "İzmir usulü soslu köfte",
+        "Tekirdağ köftesi",
+        "Kadınbudu köfte"
+      ],
+      "maxFlavors": 2
+    },
+    {
+      "id": "yaprak-sarma",
+      "cat": "Zeytinyağlılar ve sarmalar",
+      "name": "Zeytinyağlı yaprak sarma",
+      "portion": "6 adet",
+      "price": 90
+    },
+    {
+      "id": "mevsim-zeytinyaglisi",
+      "cat": "Zeytinyağlılar ve sarmalar",
+      "name": "Mevsim zeytinyağlısı",
+      "portion": "1 kâse · Mevsimine göre pırasa, kereviz, enginar ya da taze fasulye. Hangisi olacağını WhatsApp'tan birlikte seçeriz.",
+      "price": 80
+    },
+    {
+      "id": "girit-ezme",
+      "cat": "Mezeler ve salatalar",
+      "name": "Fesleğenli Girit ezmesi",
+      "portion": "1 porsiyon",
+      "price": 50
+    },
+    {
+      "id": "ceri-domates",
+      "cat": "Mezeler ve salatalar",
+      "name": "Közlenmiş çeri domates mezesi",
+      "portion": "1 porsiyon",
+      "price": 50
+    },
+    {
+      "id": "tavuklu-sehriye",
+      "cat": "Mezeler ve salatalar",
+      "name": "Tavuklu şehriye salatası",
+      "portion": "1 porsiyon",
+      "price": 45
+    },
+    {
+      "id": "makarna-salatasi",
+      "cat": "Mezeler ve salatalar",
+      "name": "Makarna salatası",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "havuc-tarator",
+      "cat": "Mezeler ve salatalar",
+      "name": "Havuç tarator",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "haydari",
+      "cat": "Mezeler ve salatalar",
+      "name": "Haydari",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "humus",
+      "cat": "Mezeler ve salatalar",
+      "name": "Humus",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "muhammara",
+      "cat": "Mezeler ve salatalar",
+      "name": "Muhammara",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "patates-salatasi",
+      "cat": "Mezeler ve salatalar",
+      "name": "Patates salatası",
+      "portion": "1 porsiyon",
+      "price": 40
+    },
+    {
+      "id": "kisir",
+      "cat": "Mezeler ve salatalar",
+      "name": "Kısır",
+      "portion": "1 porsiyon",
+      "price": 35
+    },
+    {
+      "id": "gul-boregi",
+      "cat": "Börekler ve hamur işleri",
+      "name": "Gül böreği",
+      "portion": "2 adet",
+      "price": 80,
+      "flavors": [
+        "Patatesli",
+        "Peynirli",
+        "Ispanaklı"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "rulo-borek",
+      "cat": "Börekler ve hamur işleri",
+      "name": "Rulo börek",
+      "portion": "2 adet",
+      "price": 80,
+      "flavors": [
+        "Patatesli",
+        "Peynirli",
+        "Ispanaklı"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "pogaca",
+      "cat": "Börekler ve hamur işleri",
+      "name": "Poğaça",
+      "portion": "2 adet",
+      "price": 55,
+      "flavors": [
+        "Dereotlu peynirli",
+        "Peynirli",
+        "Patatesli"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "mercimek-koftesi",
+      "cat": "Ara atıştırmalıklar",
+      "name": "Mercimek köftesi",
+      "portion": "4 adet",
+      "price": 50
+    },
+    {
+      "id": "cig-kofte",
+      "cat": "Ara atıştırmalıklar",
+      "name": "Çiğ köfte",
+      "portion": "4 adet",
+      "price": 50
+    },
+    {
+      "id": "mini-sandvic",
+      "cat": "Ara atıştırmalıklar",
+      "name": "Mini sandviç",
+      "portion": "2 adet",
+      "price": 75
+    },
+    {
+      "id": "mini-pizza",
+      "cat": "Ara atıştırmalıklar",
+      "name": "Mini pizza",
+      "portion": "2 adet",
+      "price": 70,
+      "flavors": [
+        "Kaşarlı",
+        "Sucuklu",
+        "Sebzeli",
+        "Mantarlı"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "kurabiye-cesitleri",
+      "cat": "Tatlılar",
+      "name": "Kurabiye çeşitleri",
+      "portion": "3 adet",
+      "price": 50,
+      "flavors": [
+        "Cevizli",
+        "Portakallı",
+        "Çikolatalı",
+        "Tarçınlı",
+        "Hindistan cevizli",
+        "Tuzlu"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "kek",
+      "cat": "Tatlılar",
+      "name": "Kek çeşitleri",
+      "portion": "1 dilim",
+      "price": 40,
+      "flavors": [
+        "Vanilyalı",
+        "Mozaik",
+        "Kakaolu",
+        "Portakallı",
+        "Havuçlu-tarçınlı",
+        "İncir & cevizli"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "muffin-cesitleri",
+      "cat": "Tatlılar",
+      "name": "Muffin çeşitleri",
+      "portion": "1 adet",
+      "price": 60,
+      "flavors": [
+        "Çikolatalı",
+        "Limonlu",
+        "Havuçlu-tarçınlı"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "revani",
+      "cat": "Tatlılar",
+      "name": "Revani",
+      "portion": "1 dilim",
+      "price": 45,
+      "flavors": [
+        "Sade",
+        "Portakallı",
+        "Limonlu"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "brownie",
+      "cat": "Tatlılar",
+      "name": "Brownie",
+      "portion": "1 dilim",
+      "price": 65,
+      "flavors": [
+        "Sütlü çikolatalı",
+        "Bitter çikolatalı",
+        "Beyaz çikolatalı"
+      ],
+      "maxFlavors": 3
+    },
+    {
+      "id": "pasta",
+      "cat": "Tatlılar",
+      "name": "Pasta",
+      "portion": "1 dilim",
+      "price": 99,
+      "flavors": [
+        "Vanilyalı",
+        "Beyaz çikolatalı",
+        "Çikolatalı",
+        "Mevsim meyveli"
+      ],
+      "maxFlavors": 2,
+      "flavorNotes": {
+        "Mevsim meyveli": "Mevsimine göre çilek, muz vb."
+      }
+    },
+    {
+      "id": "sutlac",
+      "cat": "Kup tatlılar",
+      "name": "Sütlaç",
+      "portion": "1 kup",
+      "price": 45
+    },
+    {
+      "id": "magnolia",
+      "cat": "Kup tatlılar",
+      "name": "Magnolia",
+      "portion": "1 kup",
+      "price": 55,
+      "flavors": [
+        "Klasik (bisküvili)",
+        "Mevsim meyveli",
+        "Çikolatalı"
+      ],
+      "maxFlavors": 3,
+      "flavorNotes": {
+        "Mevsim meyveli": "Mevsimine göre çilek, muz vb."
+      }
+    },
+    {
+      "id": "sut-helvasi",
+      "cat": "Kup tatlılar",
+      "name": "Süt helvası",
+      "portion": "1 kup",
+      "price": 45
+    },
+    {
+      "id": "kuruyemis-tabagi",
+      "cat": "Söz ve nişan ikramlıkları",
+      "name": "Kuruyemiş tabağı",
+      "portion": "1 tabak",
+      "price": 90
+    },
+    {
+      "id": "soz-cikolatasi",
+      "cat": "Söz ve nişan ikramlıkları",
+      "name": "Söz çikolatası",
+      "portion": "Çiftin isimleri ve tarih yazılı etiketle. En az 50 adet.",
+      "price": 30,
+      "perPiece": true
+    },
+    {
+      "id": "lokum-tabagi",
+      "cat": "Söz ve nişan ikramlıkları",
+      "name": "Lokum tabağı",
+      "portion": "3 adet",
+      "price": 35
+    },
+    {
+      "id": "limonata",
+      "cat": "İçecekler",
+      "name": "Ev yapımı limonata",
+      "portion": "1 bardak",
+      "price": 30
+    },
+    {
+      "id": "ayran",
+      "cat": "İçecekler",
+      "name": "Ayran",
+      "portion": "1 bardak",
+      "price": 25
+    }
+  ],
+  "allergenLabels": {
+    "G": "gluten",
+    "S": "süt",
+    "Y": "yumurta",
+    "K": "kuruyemiş",
+    "Su": "susam",
+    "So": "soya",
+    "H": "hardal",
+    "Ke": "kereviz",
+    "Sl": "sülfit"
+  },
+  "allergens": {
+    "sarkuteri": [
+      "G",
+      "S",
+      "K",
+      "So",
+      "H",
+      "Sl"
+    ],
+    "ezine-peynir": [
+      "S"
+    ],
+    "acuka": [
+      "G",
+      "K"
+    ],
+    "tahin-pekmez": [
+      "Su"
+    ],
+    "mucver": [
+      "G",
+      "S",
+      "Y"
+    ],
+    "gozleme": [
+      "G",
+      "S"
+    ],
+    "mercimek-corbasi": [
+      "G",
+      "S"
+    ],
+    "yayla-corbasi": [
+      "G",
+      "S",
+      "Y"
+    ],
+    "mantar-corbasi": [
+      "G",
+      "S"
+    ],
+    "domates-corbasi": [
+      "G",
+      "S"
+    ],
+    "tavuklu-pilav": [
+      "G",
+      "S"
+    ],
+    "yogurt-soslu-patates": [
+      "S"
+    ],
+    "pure-kofte": [
+      "G",
+      "S",
+      "Y"
+    ],
+    "mevsim-zeytinyaglisi": [
+      "Ke"
+    ],
+    "girit-ezme": [
+      "S",
+      "K"
+    ],
+    "tavuklu-sehriye": [
+      "G",
+      "Y",
+      "H"
+    ],
+    "makarna-salatasi": [
+      "G",
+      "S",
+      "Y",
+      "H"
+    ],
+    "havuc-tarator": [
+      "S",
+      "K"
+    ],
+    "haydari": [
+      "S"
+    ],
+    "humus": [
+      "Su"
+    ],
+    "muhammara": [
+      "G",
+      "K"
+    ],
+    "kisir": [
+      "G"
+    ],
+    "gul-boregi": [
+      "G",
+      "S",
+      "Y",
+      "Su"
+    ],
+    "rulo-borek": [
+      "G",
+      "S",
+      "Y",
+      "Su"
+    ],
+    "pogaca": [
+      "G",
+      "S",
+      "Y",
+      "Su"
+    ],
+    "mercimek-koftesi": [
+      "G"
+    ],
+    "cig-kofte": [
+      "G"
+    ],
+    "mini-sandvic": [
+      "G",
+      "S",
+      "Su"
+    ],
+    "mini-pizza": [
+      "G",
+      "S",
+      "So"
+    ],
+    "kurabiye-cesitleri": [
+      "G",
+      "S",
+      "Y",
+      "K",
+      "So"
+    ],
+    "kek": [
+      "G",
+      "S",
+      "Y",
+      "K",
+      "So"
+    ],
+    "muffin-cesitleri": [
+      "G",
+      "S",
+      "Y",
+      "So"
+    ],
+    "revani": [
+      "G",
+      "S",
+      "Y"
+    ],
+    "brownie": [
+      "G",
+      "S",
+      "Y",
+      "K",
+      "So"
+    ],
+    "pasta": [
+      "G",
+      "S",
+      "Y",
+      "So"
+    ],
+    "sutlac": [
+      "S"
+    ],
+    "magnolia": [
+      "G",
+      "S",
+      "Y",
+      "So"
+    ],
+    "sut-helvasi": [
+      "G",
+      "S"
+    ],
+    "kuruyemis-tabagi": [
+      "K"
+    ],
+    "soz-cikolatasi": [
+      "G",
+      "S",
+      "K",
+      "So"
+    ],
+    "lokum-tabagi": [
+      "G",
+      "K"
+    ],
+    "ayran": [
+      "S"
+    ]
+  },
+  "categories": [
+    "Tümü",
+    "Kahvaltı ve brunch",
+    "Çorbalar ve ana yemekler",
+    "Zeytinyağlılar ve sarmalar",
+    "Mezeler ve salatalar",
+    "Börekler ve hamur işleri",
+    "Ara atıştırmalıklar",
+    "Tatlılar",
+    "Kup tatlılar",
+    "Söz ve nişan ikramlıkları",
+    "İçecekler"
+  ],
+  "sampleMenus": [
+    {
+      "id": "klasik-gun",
+      "cat": "gun",
+      "catLabel": "Gün tabağı",
+      "title": "Klasik gün tabağı",
+      "tone": "tone-olive",
+      "photoDesc": "Klasik gün tabağı sunum fotoğrafı",
+      "dishIds": [
+        "yaprak-sarma",
+        "gul-boregi",
+        "kisir",
+        "kek",
+        "kurabiye-cesitleri"
+      ],
+      "presetFlavors": {
+        "gul-boregi": [
+          "Peynirli"
+        ],
+        "kek": [
+          "Portakallı"
+        ],
+        "kurabiye-cesitleri": [
+          "Cevizli"
+        ]
+      }
+    },
+    {
+      "id": "ayvacik-gun",
+      "cat": "gun",
+      "catLabel": "Gün tabağı",
+      "title": "Ayvacık gün tabağı",
+      "tone": "tone-lemon",
+      "photoDesc": "Ayvacık gün tabağı sunum fotoğrafı",
+      "dishIds": [
+        "mercimek-koftesi",
+        "rulo-borek",
+        "patates-salatasi",
+        "havuc-tarator",
+        "revani"
+      ],
+      "presetFlavors": {
+        "rulo-borek": [
+          "Ispanaklı"
+        ],
+        "revani": [
+          "Sade"
+        ]
+      }
+    },
+    {
+      "id": "gun-kahvaltisi",
+      "cat": "gun",
+      "catLabel": "Kahvaltı sofrası",
+      "title": "Gün kahvaltısı",
+      "tone": "tone-lemon",
+      "photoDesc": "Gün kahvaltısı sofrası fotoğrafı",
+      "dishIds": [
+        "ezine-peynir",
+        "yoresel-zeytin",
+        "suzme-bal",
+        "mucver",
+        "pogaca",
+        "kek"
+      ],
+      "presetFlavors": {
+        "pogaca": [
+          "Dereotlu peynirli"
+        ],
+        "kek": [
+          "Portakallı"
+        ]
+      }
+    },
+    {
+      "id": "sarkuterili-brunch",
+      "cat": "gun",
+      "catLabel": "Brunch sofrası",
+      "title": "Şarküterili brunch",
+      "tone": "tone-apricot",
+      "photoDesc": "Şarküterili brunch masası fotoğrafı",
+      "dishIds": [
+        "sarkuteri",
+        "gozleme",
+        "mucver",
+        "ev-receli",
+        "muffin-cesitleri",
+        "limonata"
+      ],
+      "presetFlavors": {
+        "gozleme": [
+          "Kaşarlı",
+          "Patatesli"
+        ],
+        "muffin-cesitleri": [
+          "Çikolatalı"
+        ]
+      }
+    },
+    {
+      "id": "pastel-baby-shower",
+      "cat": "kutlama",
+      "catLabel": "Kutlama masası",
+      "title": "Pastel baby shower masası",
+      "tone": "tone-apricot",
+      "photoDesc": "Pastel baby shower masası fotoğrafı",
+      "dishIds": [
+        "pogaca",
+        "gul-boregi",
+        "tavuklu-sehriye",
+        "brownie",
+        "magnolia",
+        "kek"
+      ],
+      "presetFlavors": {
+        "pogaca": [
+          "Peynirli"
+        ],
+        "gul-boregi": [
+          "Ispanaklı"
+        ],
+        "brownie": [
+          "Beyaz çikolatalı"
+        ],
+        "magnolia": [
+          "Mevsim meyveli"
+        ],
+        "kek": [
+          "Vanilyalı"
+        ]
+      }
+    },
+    {
+      "id": "cocuk-dogum-gunu",
+      "cat": "kutlama",
+      "catLabel": "Kutlama masası",
+      "title": "Çocuk doğum günü",
+      "tone": "tone-lemon",
+      "photoDesc": "Çocuk doğum günü ikram masası fotoğrafı",
+      "dishIds": [
+        "mini-pizza",
+        "mini-sandvic",
+        "makarna-salatasi",
+        "brownie",
+        "pasta",
+        "limonata"
+      ],
+      "presetFlavors": {
+        "mini-pizza": [
+          "Kaşarlı",
+          "Sucuklu"
+        ],
+        "brownie": [
+          "Sütlü çikolatalı"
+        ],
+        "pasta": [
+          "Çikolatalı"
+        ]
+      }
+    },
+    {
+      "id": "klasik-isteme",
+      "cat": "isteme",
+      "catLabel": "Aile sofrası",
+      "title": "Klasik isteme",
+      "tone": "tone-apricot",
+      "photoDesc": "Klasik kız isteme sofrası fotoğrafı",
+      "dishIds": [
+        "yaprak-sarma",
+        "mercimek-koftesi",
+        "kisir",
+        "gul-boregi",
+        "revani",
+        "kurabiye-cesitleri"
+      ],
+      "presetFlavors": {
+        "gul-boregi": [
+          "Peynirli"
+        ],
+        "revani": [
+          "Sade"
+        ],
+        "kurabiye-cesitleri": [
+          "Cevizli"
+        ]
+      }
+    },
+    {
+      "id": "mezeli-nisan",
+      "cat": "isteme",
+      "catLabel": "Aile sofrası",
+      "title": "Meze sofrası",
+      "tone": "tone-olive",
+      "photoDesc": "Meze sofrası fotoğrafı",
+      "dishIds": [
+        "ezine-peynir",
+        "girit-ezme",
+        "ceri-domates",
+        "muhammara",
+        "cig-kofte",
+        "sut-helvasi"
+      ],
+      "presetFlavors": {}
+    },
+    {
+      "id": "aksam-davet",
+      "cat": "isteme",
+      "catLabel": "Akşam davet sofrası",
+      "title": "Ev usulü akşam daveti",
+      "tone": "tone-olive",
+      "photoDesc": "Akşam davet sofrası fotoğrafı",
+      "dishIds": [
+        "mercimek-corbasi",
+        "firinda-tavuk",
+        "tavuklu-pilav",
+        "havuc-tarator"
+      ],
+      "presetFlavors": {
+        "firinda-tavuk": [
+          "Salça soslu"
+        ]
+      }
+    }
+  ],
+  "serviceLabel": "Sunum ve servis",
+  "defaultMaxFlavors": 3
+}

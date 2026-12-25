@@ -37,7 +37,7 @@ const show = computed(() => pastHero.value && !panelVisible.value && !footerVisi
     <template v-if="summary.count > 0">
       <div class="m-info">
         <p class="m-meta num">
-          {{ summary.count }} çeşit · {{ state.guests }} kişi<span v-if="summary.hasGift" class="m-gift"> · <AppIcon name="gift" :size="12" /> Hediye</span><span v-else-if="summary.showGiftHint" class="m-gift"> · Kurabiyeye {{ summary.giftLeft }} çeşit</span>
+          <template v-if="summary.menuCount">{{ summary.menuCount }} çeşit · {{ state.guests }} kişi</template><template v-if="summary.boxCount">{{ summary.menuCount ? ' · ' : '' }}{{ summary.boxCount }} kutu</template><span v-if="summary.hasGift" class="m-gift"> · <AppIcon name="gift" :size="12" /> Hediye</span><span v-else-if="summary.showGiftHint" class="m-gift"> · Kurabiyeye {{ summary.giftLeft }} çeşit</span>
         </p>
         <p class="m-total num">{{ formatTL(total) }}</p>
       </div>

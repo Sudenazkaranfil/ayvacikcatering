@@ -6,7 +6,7 @@ Stok fotoğraf "bizim ürünümüz" gibi gösterilmedi. Fotoğraflar geldiğinde
 | Yer | Dosya / ayar | Önerilen kare | Ölçü |
 |---|---|---|---|
 | Instagram bölümü | `app/data/site.ts` → `INSTAGRAM_FEED_URL` | Instagram'daki son 6 gönderi, canlı (README → Instagram akışı) | — |
-| Hikâyemiz | `app/data/site.ts` → `STORY_PHOTO` | Anne ve kızlarının mutfaktan fotoğrafı | 5:6, en az 800 px |
+| Hikâyemiz | `app/data/site.ts` → `STORY_PHOTO` | Mutfaktan bir fotoğraf | 5:6, en az 800 px |
 | Hero kemeri | `app/components/HeroSection.vue` (şu an logo) | Masaya kurulmuş bir sofra, dikey | 1:1.1 |
 | Örnek menü kartları (isteğe bağlı) | `app/components/SampleMenus.vue` | Her menünün sunumu | 4:3 |
 

@@ -12,14 +12,14 @@ import { STORY_PHOTO } from '~/data/site'
       <div v-reveal class="reveal-lines story-head">
         <p class="eyebrow">Hikâyemiz · Ayvacık mutfağımızdan sofranıza</p>
         <h2 id="story-title" class="display-lg">
-          <span class="line"><span style="--i:0">Ayvacık’ta bir anne</span></span>
-          <span class="line"><span style="--i:1">ve kızlarının kurduğu</span></span>
+          <span class="line"><span style="--i:0">Ayvacık’ta</span></span>
+          <span class="line"><span style="--i:1">kendi elimizle kurduğumuz</span></span>
           <span class="line"><span style="--i:2"><em>ev mutfağı</em></span></span>
         </h2>
       </div>
       <div class="story-body">
         <p v-reveal class="reveal drop">
-          Ayvacık Catering, kendi evimizin mutfağında misafir ağırlamayı seven bir anne ve kızlarının ortak emeğiyle doğdu.
+          Ayvacık Catering, misafir ağırlamayı sevdiğimiz kendi mutfağımızda doğdu.
           Bizim için iyi yemek; gösterişten uzak, malzemesi temiz, elde açılmış ve gönülden hazırlanmış olandır.
         </p>
         <p v-reveal="100" class="reveal">
