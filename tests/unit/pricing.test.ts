@@ -19,7 +19,7 @@ describe('güncel fiyatlar', () => {
       ['pogaca', 60], ['rulo-borek', 80], ['tavuklu-sehriye', 60], ['kisir', 45], ['humus', 60], ['girit-ezme', 70],
       ['kurabiye-incirli', 25], ['tuzlu-kurabiye', 25, '2 adet · Medium'], ['tartolet', 70, '2 adet'],
       ['sutlac', 55], ['sut-helvasi', 65], ['magnolia', 75], ['lokum-tabagi', 45],
-      ['ayran', 50], ['limonata', 50], ['cookie-kutusu', 299], ['brownie-kutusu', 349], ['karisik-kutu', 325], ['kahvalti-kutusu', 329], ['sandvic-kutusu', 279],
+      ['ayran', 50], ['limonata', 50], ['cookie-kutusu', 299], ['brownie-kutusu', 349], ['karisik-kutu', 325], ['kahvalti-kutusu', 275], ['sandvic-kutusu', 279],
       ['kuruyemis-tabagi', 120], ['pure-kofte', 195],
     ]
     for (const [id, price, portion] of exp) {
@@ -118,8 +118,8 @@ describe('kutular', () => {
     setVariant(s, 'kahvalti-kutusu', 3)
     const r = computeSummary(s)
     expect(r.canSend).toBe(true)
-    expect(r.grandTotal).toBe(329 + 90)
-    expect(r.message).toContain('  - Kahvaltı kutusu (Kuru meyve, Salça sos + tahin & bal): 1 kutu (1 × 419 TL = 419 TL)')
+    expect(r.grandTotal).toBe(275 + 90)
+    expect(r.message).toContain('  - Kahvaltı kutusu (Kuru meyve, Salça sos + tahin & bal): 1 kutu (1 × 365 TL = 365 TL)')
   })
   it('hediye sayımına girmez', () => {
     const s = menu(['kisir', 'humus', 'haydari', 'muhammara', 'girit-ezme', 'cookie-kutusu', 'brownie-kutusu'])
