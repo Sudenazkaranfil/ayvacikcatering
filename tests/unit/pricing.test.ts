@@ -15,7 +15,7 @@ describe('güncel fiyatlar', () => {
   it('istenen fiyat ve porsiyonlar', () => {
     const exp: [string, number, string?][] = [
       ['yaprak-sarma', 120], ['mercimek-koftesi', 45, '3 adet'], ['cig-kofte', 45, '3 adet'],
-      ['mini-sandvic', 60, '1 adet'], ['mini-hamburger', 95, '1 adet'], ['mini-pizza', 60, '1 adet'],
+      ['mini-sandvic', 60, '1 adet'], ['mini-hamburger', 99, '1 adet'], ['mini-pizza', 60, '1 adet'],
       ['pogaca', 60], ['rulo-borek', 80], ['tavuklu-sehriye', 60], ['kisir', 45], ['humus', 60], ['girit-ezme', 70],
       ['kurabiye-incirli', 25], ['tuzlu-kurabiye', 25, '2 adet · Medium'], ['tartolet', 70, '2 adet'],
       ['sutlac', 55], ['sut-helvasi', 65], ['magnolia', 75], ['lokum-tabagi', 45],

@@ -34,7 +34,7 @@
       "cat": "Ara atıştırmalıklar",
       "name": "Mini hamburger",
       "portion": "1 adet",
-      "price": 95
+      "price": 99
     },
     {
       "id": "mini-pizza",
@@ -534,7 +534,7 @@
       "name": "Sandviç kutusu",
       "price": 279,
       "box": true,
-      "portion": "750 cc kutu · 4 adet karışık sandviç · Peynir sos +80 TL",
+      "portion": "750 cc kutu · 4 adet karışık sandviç · Peynir sos +90 TL",
       "variants": [
         {
           "label": "Sossuz",
@@ -542,7 +542,7 @@
         },
         {
           "label": "Peynir soslu",
-          "add": 80
+          "add": 90
         }
       ]
     },
