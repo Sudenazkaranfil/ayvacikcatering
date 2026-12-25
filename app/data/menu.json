@@ -1035,6 +1035,32 @@
       }
     },
     {
+      "id": "kahvalti-masasi",
+      "cat": "gun",
+      "catLabel": "Kahvaltı masası",
+      "title": "Ayvacık kahvaltı masası",
+      "tone": "tone-lemon",
+      "photoDesc": "Ayvacık kahvaltı masası sunum fotoğrafı",
+      "dishIds": [
+        "ezine-peynir",
+        "yoresel-zeytin",
+        "ev-receli",
+        "tahin-pekmez",
+        "acuka",
+        "gozleme",
+        "pogaca"
+      ],
+      "presetFlavors": {
+        "gozleme": [
+          "Peynirli",
+          "Patatesli"
+        ],
+        "pogaca": [
+          "Peynirli"
+        ]
+      }
+    },
+    {
       "id": "sarkuterili-brunch",
       "cat": "gun",
       "catLabel": "Brunch sofrası",

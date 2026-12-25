@@ -109,6 +109,7 @@ const DELIVERY = [
                 </p>
                 <p v-else-if="g.cat === 'Kutular'" class="group-note">
                   750 cc kutular adetle satılır; 10 kişi ve 3 çeşit sınırı yoktur, tek başına da sipariş edebilirsiniz.
+                  <strong>Kutular siparişe özel, taze hazırlanır; aynı gün teslim edemeyebiliriz. Sipariş vermeden önce lütfen WhatsApp'tan müsaitliğimizi sorun.</strong>
                 </p>
                 <div class="dishes">
                   <DishCard v-for="d in g.dishes" :key="d.id" :dish="d" />
