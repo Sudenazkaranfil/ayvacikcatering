@@ -1014,41 +1014,20 @@
       "id": "gun-kahvaltisi",
       "cat": "gun",
       "catLabel": "Kahvaltı sofrası",
-      "title": "Gün kahvaltısı",
-      "tone": "tone-lemon",
-      "photoDesc": "Gün kahvaltısı sofrası fotoğrafı",
-      "dishIds": [
-        "ezine-peynir",
-        "yoresel-zeytin",
-        "suzme-bal",
-        "mucver",
-        "pogaca",
-        "kek"
-      ],
-      "presetFlavors": {
-        "pogaca": [
-          "Dereotlu peynirli"
-        ],
-        "kek": [
-          "Portakallı"
-        ]
-      }
-    },
-    {
-      "id": "kahvalti-masasi",
-      "cat": "gun",
-      "catLabel": "Kahvaltı masası",
       "title": "Ayvacık kahvaltı masası",
       "tone": "tone-lemon",
       "photoDesc": "Ayvacık kahvaltı masası sunum fotoğrafı",
       "dishIds": [
         "ezine-peynir",
         "yoresel-zeytin",
+        "suzme-bal",
         "ev-receli",
         "tahin-pekmez",
         "acuka",
+        "mucver",
         "gozleme",
-        "pogaca"
+        "pogaca",
+        "kek"
       ],
       "presetFlavors": {
         "gozleme": [
@@ -1056,7 +1035,10 @@
           "Patatesli"
         ],
         "pogaca": [
-          "Peynirli"
+          "Dereotlu peynirli"
+        ],
+        "kek": [
+          "Portakallı"
         ]
       }
     },
