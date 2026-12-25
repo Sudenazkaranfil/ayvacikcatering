@@ -447,7 +447,7 @@
       "id": "cookie-kutusu",
       "cat": "Kutular",
       "name": "Cookie kutusu",
-      "portion": "750 cc kutu · Çikolata sosu +90 TL",
+      "portion": "750 cc kutu · Çikolata sosu +80 TL",
       "price": 299,
       "box": true,
       "variants": [
@@ -457,7 +457,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 90
+          "add": 80
         }
       ]
     },
@@ -465,7 +465,7 @@
       "id": "brownie-kutusu",
       "cat": "Kutular",
       "name": "Brownie kutusu",
-      "portion": "750 cc kutu · Çikolata sosu +90 TL",
+      "portion": "750 cc kutu · Çikolata sosu +80 TL",
       "price": 349,
       "box": true,
       "variants": [
@@ -475,7 +475,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 90
+          "add": 80
         }
       ]
     },
@@ -483,7 +483,7 @@
       "id": "karisik-kutu",
       "cat": "Kutular",
       "name": "Karışık kutu",
-      "portion": "750 cc kutu · Cookie ve brownie · Çikolata sosu +90 TL",
+      "portion": "750 cc kutu · Cookie ve brownie · Çikolata sosu +80 TL",
       "price": 325,
       "box": true,
       "variants": [
@@ -493,7 +493,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 90
+          "add": 80
         }
       ]
     },
