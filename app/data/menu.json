@@ -27,21 +27,21 @@
       "cat": "Ara atıştırmalıklar",
       "name": "Mini sandviç",
       "portion": "1 adet",
-      "price": 40
+      "price": 70
     },
     {
       "id": "mini-hamburger",
       "cat": "Ara atıştırmalıklar",
       "name": "Mini hamburger",
       "portion": "1 adet",
-      "price": 50
+      "price": 120
     },
     {
       "id": "mini-pizza",
       "cat": "Ara atıştırmalıklar",
       "name": "Mini pizza",
       "portion": "1 adet",
-      "price": 40,
+      "price": 50,
       "flavors": [
         "Kaşarlı",
         "Sucuklu",
@@ -447,7 +447,7 @@
       "id": "cookie-kutusu",
       "cat": "Kutular",
       "name": "Cookie kutusu",
-      "portion": "550 cc kutu · Çikolata sosu +60 TL",
+      "portion": "550 cc kutu · Çikolata sosu +100 TL",
       "price": 299,
       "box": true,
       "variants": [
@@ -457,7 +457,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 60
+          "add": 100
         }
       ]
     },
@@ -465,7 +465,7 @@
       "id": "brownie-kutusu",
       "cat": "Kutular",
       "name": "Brownie kutusu",
-      "portion": "550 cc kutu · Çikolata sosu +60 TL",
+      "portion": "550 cc kutu · Çikolata sosu +100 TL",
       "price": 349,
       "box": true,
       "variants": [
@@ -475,7 +475,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 60
+          "add": 100
         }
       ]
     },
@@ -483,7 +483,7 @@
       "id": "karisik-kutu",
       "cat": "Kutular",
       "name": "Karışık kutu",
-      "portion": "550 cc kutu · Cookie ve brownie · Çikolata sosu +60 TL",
+      "portion": "550 cc kutu · Cookie ve brownie · Çikolata sosu +100 TL",
       "price": 325,
       "box": true,
       "variants": [
@@ -493,7 +493,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 60
+          "add": 100
         }
       ]
     },
@@ -502,7 +502,7 @@
       "cat": "Söz ve nişan ikramlıkları",
       "name": "Kuruyemiş tabağı",
       "portion": "1 tabak",
-      "price": 90
+      "price": 130
     },
     {
       "id": "soz-cikolatasi",
@@ -590,7 +590,7 @@
       "cat": "Çorbalar ve ana yemekler",
       "name": "Patates püresi yatağında köfte",
       "portion": "1 tabak · Tereyağlı ev yapımı püre üzerinde",
-      "price": 175,
+      "price": 230,
       "flavors": [
         "Izgara köfte",
         "İzmir usulü soslu köfte",

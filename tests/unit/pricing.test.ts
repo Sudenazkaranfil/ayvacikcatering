@@ -15,7 +15,7 @@ describe('güncel fiyatlar', () => {
   it('istenen fiyat ve porsiyonlar', () => {
     const exp: [string, number, string?][] = [
       ['yaprak-sarma', 120], ['mercimek-koftesi', 45, '3 adet'], ['cig-kofte', 45, '3 adet'],
-      ['mini-sandvic', 40, '1 adet'], ['mini-hamburger', 50, '1 adet'], ['mini-pizza', 40, '1 adet'],
+      ['mini-sandvic', 70, '1 adet'], ['mini-hamburger', 120, '1 adet'], ['mini-pizza', 50, '1 adet'],
       ['pogaca', 60], ['rulo-borek', 80], ['tavuklu-sehriye', 60], ['kisir', 45], ['humus', 60], ['girit-ezme', 70],
       ['kurabiye-incirli', 25], ['tuzlu-kurabiye', 25, '2 adet · Medium'], ['tartolet', 70, '2 adet'],
       ['sutlac', 55], ['sut-helvasi', 65], ['magnolia', 75], ['lokum-tabagi', 45],
@@ -75,13 +75,13 @@ describe('kutular', () => {
     setVariant(s, 'cookie-kutusu', 1)
     s.allergenConfirmed = true
     const r = computeSummary(s)
-    expect(r.boxTotal).toBe(2 * 359)
+    expect(r.boxTotal).toBe(2 * 399)
     expect(r.serviceTotal).toBe(0)
-    expect(r.grandTotal).toBe(718)
-    expect(r.deposit).toBe(220)
+    expect(r.grandTotal).toBe(798)
+    expect(r.deposit).toBe(240)
     expect(r.canSend).toBe(true)
-    expect(r.message).toContain('  - Cookie kutusu (Çikolata soslu): 2 kutu (2 × 359 TL = 718 TL)')
-    expect(r.message).toContain('• Kutular toplamı: 718 TL')
+    expect(r.message).toContain('  - Cookie kutusu (Çikolata soslu): 2 kutu (2 × 399 TL = 798 TL)')
+    expect(r.message).toContain('• Kutular toplamı: 798 TL')
     expect(r.message).not.toContain('Toplam kişi sayısı')
     expect(r.message).not.toContain('Yemekler toplamı')
     expect(r.message).not.toContain(SERVICE_LABEL)
