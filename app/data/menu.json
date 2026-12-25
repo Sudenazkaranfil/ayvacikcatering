@@ -27,21 +27,21 @@
       "cat": "Ara atıştırmalıklar",
       "name": "Mini sandviç",
       "portion": "1 adet",
-      "price": 70
+      "price": 60
     },
     {
       "id": "mini-hamburger",
       "cat": "Ara atıştırmalıklar",
       "name": "Mini hamburger",
       "portion": "1 adet",
-      "price": 120
+      "price": 95
     },
     {
       "id": "mini-pizza",
       "cat": "Ara atıştırmalıklar",
       "name": "Mini pizza",
       "portion": "1 adet",
-      "price": 50,
+      "price": 60,
       "flavors": [
         "Kaşarlı",
         "Sucuklu",
@@ -447,7 +447,7 @@
       "id": "cookie-kutusu",
       "cat": "Kutular",
       "name": "Cookie kutusu",
-      "portion": "550 cc kutu · Çikolata sosu +100 TL",
+      "portion": "750 cc kutu · Çikolata sosu +90 TL",
       "price": 299,
       "box": true,
       "variants": [
@@ -457,7 +457,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 100
+          "add": 90
         }
       ]
     },
@@ -465,7 +465,7 @@
       "id": "brownie-kutusu",
       "cat": "Kutular",
       "name": "Brownie kutusu",
-      "portion": "550 cc kutu · Çikolata sosu +100 TL",
+      "portion": "750 cc kutu · Çikolata sosu +90 TL",
       "price": 349,
       "box": true,
       "variants": [
@@ -475,7 +475,7 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 100
+          "add": 90
         }
       ]
     },
@@ -483,7 +483,7 @@
       "id": "karisik-kutu",
       "cat": "Kutular",
       "name": "Karışık kutu",
-      "portion": "550 cc kutu · Cookie ve brownie · Çikolata sosu +100 TL",
+      "portion": "750 cc kutu · Cookie ve brownie · Çikolata sosu +90 TL",
       "price": 325,
       "box": true,
       "variants": [
@@ -493,7 +493,56 @@
         },
         {
           "label": "Çikolata soslu",
-          "add": 100
+          "add": 90
+        }
+      ]
+    },
+    {
+      "id": "kahvalti-kutusu",
+      "cat": "Kutular",
+      "name": "Kahvaltı kutusu",
+      "price": 329,
+      "box": true,
+      "portion": "750 cc kutu · 2 poğaça, 2 çeşit dilim peynir, füme et, karışık zeytin, kuru meyve veya kuruyemiş",
+      "flavors": [
+        "Kuru meyve",
+        "Kuruyemiş"
+      ],
+      "maxFlavors": 1,
+      "variants": [
+        {
+          "label": "Sossuz",
+          "add": 0
+        },
+        {
+          "label": "Salça sos",
+          "add": 40
+        },
+        {
+          "label": "Tahin & bal",
+          "add": 50
+        },
+        {
+          "label": "Salça sos + tahin & bal",
+          "add": 90
+        }
+      ]
+    },
+    {
+      "id": "sandvic-kutusu",
+      "cat": "Kutular",
+      "name": "Sandviç kutusu",
+      "price": 279,
+      "box": true,
+      "portion": "750 cc kutu · 4 adet karışık sandviç · Peynir sos +80 TL",
+      "variants": [
+        {
+          "label": "Sossuz",
+          "add": 0
+        },
+        {
+          "label": "Peynir soslu",
+          "add": 80
         }
       ]
     },
@@ -502,7 +551,7 @@
       "cat": "Söz ve nişan ikramlıkları",
       "name": "Kuruyemiş tabağı",
       "portion": "1 tabak",
-      "price": 130
+      "price": 120
     },
     {
       "id": "soz-cikolatasi",
@@ -590,7 +639,7 @@
       "cat": "Çorbalar ve ana yemekler",
       "name": "Patates püresi yatağında köfte",
       "portion": "1 tabak · Tereyağlı ev yapımı püre üzerinde",
-      "price": 230,
+      "price": 195,
       "flavors": [
         "Izgara köfte",
         "İzmir usulü soslu köfte",
@@ -885,6 +934,19 @@
     ],
     "ayran": [
       "S"
+    ],
+    "kahvalti-kutusu": [
+      "G",
+      "S",
+      "Y",
+      "K",
+      "Su",
+      "Sl"
+    ],
+    "sandvic-kutusu": [
+      "G",
+      "S",
+      "Su"
     ]
   },
   "categories": [

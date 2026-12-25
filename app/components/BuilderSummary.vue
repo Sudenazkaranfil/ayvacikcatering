@@ -43,7 +43,7 @@ async function copy() {
         <h3 id="ozet-title" class="p-title">Seçtiğiniz lezzetler</h3>
       </div>
 
-      <div class="p-guests">
+      <div v-if="summary.menuCount || !summary.boxCount" class="p-guests">
         <label for="sum-guests-input">Toplam kişi sayısı</label>
         <NumberStepper
           input-id="sum-guests-input" label="Kişi sayısı" size="sm" :value="state.guests" :min="10"
@@ -60,7 +60,7 @@ async function copy() {
         <li v-for="it in summary.items" :key="it.id" class="p-item">
           <span class="p-item-name">
             <template v-if="it.perPiece">{{ it.name }}: {{ it.qty }} adet</template>
-            <template v-else-if="it.box">{{ it.name }}<template v-if="it.variantText"> ({{ it.variantText }})</template>: {{ it.qty }} kutu</template>
+            <template v-else-if="it.box">{{ it.name }}<template v-if="it.flavorText || it.variantText"> ({{ [it.flavorText, it.variantText].filter(Boolean).join(', ') }})</template>: {{ it.qty }} kutu</template>
             <template v-else>
               {{ it.name }}<template v-if="it.flavorText || it.variantText"> ({{ [it.flavorText, it.variantText].filter(Boolean).join(', ') }})</template>
               <span v-if="it.missingFlavor" class="p-missing">(Çeşit seçilmedi)</span>
@@ -75,7 +75,7 @@ async function copy() {
       </TransitionGroup>
 
       <!-- Hediye -->
-      <div v-if="summary.count" class="gift" :class="{ won: summary.hasGift }">
+      <div v-if="summary.menuCount" class="gift" :class="{ won: summary.hasGift }">
         <div class="gift-icon" aria-hidden="true">
           <AppIcon name="gift" :size="20" />
           <span v-if="burst" :key="burst" class="burst"><i v-for="n in 10" :key="n" :style="`--n:${n}`" /></span>

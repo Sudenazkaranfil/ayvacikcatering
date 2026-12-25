@@ -390,7 +390,8 @@ export function computeSummary(s: BuilderState): Summary {
     }
     if (d.box) {
       const q = getBoxQty(s, id)
-      return { id, name: d.name, perPiece: false, box: true, flavorText: '', variantText: vt, unit, missingFlavor: false, guests: 0, custom: false, qty: q, total: q * unit }
+      const bft = flavorText(s, d)
+      return { id, name: d.name, perPiece: false, box: true, flavorText: bft, variantText: vt, unit, missingFlavor: !!d.flavors && !bft, guests: 0, custom: false, qty: q, total: q * unit }
     }
     const g = getDishGuests(s, id)
     const ft = flavorText(s, d)
@@ -454,7 +455,8 @@ export function computeSummary(s: BuilderState): Summary {
     const vt = variantOf(s, d)?.label || ''
     if (d.box) {
       const q = getBoxQty(s, id)
-      return '  - ' + d.name + (vt ? ' (' + vt + ')' : '') + ': ' + q + ' kutu (' + q + ' × ' + unit + ' TL = ' + formatTL(q * unit) + ')'
+      const bt = [flavorText(s, d), vt].filter(Boolean).join(', ')
+      return '  - ' + d.name + (bt ? ' (' + bt + ')' : '') + ': ' + q + ' kutu (' + q + ' × ' + unit + ' TL = ' + formatTL(q * unit) + ')'
     }
     const g = getDishGuests(s, id)
     const ft = [flavorText(s, d), vt].filter(Boolean).join(', ')

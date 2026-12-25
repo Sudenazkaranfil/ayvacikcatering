@@ -15,11 +15,12 @@ describe('güncel fiyatlar', () => {
   it('istenen fiyat ve porsiyonlar', () => {
     const exp: [string, number, string?][] = [
       ['yaprak-sarma', 120], ['mercimek-koftesi', 45, '3 adet'], ['cig-kofte', 45, '3 adet'],
-      ['mini-sandvic', 70, '1 adet'], ['mini-hamburger', 120, '1 adet'], ['mini-pizza', 50, '1 adet'],
+      ['mini-sandvic', 60, '1 adet'], ['mini-hamburger', 95, '1 adet'], ['mini-pizza', 60, '1 adet'],
       ['pogaca', 60], ['rulo-borek', 80], ['tavuklu-sehriye', 60], ['kisir', 45], ['humus', 60], ['girit-ezme', 70],
       ['kurabiye-incirli', 25], ['tuzlu-kurabiye', 25, '2 adet · Medium'], ['tartolet', 70, '2 adet'],
       ['sutlac', 55], ['sut-helvasi', 65], ['magnolia', 75], ['lokum-tabagi', 45],
-      ['ayran', 50], ['limonata', 50], ['cookie-kutusu', 299], ['brownie-kutusu', 349], ['karisik-kutu', 325],
+      ['ayran', 50], ['limonata', 50], ['cookie-kutusu', 299], ['brownie-kutusu', 349], ['karisik-kutu', 325], ['kahvalti-kutusu', 329], ['sandvic-kutusu', 279],
+      ['kuruyemis-tabagi', 120], ['pure-kofte', 195],
     ]
     for (const [id, price, portion] of exp) {
       expect(dishById[id]?.price, id).toBe(price)
@@ -75,13 +76,13 @@ describe('kutular', () => {
     setVariant(s, 'cookie-kutusu', 1)
     s.allergenConfirmed = true
     const r = computeSummary(s)
-    expect(r.boxTotal).toBe(2 * 399)
+    expect(r.boxTotal).toBe(2 * 389)
     expect(r.serviceTotal).toBe(0)
-    expect(r.grandTotal).toBe(798)
-    expect(r.deposit).toBe(240)
+    expect(r.grandTotal).toBe(778)
+    expect(r.deposit).toBe(230)
     expect(r.canSend).toBe(true)
-    expect(r.message).toContain('  - Cookie kutusu (Çikolata soslu): 2 kutu (2 × 399 TL = 798 TL)')
-    expect(r.message).toContain('• Kutular toplamı: 798 TL')
+    expect(r.message).toContain('  - Cookie kutusu (Çikolata soslu): 2 kutu (2 × 389 TL = 778 TL)')
+    expect(r.message).toContain('• Kutular toplamı: 778 TL')
     expect(r.message).not.toContain('Toplam kişi sayısı')
     expect(r.message).not.toContain('Yemekler toplamı')
     expect(r.message).not.toContain(SERVICE_LABEL)
@@ -106,6 +107,19 @@ describe('kutular', () => {
     expect(r2.canSend).toBe(true)
     expect(r2.grandTotal).toBe((45 + 60 + 60) * 10 + 450 + 325)
     expect(r2.message).toContain('• ' + SERVICE_LABEL + ' ücreti (10 kişi × 45 TL): 450 TL')
+  })
+  it('kahvaltı kutusu: kuru meyve veya kuruyemiş seçilir, sos seçenekleri fiyata eklenir', () => {
+    const s = menu(['kahvalti-kutusu'])
+    s.allergenConfirmed = true
+    expect(computeSummary(s).canSend).toBe(false)
+    toggleFlavor(s, 'kahvalti-kutusu', 'Kuru meyve')
+    toggleFlavor(s, 'kahvalti-kutusu', 'Kuruyemiş')
+    expect(s.dishFlavors['kahvalti-kutusu']).toEqual(['Kuru meyve'])
+    setVariant(s, 'kahvalti-kutusu', 3)
+    const r = computeSummary(s)
+    expect(r.canSend).toBe(true)
+    expect(r.grandTotal).toBe(329 + 90)
+    expect(r.message).toContain('  - Kahvaltı kutusu (Kuru meyve, Salça sos + tahin & bal): 1 kutu (1 × 419 TL = 419 TL)')
   })
   it('hediye sayımına girmez', () => {
     const s = menu(['kisir', 'humus', 'haydari', 'muhammara', 'girit-ezme', 'cookie-kutusu', 'brownie-kutusu'])
