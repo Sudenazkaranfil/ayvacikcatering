@@ -1010,24 +1010,16 @@
         "ezine-peynir",
         "yoresel-zeytin",
         "suzme-bal",
-        "ev-receli",
-        "tahin-pekmez",
         "acuka",
-        "mucver",
         "gozleme",
-        "pogaca",
-        "kek"
+        "pogaca"
       ],
       "presetFlavors": {
         "gozleme": [
-          "Peynirli",
           "Patatesli"
         ],
         "pogaca": [
           "Dereotlu peynirli"
-        ],
-        "kek": [
-          "Portakallı"
         ]
       }
     },
