@@ -36,13 +36,29 @@ function pick(cat: string) {
     if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   })
 }
-watch([activeCategory, counts], () => nextTick(placeIndicator))
+/* Kategori okları: çubuk kaydırılabiliyorsa o yöne ok etkin olur */
+const canPrev = ref(false)
+const canNext = ref(false)
+function updArrows() {
+  const t = tabs.value
+  if (!t) return
+  canPrev.value = t.scrollLeft > 4
+  canNext.value = t.scrollLeft + t.clientWidth < t.scrollWidth - 4
+}
+function nudge(dir: number) {
+  const t = tabs.value
+  if (!t) return
+  t.scrollBy({ left: dir * t.clientWidth * 0.7, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+function onResize() { placeIndicator(); updArrows() }
+
+watch([activeCategory, counts], () => nextTick(() => { placeIndicator(); updArrows() }))
 onMounted(() => {
-  placeIndicator()
-  document.fonts?.ready.then(placeIndicator)
-  window.addEventListener('resize', placeIndicator, { passive: true })
+  onResize()
+  document.fonts?.ready.then(onResize)
+  window.addEventListener('resize', onResize, { passive: true })
 })
-onBeforeUnmount(() => window.removeEventListener('resize', placeIndicator))
+onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 const DELIVERY = [
   { value: 'kutulu', no: '1', title: 'Kutulu teslim', fee: 'Ek ücret yok', icon: 'package', text: 'Şık kutularda adresinize teslim ediyoruz. Ayvacık merkez içinde ek ücret yok.' },
@@ -86,7 +102,11 @@ const DELIVERY = [
           </div>
 
           <div id="yemekler" class="tabs-wrap">
-            <div ref="tabs" class="tabs" role="group" aria-label="Yemek kategorileri">
+            <div class="tabs-row">
+            <button type="button" class="tab-arrow" :disabled="!canPrev" aria-label="Önceki kategoriler" @click="nudge(-1)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <div ref="tabs" class="tabs" :class="{ 'fade-l': canPrev, 'fade-r': canNext }" role="group" aria-label="Yemek kategorileri" @scroll.passive="updArrows">
               <span class="tab-ind" aria-hidden="true" :class="{ ready: ind.ready }" :style="{ transform: `translateX(${ind.x}px)`, width: ind.w + 'px' }" />
               <button
                 v-for="cat in CATEGORIES" :key="cat" type="button" class="tab" :aria-pressed="activeCategory === cat"
@@ -94,6 +114,10 @@ const DELIVERY = [
               >
                 {{ cat }}<span v-if="counts[cat]" class="tab-count num" :aria-label="`, ${counts[cat]} seçili`">{{ counts[cat] }}</span>
               </button>
+            </div>
+            <button type="button" class="tab-arrow" :disabled="!canNext" aria-label="Sonraki kategoriler" @click="nudge(1)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
             </div>
           </div>
 
@@ -180,7 +204,14 @@ const DELIVERY = [
 
 .tabs-wrap { position: sticky; top: var(--header-h); z-index: 5; margin: 24px -24px 0; padding: 12px 24px; background: var(--color-keten); box-shadow: 0 1px 0 var(--color-line); }
 @media (min-width: 768px) { .tabs-wrap { margin-inline: 0; padding-inline: 0; } }
-.tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding-right: 48px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.tabs-row { display: flex; align-items: center; gap: 8px; }
+.tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.tabs.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.tabs.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
+.tabs.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.tab-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-line-strong); background: var(--color-kaymak); color: var(--color-ink); display: grid; place-items: center; cursor: pointer; transition: border-color var(--dur-1), color var(--dur-1), opacity var(--dur-1); }
+.tab-arrow:hover:not(:disabled) { border-color: var(--color-zeytin-700); color: var(--color-zeytin-700); }
+.tab-arrow:disabled { opacity: .35; cursor: default; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 600; color: var(--color-ink-muted); white-space: nowrap; cursor: pointer; scroll-snap-align: center; transition: color var(--dur-2); }
 .tab:hover { color: var(--color-ink); }
